@@ -45,7 +45,7 @@ void APearlHUD::DrawHUD()
     };
     if(!C->Ready)
     {
-        Label(42,54,TEXT("Missing Pearl assets. Run Preview.cmd to set up the Concept Car materials."),16,Snow);
+        Label(42,54,TEXT("Missing vehicle assets. Run Preview.cmd to set up the Concept Car materials."),16,Snow);
         return;
     }
     const int32 View=C->Scene.View, Mode=int32(C->Drive);
@@ -71,9 +71,9 @@ void APearlHUD::DrawHUD()
         Line(33,Y,46,Y+6,Ice,2.5f);
         Line(46,Y+6,59,Y,Ice,2.5f);
     }
-    Label(76,25,TEXT("P E A R L"),17,Snow,true);
-    Line(196,28,196,54,Rule);
-    Label(217,30,TEXT("2022   TOYOTA   RAV4   HYBRID   SE"),12,Silver,true);
+    Label(76,25,TEXT("Toyota RAV4 5th Gen Hybrid"),17,Snow,true);
+    Line(382,28,382,54,Rule);
+    Label(404,30,TEXT("XA50    /    2022 HYBRID SE"),12,Silver,true);
     if(View==5 && C->Spread<.04 && C->Zoom<=1.06 && C->Yaw>=-94 && C->Yaw<-49 && C->Pitch>16 && C->Pitch<54)
     {
         auto Pin=[&](const FVector& Point,float Dx,float Dy,const TCHAR* Text,float Width)

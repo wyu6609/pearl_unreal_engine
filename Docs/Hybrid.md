@@ -1,4 +1,6 @@
-# How Pearl moves
+# Toyota RAV4 5th Gen Hybrid
+
+## How the XA50 hybrid system works
 
 The U.S. **2022 RAV4 Hybrid SE** has two paths to the front wheels and a separate electric drive at the rear. Start at the front transaxle. The planetary gearset splits engine power between the wheels and a motor-generator called **MG1**. A second motor-generator, **MG2**, drives the front wheels through reduction gears. Their coordinated speeds give the eCVT its continuously variable ratio.
 
@@ -19,7 +21,7 @@ The U.S. **2022 RAV4 Hybrid SE** has two paths to the front wheels and a separat
 | A25A-FXS inline four | 2,487 cm³, 87.50 mm bore, 103.48 mm stroke, 176 hp |
 | Front and rear traction motors | 88 kW front, 40 kW rear |
 | Complete hybrid system | 219 net hp. The individual peak ratings cannot be added together. |
-| Lithium-ion pack | 70 cells for model code AXAL54L. Pearl groups them into two rows of 35. |
+| Lithium-ion pack | 70 cells for model code AXAL54L. The cutaway groups them into two rows of 35. |
 
 Toyota's U.S. brochure lists 259 V for the lithium-ion Hybrid SE. The owner's manual lists 252 V nominal for AXAL54L. The model therefore identifies the pack by chemistry and cell count. Some trims and the plug-in RAV4 Prime use different packs.
 
