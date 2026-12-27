@@ -153,6 +153,46 @@ test('Brake control has two circuits and four separate corner connections', () =
   }
 })
 
+test('U.S. Hybrid SE track and wheelbase preserve the mating faces at all four corners', () => {
+  // Measure the actual exported faces, independent of exporter correction constants.
+  const near = (value, target) => assert(Math.abs(value - target) < 0.00001, value + ' vs ' + target)
+  for (const side of [-1, 1]) for (const front of [true, false]) {
+    const corner = (front ? 'Front ' : 'Rear ') + (side > 0 ? 'LH' : 'RH')
+    const halfTrack = front ? 0.800 : 0.8095
+    function part(name) {
+      const found = sections.filter(s => s.name === name).map(s => bounds([s], 0))
+        .filter(({ min, max }) => (max[0] < 0) === front && Math.sign(min[2]) === side)
+      assert.equal(found.length, 1, corner + ' ' + name)
+      const { min, max } = found[0]
+      const center = min.map((v, i) => (v + max[i]) / 2)
+      return { center, inside: Math.min(Math.abs(min[2]), Math.abs(max[2])),
+        outside: Math.max(Math.abs(min[2]), Math.abs(max[2])) }
+    }
+    const tire = part('All-terrain tread and casing')
+    const rim = part('Black alloy')
+    const disc = part(front ? 'Front brake disc · 305 mm' : 'Rear brake disc · 281 mm')
+    const bearing = part('Wheel bearing')
+    const carrier = part('Bearing carrier')
+    const flange = part('Hub flange')
+    const stub = part('Axle stub')
+    for (const p of [tire, rim, bearing, carrier, flange, stub, disc]) {
+      near(p.center[0], front ? -1.345 : 1.345)
+      near(p.center[1], 0.364)
+    }
+    near(tire.center[2], side * halfTrack)
+    near(carrier.inside, 0.714)
+    near(carrier.outside, bearing.inside)
+    near(bearing.outside, flange.inside)
+    near(flange.outside + 0.012, disc.outside)
+    near(disc.outside, rim.inside)
+    near(rim.inside, halfTrack + 0.030)
+    assert(part('Outer CV joint').outside > stub.inside)
+    assert(part('Hub carrier').outside > carrier.inside)
+    assert(part(corner + ' speed pickup').outside < bearing.inside)
+    if (front) assert(part('Front spring perch').outside < tire.inside)
+  }
+})
+
 test('Travel preserves the source coordinate frame and exposes the lower assemblies', () => {
   const home = bounds(sections, 0)
   const open = bounds(sections, 1)

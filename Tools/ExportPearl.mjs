@@ -9,6 +9,7 @@ import { prepareSuspension, addSuspension } from './Suspension.mjs'
 import { addEngineDetails } from './EngineDetails.mjs'
 import { addSteeringDetails } from './SteeringDetails.mjs'
 import { addBrakeDetails } from './BrakeDetails.mjs'
+import { trackCorrection } from './Dimensions.mjs'
 
 const repo = process.argv[2]
 if (!repo) throw new Error('Usage: node Tools/ExportPearl.mjs <pearl-garage checkout with npm ci>')
@@ -176,12 +177,14 @@ for (const mesh of batches) {
     assert.equal(start + indexStart, cursor)
     assert(until > indexStart && (until - indexStart) % 3 === 0 && end > first)
     const delta = new T.Vector3().fromArray(range.offset).add(cargoShift)
+    const correct = trackCorrection(id, name)
     const rgb = new T.Color(0, 0, 0)
     for (let i = first; i < end; i++) {
       point.fromBufferAttribute(position, i).applyMatrix4(matrixWorld)
       n.fromBufferAttribute(normal, i).applyNormalMatrix(normalMatrix)
       // Unused pole vertices and zero-area seam triangles need a unit normal too.
       if (!n.lengthSq()) n.set(0, 1, 0)
+      if (correct) correct(point, n)
       point.toArray(xyz, (base + i) * 6)
       n.toArray(xyz, (base + i) * 6 + 3)
       closed.expandByPoint(point)
