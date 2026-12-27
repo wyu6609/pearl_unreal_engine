@@ -11,9 +11,10 @@ namespace PearlMotion
     bool IsCutaway(const FString& Id, const FString& Name);
     bool IsMoving(const FString& Id, const FString& Name);
 
-    // Angles are cumulative radians. DriveAngle is measured at the road wheel.
+    // Angles are radians. DriveAngle is measured at the road wheel,
+    // SteeringAngle at the handwheel. Brake is normalized pedal travel.
     // CenterMeters is in Pearl Garage coordinates. The output acts on UE vertices
     // in centimetres before adding the part's separate explosion displacement.
     FTransform Evaluate(const FString& Id, const FString& Name, const FVector& CenterMeters,
-        double CrankAngle, double DriveAngle, double Spread);
+        double CrankAngle, double DriveAngle, double Spread, double SteeringAngle = 0., double Brake = 0.);
 }

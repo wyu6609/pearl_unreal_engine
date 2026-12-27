@@ -25,7 +25,10 @@ namespace
         Fixed, Crank, Piston, Rod, Cam, Valve, Spring, Chain,
         Planet, Ring, Sun, Traction, FrontCounter, FrontDiff,
         PumpInner, PumpOuter, RearRotor, RearCounter, RearDiff, RearGear,
-        Axle, Blower, Coolant
+        Axle, Blower, Coolant, RadiatorFan, Wheel, Knuckle,
+        Column, UpperShaft, LowerShaft, Joint, Pinion, PinionInput, Coupling,
+        AssistRotor, Rack, RackBoot, TieRod, Pedal, Pushrod, Bellows,
+        ReturnSpring, Simulator, SimulatorSpring
     };
 
     EMotion Classify(const FString& Id, const FString& Name)
@@ -78,10 +81,50 @@ namespace
                 Matches(Name, {TEXT("Output spline"), TEXT("Spline land"), TEXT("Differential side gear"),
                 TEXT("Crown wheel spoke"), TEXT("Ring bolt"), TEXT("Ring gear flange")})) return M::RearDiff;
         }
-        else if (Id == TEXT("suspension") && Matches(Name, {TEXT("Splined output shaft"),
-            TEXT("Inner tripod housing"), TEXT("Retaining ring"), TEXT("Half-shaft"), TEXT("Vibration damper"),
-            TEXT("CV joint gaiter"), TEXT("Gaiter band"), TEXT("Shaft clip"), TEXT("Outer CV joint"),
-            TEXT("Axle stub")})) return M::Axle;
+        else if (Id == TEXT("suspension") || Id == TEXT("rearAxle") || Id == TEXT("rearLinks"))
+        {
+            if (Matches(Name, {TEXT("Splined output shaft"), TEXT("Inner tripod housing"),
+                TEXT("Retaining ring"), TEXT("Half-shaft"), TEXT("Vibration damper"),
+                TEXT("CV joint gaiter"), TEXT("Gaiter band"), TEXT("Shaft clip")})) return M::Axle;
+            if (Matches(Name, {TEXT("Outer CV joint"), TEXT("Axle stub"), TEXT("Hub flange"),
+                TEXT("Wheel stud"), TEXT("Axle nut")})) return M::Wheel;
+            if (Id == TEXT("suspension") && Matches(Name, {TEXT("Hub carrier"), TEXT("Ball joint support"),
+                TEXT("Bearing carrier"), TEXT("Wheel bearing")})) return M::Knuckle;
+        }
+        // Pearl's legacy wheel barrel label mentions a shield. The actual
+        // splash shield belongs to the fixed side of the brake assembly.
+        else if (Id == TEXT("wheels")) return M::Wheel;
+        else if (Id == TEXT("brakes")) return Name.Contains(TEXT("brake disc")) ? M::Wheel : M::Knuckle;
+        else if (Id == TEXT("steering"))
+        {
+            if (Name == TEXT("Steering wheel") || Name.StartsWith(TEXT("Steering input "))) return M::Column;
+            if (Name == TEXT("Upper intermediate shaft") || Name == TEXT("Collapsible sleeve")) return M::UpperShaft;
+            if (Name == TEXT("Steering intermediate shaft")) return M::LowerShaft;
+            if (Matches(Name, {TEXT("Universal joint yoke"), TEXT("Forged yoke ear"),
+                TEXT("Cross trunnion"), TEXT("Cross pivot")})) return M::Joint;
+            if (Name == TEXT("Steering pinion") || Name == TEXT("Pinion tooth")) return M::Pinion;
+            if (Name == TEXT("Pinion input")) return M::PinionInput;
+            if (Name == TEXT("Pinion coupling")) return M::Coupling;
+            if (Name == TEXT("Assist motor shaft") || Name == TEXT("Assist motor rotor")) return M::AssistRotor;
+            if (Matches(Name, {TEXT("Rack bar"), TEXT("Rack tooth"), TEXT("Inner tie rod")})) return M::Rack;
+            if (Name == TEXT("Steering rack boot fold")) return M::RackBoot;
+            if (Name == TEXT("Tie rod end")) return M::TieRod;
+            if (Name == TEXT("Steering arm") || Name == TEXT("Outer tie-rod joint")) return M::Knuckle;
+        }
+        else if (Id == TEXT("brakeControl") || Id == TEXT("brakeLines"))
+        {
+            if (Matches(Name, {TEXT("Brake pedal arm"), TEXT("Brake pedal pad"),
+                TEXT("Brake pedal ribs"), TEXT("Brake pedal pin")})) return M::Pedal;
+            if (Name == TEXT("Brake pushrod") || Name.StartsWith(TEXT("Master piston "))) return M::Pushrod;
+            if (Name == TEXT("Pushrod bellows")) return M::Bellows;
+            if (Name == TEXT("Master return spring")) return M::ReturnSpring;
+            if (Name == TEXT("Stroke simulator piston")) return M::Simulator;
+            if (Name == TEXT("Stroke simulator spring")) return M::SimulatorSpring;
+            if (Name == TEXT("Caliper banjo") || Name == TEXT("Banjo bolt") ||
+                Name.EndsWith(TEXT("speed pickup"))) return M::Knuckle;
+        }
+        else if (Id == TEXT("cooling") && Matches(Name, {TEXT("Radiator fan blade"), TEXT("Fan hub")}))
+            return M::RadiatorFan;
         else if (Id == TEXT("battery") && Matches(Name, {TEXT("Impeller blade"), TEXT("Fan plate")})) return M::Blower;
         else if (Id == TEXT("inverter") && Matches(Name, {TEXT("Pump rotor sleeve"), TEXT("Pump spindle"),
             TEXT("Coolant pump impeller"), TEXT("Impeller vane")})) return M::Coolant;
@@ -106,6 +149,107 @@ namespace
     constexpr double MotorX = CrankX + 244.0;
     constexpr double AxleX = 1345.0;
     constexpr double AxleY = 364.0;
+
+    // Keep the shaft axes in the same frame as SteeringDetails.mjs. All
+    // motions below happen before the per-piece explosion offset is added.
+    FTransform Steering(EMotion Motion, const FVector& Center, double Angle, double Road)
+    {
+        using M = EMotion;
+        const double Side = Center.Z < 0.0 ? -1.0 : 1.0;
+        const double Yaw = Angle / 14.3;
+        const FVector Kingpin = Point(-AxleX, AxleY, Side * 685.0);
+        if (Motion == M::Knuckle || Motion == M::Wheel)
+        {
+            const bool bFront = Center.X < 0.0;
+            const FTransform Turn = bFront ? SpinAt(Kingpin, Yaw, FVector::UpVector) : FTransform::Identity;
+            if (Motion == M::Knuckle) return Turn;
+            // FTransform composes from left to right. Turn the axle after
+            // spinning the rim, so a steered wheel rolls about its local Y.
+            return SpinAt(Point(bFront ? -AxleX : AxleX, AxleY), Road) * Turn;
+        }
+        if (Angle == 0.0) return FTransform::Identity;
+
+        // The tie rod joint sits 142 mm aft of the steering axis. Both sides
+        // share the same rack displacement in this small-angle demonstration.
+        const FVector RackTravel = Point(0.0, 0.0, 142.0 * FMath::Sin(Yaw));
+        if (Motion == M::Rack) return FTransform(RackTravel);
+        if (Motion == M::RackBoot)
+        {
+            const double T = FMath::Clamp((FMath::Abs(Center.Z) - 336.0) / 110.0, 0.0, 1.0);
+            return FTransform(RackTravel * T);
+        }
+        if (Motion == M::TieRod)
+        {
+            // Pivot the outer link between its moving ball stud and the
+            // inner rod. Their 11 mm overlap absorbs the small axial slip.
+            const FVector Inner = Point(-1160, 365, Side * 542.0);
+            const FVector Ball = Point(-1203, 362, Side * 648.0);
+            const FVector Target = SpinAt(Kingpin, Yaw, FVector::UpVector).TransformPosition(Ball);
+            const FQuat Q = FQuat::FindBetweenVectors(Inner - Ball, Inner + RackTravel - Target);
+            return FTransform(Q, Target - Q.RotateVector(Ball));
+        }
+
+        const FVector Hub = Point(-500, 1045, 394);
+        const FVector Axis(-FMath::Cos(.305), 0., FMath::Sin(.305));
+        const FVector Top = Hub - Axis * 30.6;
+        const FVector Middle = Point(-933, 811, 397);
+        const FVector Bottom = Point(-1101, 544, 358);
+        const FVector Upper = (Top - Middle).GetSafeNormal();
+        const FVector Pinion = Point(-1188, 365, 319);
+        const FVector PinionAxis = Point(.313, .944, .105).GetSafeNormal();
+        switch (Motion)
+        {
+        case M::Column: return SpinAt(Hub, Angle, Axis);
+        case M::UpperShaft: return SpinAt(Middle, Angle, Upper);
+        case M::Joint:
+            if (Center.Y > 890.0) return SpinAt(Top, Angle, Axis);
+            return SpinAt(Center.Y > 680.0 ? Middle : Bottom, Angle, Upper);
+        case M::LowerShaft:
+        {
+            // Pearl exports the bent lower shaft as a single rigid tube.
+            // Split the runout between the bend and the two end couplings.
+            const FVector LowerAxis = (Middle - Point(-1160, 365, 338)).GetSafeNormal();
+            return SpinAt((Middle + Bottom) * .5, Angle, LowerAxis);
+        }
+        case M::Pinion: return SpinAt(Pinion, Angle, PinionAxis);
+        case M::PinionInput:
+        {
+            const FVector Base = Pinion + PinionAxis * 2.4;
+            return SpinAt(Base, Angle, (Point(-1132, 435, 346) - Base).GetSafeNormal());
+        }
+        case M::Coupling:
+            return SpinAt(Point(Center.X, Center.Y, Center.Z), Angle, Point(14, 29).GetSafeNormal());
+        case M::AssistRotor: return SpinAt(Point(-1096, 369), 12.0 * Angle);
+        default: return FTransform::Identity;
+        }
+    }
+
+    FTransform BrakeTravel(EMotion Motion, const FVector& Center, double Brake)
+    {
+        using M = EMotion;
+        const double Stroke = FMath::Clamp(Brake, 0.0, 1.0);
+        if (Stroke == 0.0) return FTransform::Identity;
+        const double Travel = 1.05 * Stroke;
+        const auto Compress = [Travel](double Seat, double Length)
+        {
+            const double Fraction = Travel / Length;
+            return FTransform(FQuat::Identity, FVector(Seat * Fraction, 0., 0.), FVector(1. - Fraction, 1., 1.));
+        };
+        switch (Motion)
+        {
+        case M::Pedal: return SpinAt(Point(-812, 770, 423), -.15 * Stroke);
+        case M::Bellows:
+            return FTransform(FVector(Travel * FMath::Clamp((Center.X + 975.) / 37., 0., 1.), 0., 0.));
+        case M::SimulatorSpring: return Compress(115.3, 7.9);
+        case M::ReturnSpring:
+            // Both master pistons advance together. Only the spring
+            // against the fixed end seat shortens.
+            if (Center.X < -1100.) return Compress(113.9, 3.2);
+            break;
+        default: break;
+        }
+        return FTransform(FVector(Travel, 0., 0.));
+    }
 
     int32 Cylinder(double Z)
     {
@@ -236,6 +380,12 @@ namespace
 
 bool IsCutaway(const FString& Id, const FString& Name)
 {
+    if (Id == TEXT("brakeControl")) return Name.StartsWith(TEXT("Brake shell "));
+    if (Id == TEXT("steering"))
+    {
+        return Name.StartsWith(TEXT("Column shell")) || Matches(Name, {TEXT("Steering rack"),
+            TEXT("Electric steering assist"), TEXT("Cooling fin"), TEXT("Assist reduction housing")});
+    }
     if (Id == TEXT("engine"))
     {
         return Matches(Name, {TEXT("Cylinder block"), TEXT("Deck face"), TEXT("Head gasket"),
@@ -288,7 +438,7 @@ bool IsMoving(const FString& Id, const FString& Name)
 }
 
 FTransform Evaluate(const FString& Id, const FString& Name, const FVector& CenterMeters,
-    double CrankAngle, double DriveAngle, double Spread)
+    double CrankAngle, double DriveAngle, double Spread, double SteeringAngle, double Brake)
 {
     using M = EMotion;
     const M Motion = Classify(Id, Name);
@@ -340,7 +490,15 @@ FTransform Evaluate(const FString& Id, const FString& Name, const FVector& Cente
     case M::RearRotor: return SpinAt(Point(RearMotorX, AxleY), RearMotor);
     case M::RearDiff: return SpinAt(Point(AxleX, AxleY), DriveAngle);
     case M::Axle: return SpinAt(Point(Center.X < 0.0 ? -AxleX : AxleX, AxleY), DriveAngle);
+    case M::Wheel: case M::Knuckle: case M::Column: case M::UpperShaft: case M::LowerShaft:
+    case M::Joint: case M::Pinion: case M::PinionInput: case M::Coupling: case M::AssistRotor:
+    case M::Rack: case M::RackBoot: case M::TieRod:
+        return Steering(Motion, Center, SteeringAngle, DriveAngle);
+    case M::Pedal: case M::Pushrod: case M::Bellows: case M::ReturnSpring:
+    case M::Simulator: case M::SimulatorSpring:
+        return BrakeTravel(Motion, Center, Brake);
     // Electrically driven auxiliaries use illustrative display speeds.
+    case M::RadiatorFan: return SpinAt(Point(-1965, 574), DriveAngle * 8.0, FVector::ForwardVector);
     case M::Blower: return SpinAt(Point(693.0, 500.0, -546.0), DriveAngle * 7.0, FVector::UpVector);
     case M::Coolant: return SpinAt(Point(-1835.0, 616.0, -18.0), DriveAngle * 11.0, FVector::ForwardVector);
     default: return FTransform::Identity;
