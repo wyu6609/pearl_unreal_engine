@@ -21,7 +21,9 @@ test('Original Pearl has complete inspection groups and no alternate equipment',
     assert.equal(preset.build[key], false)
   const groups = new Set(sections.map(s => s.id))
   for (const id of ['engine', 'powerSplit', 'MG1', 'MG2', 'rear', 'inverter', 'battery', 'cables',
-    'suspension', 'wheels', 'brakes', 'lampLeft', 'lampRight', 'moonroof', 'wiring', 'roofWiring'])
+    'suspension', 'strut', 'rearShock', 'rearSpring', 'rearAxle', 'rearFrame', 'rearLinks',
+    'steering', 'cooling', 'manifold', 'wheels', 'brakes', 'brakeControl', 'lampLeft', 'lampRight', 'moonroof',
+    'wiring', 'roofWiring'])
     assert(groups.has(id), id)
   assert(![...groups].some(id => /^(trail|sport|tow|rack|inner|outer|tent|roofkit)/.test(id)))
   const cells = new Set(sections.filter(s => s.id === 'battery' && /^Li-ion cell C\d{3}$/.test(s.name)).map(s => s.name))
@@ -74,6 +76,82 @@ function bounds(ranges, spread) {
   }
   return { min, max }
 }
+
+function parts(id, name, expected) {
+  const found = sections.filter(s => s.id === id && s.name === name)
+  assert.equal(found.length, expected, id + ' / ' + name)
+  return found.sort((a, b) => a.offset[2] - b.offset[2])
+}
+
+test('Independent rear springs and shocks have distinct mounts and travel out from each hub', () => {
+  const hubs = parts('rearLinks', 'Hub carrier', 2)
+  const springs = parts('rearSpring', 'Rear SE coil spring', 2)
+  const shocks = parts('rearShock', 'Gas damper', 2)
+  const eyes = parts('rearShock', 'Lower shock mount', 2)
+  const pins = parts('rearLinks', 'Rear axle carrier pin', 2)
+  const seats = parts('rearSpring', 'Rear spring seat', 4)
+  const arms = parts('rearLinks', 'Rear lower arm No. 2', 2)
+  parts('rearShock', 'Upper shock mount', 2)
+  parts('rearShock', 'Upper shock mount bolt', 4)
+  parts('rearShock', 'Shock plate washer', 2)
+  parts('rearShock', 'Shock carrier pin nut', 2)
+  parts('rearLinks', 'Rear lower arm No. 1', 2)
+  parts('rearLinks', 'Rear upper control arm', 2)
+  parts('rearLinks', 'Trailing arm', 2)
+  parts('rearFrame', 'Rear cradle rail', 2)
+  parts('rearFrame', 'Anti-roll bar', 1)
+  parts('rearAxle', 'Half-shaft', 2)
+  for (const i of [0, 1]) {
+    const side = i ? 1 : -1
+    const eye = bounds([eyes[i]], 0), pin = bounds([pins[i]], 0)
+    for (const axis of [0, 1]) {
+      const center = box => (box.min[axis] + box.max[axis]) / 2
+      assert(Math.abs(center(eye) - center(pin)) < 0.001)
+    }
+    assert(pin.min[2] < eye.min[2] && pin.max[2] > eye.max[2])
+    const base = bounds(seats.slice(i * 2, i * 2 + 2), 0)
+    assert(Math.abs(base.min[1] - bounds([arms[i]], 0).max[1]) < 0.001)
+    assert(side * springs[i].offset[2] > side * hubs[i].offset[2])
+    assert(side * shocks[i].offset[2] > side * springs[i].offset[2])
+    for (const spread of [0, 0.5, 1]) {
+      const spring = bounds([springs[i]], spread), shock = bounds([shocks[i]], spread)
+      assert(i ? shock.min[2] > spring.max[2] : shock.max[2] < spring.min[2])
+    }
+  }
+})
+
+test('MacPherson stacks, wishbones and the front crossmember remain ahead of the cabin', () => {
+  for (const name of ['Front strut body', 'Front strut piston rod', 'SE front coil',
+    'Front spring perch', 'Front strut support bearing', 'Front strut mount'])
+    assert(bounds(parts('strut', name, 2), 0).max[0] < -1)
+  parts('strut', 'Strut tower stud', 6)
+  parts('strut', 'Strut to knuckle bolt', 4)
+  parts('suspension', 'Front lower wishbone', 2)
+  parts('suspension', 'Front crossmember rail', 2)
+  parts('suspension', 'Anti-roll bar', 1)
+  assert(bounds(sections.filter(s => s.id === 'suspension'), 0).max[0] < 0)
+})
+
+test('Steering and engine detail groups have named components for inspection and motion', () => {
+  parts('shell', 'Steering wheel', 46)
+  parts('steering', 'Steering rack', 1)
+  parts('steering', 'Steering input shaft', 1)
+  parts('steering', 'Tie rod end', 2)
+  parts('manifold', 'Intake runner coupler', 4)
+  parts('manifold', 'Exhaust runner', 4)
+  for (const name of ['Exhaust collector', 'Downpipe flange', 'Fuel rail']) parts('manifold', name, 1)
+  parts('cooling', 'Radiator fan blade', 7)
+  for (const name of ['Engine radiator core', 'A/C condenser core', 'Upper radiator hose', 'Lower radiator hose'])
+    parts('cooling', name, 1)
+})
+
+test('Brake control has two circuits and four separate corner connections', () => {
+  for (const n of [1, 2]) parts('brakeControl', 'Master circuit ' + n, 1)
+  for (const corner of ['Front LH', 'Front RH', 'Rear LH', 'Rear RH']) {
+    for (const connection of ['brake tube', 'flex hose', 'wheel speed lead', 'speed pickup'])
+      parts('brakeControl', corner + ' ' + connection, 1)
+  }
+})
 
 test('Travel preserves the source coordinate frame and exposes the lower assemblies', () => {
   const home = bounds(sections, 0)

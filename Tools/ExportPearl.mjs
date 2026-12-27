@@ -5,6 +5,10 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { registerHooks } from 'node:module'
 import { endianness } from 'node:os'
+import { prepareSuspension, addSuspension } from './Suspension.mjs'
+import { addEngineDetails } from './EngineDetails.mjs'
+import { addSteeringDetails } from './SteeringDetails.mjs'
+import { addBrakeDetails } from './BrakeDetails.mjs'
 
 const repo = process.argv[2]
 if (!repo) throw new Error('Usage: node Tools/ExportPearl.mjs <pearl-garage checkout with npm ci>')
@@ -60,17 +64,36 @@ paint.setPaint(preset.build.paint)
 indexParts(ensureEngine())
 pose({})
 body.getObjectByName('engine-bay').visible = true
+body.getObjectByName('steering-wheel')?.traverse(m => { if (m.isMesh) m.name = 'Steering wheel' })
 const view = makeExploded(parts, makeWheels(), null, null, paint.tint)
 view.root.updateMatrixWorld(true)
 // The base liftgate carries an optional black overlay. The garage hides it at
 // runtime, but makeExploded still emits it as a separate material batch.
-const batches = view.root.children.filter(item => {
+const stock = view.root.children.filter(item => {
   const { ranges } = item.userData
   if (!ranges) return false
   if (preset.build.spoiler || item.name !== 'liftgate' || item.material.name !== 'Gloss black roof spoiler') return true
   assert(ranges.every(r => r.name === 'Roof spoiler'), 'Unexpected parts in the optional spoiler batch')
   return false
 })
+const batches = prepareSuspension(T, stock)
+const additions = new T.Group()
+addSuspension(T, additions)
+addEngineDetails(T, additions)
+addSteeringDetails(T, additions)
+addBrakeDetails(T, additions)
+additions.updateMatrixWorld(true)
+for (const group of additions.children) {
+  group.traverse(mesh => {
+    if (!mesh.isMesh) return
+    const { geometry, material, matrixWorld } = mesh
+    const end = geometry.attributes.position.count
+    const until = geometry.index?.count ?? end
+    const range = { name: mesh.name, first: 0, end, indexStart: 0, until, offset: mesh.userData.offset }
+    assert(range.name && range.offset?.length === 3)
+    batches.push({ name: group.name, geometry, material, matrixWorld, userData: { ranges: [range] } })
+  })
+}
 const total = f => batches.reduce((sum, item) => sum + f(item), 0)
 const vertices = total(m => m.geometry.attributes.position.count)
 const indices = total(m => m.geometry.index?.count ?? m.geometry.attributes.position.count)
