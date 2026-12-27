@@ -2,9 +2,11 @@
 
 Explore the **2022 RAV4 Hybrid SE AWD (XA50)** in Unreal Engine 5.9. The Pearl Garage preset opens fully assembled. Pull the body apart, reveal the running chassis and follow the path from the front motor back to the battery.
 
-![Pearl white RAV4 complete, exploded and reassembled, then the exposed hybrid drivetrain and suspension separating and returning to position](Docs/Toyota-RAV4-XA50.gif)
+**[▶ Watch the full documentary on Google Drive](https://drive.google.com/file/d/1AibS68XgNEFocaxUq6F9ICtFxZce2eHf/view?usp=sharing)** · 2 min 29 s · 1080p · Narrated in English
 
-[Open the GIF](Docs/Toyota-RAV4-XA50.gif) | [Watch the narrated film (2 min 29 s)](Docs/Toyota-RAV4-XA50.mp4) | [English subtitles](Docs/Toyota-RAV4-XA50.srt) | [XA50 measurements and sources](Docs/XA50.md) | [Hybrid system](Docs/Hybrid.md)
+[![Watch the documentary. The RAV4 body and hybrid drivetrain separate and reassemble in this animated preview.](Docs/Toyota-RAV4-XA50.gif)](https://drive.google.com/file/d/1AibS68XgNEFocaxUq6F9ICtFxZce2eHf/view?usp=sharing)
+
+[Open the GIF](Docs/Toyota-RAV4-XA50.gif) | [MP4 file on GitHub](Docs/Toyota-RAV4-XA50.mp4) | [English subtitles](Docs/Toyota-RAV4-XA50.srt) | [XA50 measurements and sources](Docs/XA50.md) | [Hybrid system](Docs/Hybrid.md)
 
 ## Launch on Windows
 
@@ -42,7 +44,7 @@ All **20 views** open at **0% separation**, fully assembled with covers in place
 
 ## Documentary
 
-[Preview the first 11 seconds](Docs/Pearl.webp) or play the full film in the viewer. The film uses the same live cutaways as the viewer, with a dedicated score, mechanical sound effects and narration. The MP4 includes eight chapters and selectable English captions. Chapter markers depend on player support.
+[Watch on Google Drive](https://drive.google.com/file/d/1AibS68XgNEFocaxUq6F9ICtFxZce2eHf/view?usp=sharing), [preview the first 11 seconds](Docs/Pearl.webp) or press **T** in the Unreal viewer. The film pairs live cutaways with narration, mechanical sound effects and an original score. The MP4 includes eight chapters and selectable English captions. Chapter markers depend on player support.
 
 | Start | Chapter | Start | Chapter |
 | --- | --- | --- | --- |
