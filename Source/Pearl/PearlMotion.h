@@ -1,0 +1,19 @@
+#pragma once
+
+#include "CoreMinimal.h"
+
+namespace PearlMotion
+{
+    enum class EDrive : uint8 { Electric, Hybrid, Regen };
+
+    // Remove covers in cutaway mode. Leave rotating and reciprocating parts separate
+    // at import so their individual pivots remain available to Evaluate.
+    bool IsCutaway(const FString& Id, const FString& Name);
+    bool IsMoving(const FString& Id, const FString& Name);
+
+    // Angles are cumulative radians. DriveAngle is measured at the road wheel.
+    // CenterMeters is in Pearl Garage coordinates. The output acts on UE vertices
+    // in centimetres before adding the part's separate explosion displacement.
+    FTransform Evaluate(const FString& Id, const FString& Name, const FVector& CenterMeters,
+        double CrankAngle, double DriveAngle, double Spread);
+}

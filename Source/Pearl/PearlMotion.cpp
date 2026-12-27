@@ -1,0 +1,349 @@
+#include "PearlMotion.h"
+
+#include <initializer_list>
+
+namespace PearlMotion
+{
+namespace
+{
+    bool Matches(const FString& Name, std::initializer_list<const TCHAR*> Choices)
+    {
+        for (const TCHAR* Choice : Choices)
+        {
+            if (Name == Choice)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // Bind by the stable inspection labels in engineInternals.js, hybridLayout.js
+    // and underpinnings.js. Bearings, cases and stators must stay fixed.
+    enum class EMotion : uint8
+    {
+        Fixed, Crank, Piston, Rod, Cam, Valve, Spring, Chain,
+        Planet, Ring, Sun, Traction, FrontCounter, FrontDiff,
+        PumpInner, PumpOuter, RearRotor, RearCounter, RearDiff, RearGear,
+        Axle, Blower, Coolant
+    };
+
+    EMotion Classify(const FString& Id, const FString& Name)
+    {
+        using M = EMotion;
+        if (Id == TEXT("engine"))
+        {
+            if (Name == TEXT("Timing chain roller")) return M::Chain;
+            if (Name.StartsWith(TEXT("Crank")) && Name != TEXT("Crank ladder bolt")) return M::Crank;
+            if (Matches(Name, {TEXT("Main journal"), TEXT("Pulley groove")})) return M::Crank;
+            if (Name.StartsWith(TEXT("Piston")) || Matches(Name, {TEXT("Wrist pin"),
+                TEXT("Compression ring"), TEXT("Oil control ring")})) return M::Piston;
+            if (Matches(Name, {TEXT("Small end"), TEXT("Connecting rod web"), TEXT("Rod flange"),
+                TEXT("Big end"), TEXT("Rod bearing shell")})) return M::Rod;
+            if (Name.Contains(TEXT("phaser")) || Name.EndsWith(TEXT("camshaft")) ||
+                Matches(Name, {TEXT("Cam lobe"), TEXT("Timing sprocket")})) return M::Cam;
+            if (Name == TEXT("Valve spring")) return M::Spring;
+            if (Matches(Name, {TEXT("Hydraulic lifter"), TEXT("Spring retainer"),
+                TEXT("Valve stem"), TEXT("Intake valve"), TEXT("Exhaust valve")})) return M::Valve;
+        }
+        else if (Id == TEXT("powerSplit"))
+        {
+            if (Name == TEXT("Planet pinion")) return M::Planet;
+            if (Name == TEXT("MG1 sun gear")) return M::Sun;
+            if (Matches(Name, {TEXT("Internal ring gear"), TEXT("Compound output gear"),
+                TEXT("Parking lock gear")})) return M::Ring;
+            if (Name != TEXT("Ring thrust washer")) return M::Crank; // carrier, input damper and pins
+        }
+        else if (Id == TEXT("MG1") || Id == TEXT("MG2"))
+        {
+            if (Name.Contains(TEXT(" rotor")) || Name.EndsWith(TEXT(" shaft")) ||
+                Name.EndsWith(TEXT(" magnet"))) return Id == TEXT("MG1") ? M::Sun : M::Traction;
+        }
+        else if (Id == TEXT("transaxle"))
+        {
+            if (Name == TEXT("MG2 reduction gear")) return M::Traction;
+            if (Name == TEXT("Oil pump inner rotor")) return M::PumpInner;
+            if (Name == TEXT("Oil pump outer rotor")) return M::PumpOuter;
+            if (Name.StartsWith(TEXT("Counter")) || Name == TEXT("Final drive pinion")) return M::FrontCounter;
+            if (Matches(Name, {TEXT("Front differential"), TEXT("Differential bolt"),
+                TEXT("Differential ring gear")})) return M::FrontDiff;
+        }
+        else if (Id == TEXT("rear"))
+        {
+            if (Name.StartsWith(TEXT("Reduction gear")) || Name == TEXT("Gear shoulder")) return M::RearGear;
+            if (Name == TEXT("Countershaft")) return M::RearCounter;
+            if (Matches(Name, {TEXT("Permanent magnet rotor"), TEXT("Rotor shaft"),
+                TEXT("Rotor magnet"), TEXT("Rotor balance ring"), TEXT("Pinion spindle")})) return M::RearRotor;
+            if (Name.StartsWith(TEXT("Spider ")) || Name.StartsWith(TEXT("Differential cage")) ||
+                Matches(Name, {TEXT("Output spline"), TEXT("Spline land"), TEXT("Differential side gear"),
+                TEXT("Crown wheel spoke"), TEXT("Ring bolt"), TEXT("Ring gear flange")})) return M::RearDiff;
+        }
+        else if (Id == TEXT("suspension") && Matches(Name, {TEXT("Splined output shaft"),
+            TEXT("Inner tripod housing"), TEXT("Retaining ring"), TEXT("Half-shaft"), TEXT("Vibration damper"),
+            TEXT("CV joint gaiter"), TEXT("Gaiter band"), TEXT("Shaft clip"), TEXT("Outer CV joint"),
+            TEXT("Axle stub")})) return M::Axle;
+        else if (Id == TEXT("battery") && Matches(Name, {TEXT("Impeller blade"), TEXT("Fan plate")})) return M::Blower;
+        else if (Id == TEXT("inverter") && Matches(Name, {TEXT("Pump rotor sleeve"), TEXT("Pump spindle"),
+            TEXT("Coolant pump impeller"), TEXT("Impeller vane")})) return M::Coolant;
+        return M::Fixed;
+    }
+
+    // All shaft origins below are in the source model's millimetres. The
+    // transverse source Z axis maps to UE -Y, with a change of handedness.
+    FVector Point(double X, double Y, double Z = 0.0)
+    {
+        return FVector(-0.1 * X, -0.1 * Z, 0.1 * Y);
+    }
+
+    FTransform SpinAt(const FVector& Pivot, double Angle, const FVector& Axis = FVector::RightVector)
+    {
+        const FQuat Q(Axis, Angle);
+        return FTransform(Q, Pivot - Q.RotateVector(Pivot));
+    }
+
+    constexpr double CrankX = -1583.0;
+    constexpr double CrankY = 511.0;
+    constexpr double MotorX = CrankX + 244.0;
+    constexpr double AxleX = 1345.0;
+    constexpr double AxleY = 364.0;
+
+    int32 Cylinder(double Z)
+    {
+        // Cylinder centres: -295, -195, -95, +5 mm.
+        return FMath::Clamp(FMath::RoundToInt32((Z + 295.0) / 100.0), 0, 3);
+    }
+
+    FTransform SliderCrank(EMotion Motion, double Z, double Angle)
+    {
+        // The two inner throws are 180 degrees out of phase with the outer
+        // pair. Solve the small end on the bore axis, keeping rod length fixed.
+        constexpr double RodLength = 159.0;
+        const int32 Index = Cylinder(Z);
+        const double Throw = (Index == 0 || Index == 3) ? 51.74 : -51.74;
+        const double PinX = -Throw * FMath::Sin(Angle);
+        const double PinY = Throw * FMath::Cos(Angle);
+        const double Rise = FMath::Sqrt(RodLength * RodLength - PinX * PinX);
+        if (Motion == EMotion::Piston)
+        {
+            return FTransform(Point(0.0, PinY - Throw + Rise - RodLength));
+        }
+        const FVector RestPin = Point(CrankX, CrankY + Throw);
+        const FVector NewPin = Point(CrankX + PinX, CrankY + PinY);
+        const FQuat Q(FVector::RightVector, FMath::Atan2(PinX, Rise));
+        return FTransform(Q, NewPin - Q.RotateVector(RestPin));
+    }
+
+    FTransform ValveTrain(EMotion Motion, const FVector& Center, double Angle)
+    {
+        // Idealised four-stroke events, 1-3-4-2. A smooth 8 mm lift shows
+        // the sequence without claiming to emulate Toyota's VVT calibration.
+        constexpr int32 FiringSlot[] = {0, 3, 1, 2};
+        const int32 Stroke = Center.X < CrankX ? 2 : 1; // intake / exhaust after firing
+        const double Phase = FMath::Fmod(Angle / UE_DOUBLE_PI - FiringSlot[Cylinder(Center.Z)] - Stroke + 8.0, 4.0);
+        const double Lift = Phase < 1.0 ? 8.0 * FMath::Square(FMath::Sin(UE_DOUBLE_PI * Phase)) : 0.0;
+        if (Motion == EMotion::Spring)
+        {
+            // Keep the lower spring seat at y=802 mm while the retainer moves.
+            const double Compression = Lift / 43.0;
+            return FTransform(FQuat::Identity, Point(0.0, 802.0 * Compression),
+                FVector(1.0, 1.0, 1.0 - Compression));
+        }
+        return FTransform(Point(0.0, -Lift));
+    }
+
+    FTransform TimingChain(const FVector& Center, double Angle)
+    {
+        // Arc-length samples in clockwise order, from the 104 exported roller
+        // centres relative to the crank's X. Keep the source rail shape at the
+        // two guide bends instead of approximating it with a triangular belt.
+        static const FVector2D Track[] = {
+            {-99, 877}, {-97.494, 887.273}, {-94.884, 897.33}, {-90.778, 906.847},
+            {-84.738, 915.263}, {-76.483, 921.457}, {-66.622, 924.611}, {-56.376, 926.332},
+            {-46.116, 927.785}, {-35.805, 928.715}, {-25.399, 929.305}, {-15.024, 929.653},
+            {-4.618, 929.807}, {5.779, 929.782}, {16.176, 929.579}, {26.548, 929.178},
+            {36.952, 928.527}, {47.313, 927.507}, {57.522, 926.047}, {67.749, 924.294},
+            {77.523, 920.884}, {85.555, 914.391}, {91.387, 905.834}, {95.289, 896.216},
+            {97.719, 886.138}, {99.108, 875.873}, {99.447, 865.559}, {98.992, 855.179},
+            {98.034, 844.806}, {96.729, 834.449}, {95.187, 824.218}, {93.454, 814.002},
+            {91.567, 803.772}, {89.558, 793.539}, {87.467, 783.377}, {85.301, 773.218},
+            {83.074, 763.054}, {80.807, 752.915}, {78.507, 742.773}, {76.19, 732.636},
+            {73.876, 722.538}, {71.555, 712.372}, {69.26, 702.216}, {67.013, 692.088},
+            {64.836, 681.989}, {62.712, 671.818}, {60.59, 661.722}, {58.43, 651.552},
+            {56.245, 641.374}, {54.039, 631.202}, {51.815, 621.062}, {49.562, 610.91},
+            {47.282, 600.762}, {44.976, 590.641}, {42.636, 580.525}, {40.247, 570.38},
+            {37.813, 560.253}, {35.322, 550.151}, {32.757, 540.072}, {30.085, 530.014},
+            {27.254, 520.01}, {24.116, 510.082}, {20.512, 500.523}, {14.123, 492.568},
+            {4.602, 488.547}, {-5.667, 488.807}, {-15.017, 493.204}, {-20.937, 501.527},
+            {-24.485, 511.235}, {-27.475, 521.085}, {-30.212, 531.105}, {-32.805, 541.196},
+            {-35.302, 551.333}, {-37.725, 561.475}, {-40.071, 571.536}, {-42.388, 581.665},
+            {-44.675, 591.838}, {-46.926, 601.985}, {-49.148, 612.129}, {-51.351, 622.299},
+            {-53.53, 632.454}, {-55.696, 642.636}, {-57.844, 652.816}, {-59.967, 662.95},
+            {-62.09, 673.156}, {-64.202, 683.372}, {-66.297, 693.566}, {-68.372, 703.585},
+            {-70.577, 713.767}, {-72.84, 723.876}, {-75.155, 733.999}, {-77.499, 744.131},
+            {-79.851, 754.26}, {-82.191, 764.38}, {-84.507, 774.517}, {-86.778, 784.667},
+            {-88.983, 794.819}, {-91.095, 804.968}, {-93.097, 815.169}, {-94.95, 825.42},
+            {-96.601, 835.697}, {-97.98, 846.007}, {-98.982, 856.354}, {-99.43, 866.72},
+        };
+        constexpr int32 N = UE_ARRAY_COUNT(Track);
+        const FVector2D Rest(Center.X - CrankX, Center.Y);
+        int32 Index = 0;
+        double Closest = UE_DOUBLE_BIG_NUMBER;
+        for (int32 I = 0; I < N; ++I)
+        {
+            const double Distance = (Track[I] - Rest).SizeSquared();
+            if (Distance < Closest)
+            {
+                Index = I;
+                Closest = Distance;
+            }
+        }
+        // 23 mm pitch radius at the crank, 46 mm at the cams.
+        const double Progress = FMath::Fmod(Angle * 23.0 / 1080.0894, 1.0);
+        const double Sample = Index + N * (1.0 - Progress);
+        const int32 Base = FMath::FloorToInt32(Sample);
+        const FVector2D P = FMath::Lerp(Track[Base % N], Track[(Base + 1) % N], Sample - Base);
+        return FTransform(Point(P.X - Track[Index].X, P.Y - Track[Index].Y));
+    }
+
+    FTransform PlanetGear(const FVector& Center, double Carrier, double Ring)
+    {
+        // The pin orbits with the input carrier, while the planet spins about
+        // its own pin. Snap asymmetric gear bounds to the four known pin axes.
+        const FVector Origin = Point(CrankX, CrankY);
+        const double X = Center.X - CrankX;
+        const double Y = Center.Y - CrankY;
+        const FVector Arm = FMath::Abs(X) > FMath::Abs(Y)
+            ? Point(FMath::Sign(X) * 52.65, 0.0) : Point(0.0, FMath::Sign(Y) * 52.65);
+        const FQuat Orbit(FVector::RightVector, Carrier);
+        const FQuat Spin(FVector::RightVector, Carrier + (Ring - Carrier) * (78.0 / 23.0));
+        return FTransform(Spin, Origin + Orbit.RotateVector(Arm) - Spin.RotateVector(Origin + Arm));
+    }
+
+    FTransform FrontMachine(double ShaftX, double Angle, const FVector& Center, bool bMagnet, double Spread)
+    {
+        const FVector Origin = Point(ShaftX, CrankY);
+        FTransform Result = SpinAt(Origin, Angle);
+        if (bMagnet)
+        {
+            // Each magnet fans radially 10 mm in its original explosion path.
+            // Rotate that displacement too, before the caller adds its offset.
+            const FVector Offset = (Point(Center.X, Center.Y) - Origin).GetSafeNormal() * Spread;
+            Result.AddToTranslation(Result.TransformVector(Offset) - Offset);
+        }
+        return Result;
+    }
+}
+
+bool IsCutaway(const FString& Id, const FString& Name)
+{
+    if (Id == TEXT("engine"))
+    {
+        return Matches(Name, {TEXT("Cylinder block"), TEXT("Deck face"), TEXT("Head gasket"),
+            TEXT("Jacket flange"), TEXT("Core plug boss"), TEXT("Core plug"), TEXT("Water jacket rib"),
+            TEXT("Block side web"), TEXT("Cast-in cylinder liner"), TEXT("Block end plate"),
+            TEXT("End plate fastener"), TEXT("Auxiliary bearing"), TEXT("Bearing seal"),
+            TEXT("Cylinder head"), TEXT("Cam carrier"), TEXT("Runner flange"), TEXT("Intake port"),
+            TEXT("Exhaust port"), TEXT("Head bolt"), TEXT("Head bolt washer"), TEXT("Hex flange")});
+    }
+    if (Id == TEXT("bay")) return true;
+    if (Id == TEXT("powerSplit"))
+    {
+        return Name.Contains(TEXT("damper")) || Matches(Name, {TEXT("Drive plate bolt"),
+            TEXT("Planet carrier"), TEXT("Parking lock gear"), TEXT("Input hub")});
+    }
+    if (Id == TEXT("transaxle"))
+    {
+        return Matches(Name, {TEXT("Transaxle end cover"), TEXT("Machined bearing seat"),
+            TEXT("Casting rib"), TEXT("Cover screw"), TEXT("Oil pump cover"), TEXT("Oil pump cover bolt")});
+    }
+    if (Id == TEXT("MG1") || Id == TEXT("MG2"))
+    {
+        return Name.Contains(TEXT(" case")) || Name.EndsWith(TEXT(" bearing shield"));
+    }
+    if (Id == TEXT("rear"))
+    {
+        return Name.StartsWith(TEXT("Gear case")) || Name.StartsWith(TEXT("End bell")) ||
+            Name.StartsWith(TEXT("Case ")) || Matches(Name, {TEXT("Cover rib"), TEXT("Bearing retainer"),
+            TEXT("Pinion cap"), TEXT("Motor barrel"), TEXT("Casting rib"), TEXT("Barrel stud"),
+            TEXT("Bearing boss")});
+    }
+    if (Id == TEXT("battery"))
+    {
+        return Name.StartsWith(TEXT("Lid ")) || Matches(Name, {TEXT("Pack lid"), TEXT("Upper mounting flange"),
+            TEXT("Case fastener"), TEXT("Case washer"), TEXT("Pressed cover rib"), TEXT("Electrical hazard decal"),
+            TEXT("High voltage symbol"), TEXT("Pack data plate"), TEXT("Data plate rule"), TEXT("Terminal shield"),
+            TEXT("Blower cover"), TEXT("Cooling louvre"), TEXT("Battery air intake elbow"), TEXT("Blower inlet gasket")});
+    }
+    if (Id == TEXT("inverter"))
+    {
+        return Matches(Name, {TEXT("Power control unit cover"), TEXT("Cover fastener"),
+            TEXT("Pump cover"), TEXT("Pump inlet"), TEXT("Pump housing bolt")});
+    }
+    return false;
+}
+
+bool IsMoving(const FString& Id, const FString& Name)
+{
+    return Classify(Id, Name) != EMotion::Fixed;
+}
+
+FTransform Evaluate(const FString& Id, const FString& Name, const FVector& CenterMeters,
+    double CrankAngle, double DriveAngle, double Spread)
+{
+    using M = EMotion;
+    const M Motion = Classify(Id, Name);
+    if (Motion == M::Fixed) return FTransform::Identity;
+    const FVector Center = CenterMeters * 1000.0;
+    const FVector CrankAxis = Point(CrankX, CrankY);
+
+    // Both axles see the same road speed in this straight-line demonstration.
+    // Work back from the wheels through the two independent reduction trains.
+    const double Counter = -DriveAngle * (78.0 / 20.0);
+    const double Ring = -Counter * (49.0 / 53.0);
+    const double MG2 = -Counter * (49.0 / 16.0);
+    // Willis equation for the power split. With the engine stopped the sun
+    // runs backwards. Reversing energy flow does not reverse wheel rotation.
+    const double MG1 = (108.0 * CrankAngle - 78.0 * Ring) / 30.0;
+    const double RearCounter = -DriveAngle * (71.0 / 18.0);
+    const double RearMotor = -RearCounter * (41.0 / 15.0);
+    const double RearCounterX = AxleX + FMath::Sqrt(101.0 * 101.0 + 46.0 * 46.0);
+    const double RearMotorX = AxleX + FMath::Sqrt(165.0 * 165.0 + 75.0 * 75.0);
+    switch (Motion)
+    {
+    case M::Crank:
+    case M::PumpInner: return SpinAt(CrankAxis, CrankAngle);
+    case M::PumpOuter: return SpinAt(Point(CrankX + 3.0, CrankY), CrankAngle * 7.0 / 8.0);
+    case M::Piston:
+    case M::Rod: return SliderCrank(Motion, Center.Z, CrankAngle);
+    case M::Cam: return SpinAt(Point(CrankX + (Center.X < CrankX ? -54.0 : 54.0), 882.0), CrankAngle * 0.5);
+    case M::Valve:
+    case M::Spring: return ValveTrain(Motion, Center, CrankAngle);
+    case M::Chain: return TimingChain(Center, CrankAngle);
+    case M::Planet: return PlanetGear(Center, CrankAngle, Ring);
+    case M::Ring: return SpinAt(CrankAxis, Ring);
+    case M::Sun: return FrontMachine(CrankX, MG1, Center, Name.EndsWith(TEXT(" magnet")), Spread);
+    case M::Traction: return FrontMachine(MotorX, MG2, Center, Name.EndsWith(TEXT(" magnet")), Spread);
+    case M::FrontCounter:
+    {
+        // Intersect the ring and MG2 output pitch circles as in engineInternals.js.
+        constexpr double Primary = (53.0 + 49.0) * 1.66;
+        constexpr double Secondary = (16.0 + 49.0) * 1.66;
+        constexpr double OffsetX = (Primary * Primary - Secondary * Secondary) / 488.0 + 122.0;
+        return SpinAt(Point(CrankX + OffsetX, CrankY - FMath::Sqrt(Primary * Primary - OffsetX * OffsetX)), Counter);
+    }
+    case M::FrontDiff: return SpinAt(Point(-AxleX, AxleY), DriveAngle);
+    case M::RearGear:
+        if (Center.X > 1490.0) return SpinAt(Point(RearMotorX, AxleY), RearMotor);
+        if (Center.X > 1400.0) return SpinAt(Point(RearCounterX, AxleY), RearCounter);
+        return SpinAt(Point(AxleX, AxleY), DriveAngle);
+    case M::RearCounter: return SpinAt(Point(RearCounterX, AxleY), RearCounter);
+    case M::RearRotor: return SpinAt(Point(RearMotorX, AxleY), RearMotor);
+    case M::RearDiff: return SpinAt(Point(AxleX, AxleY), DriveAngle);
+    case M::Axle: return SpinAt(Point(Center.X < 0.0 ? -AxleX : AxleX, AxleY), DriveAngle);
+    // Electrically driven auxiliaries use illustrative display speeds.
+    case M::Blower: return SpinAt(Point(693.0, 500.0, -546.0), DriveAngle * 7.0, FVector::UpVector);
+    case M::Coolant: return SpinAt(Point(-1835.0, 616.0, -18.0), DriveAngle * 11.0, FVector::ForwardVector);
+    default: return FTransform::Identity;
+    }
+}
+}

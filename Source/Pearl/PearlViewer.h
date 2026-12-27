@@ -1,0 +1,53 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/GameModeBase.h"
+#include "GameFramework/PlayerController.h"
+#include "GameFramework/HUD.h"
+#include "PearlScene.h"
+#include "PearlViewer.generated.h"
+
+UCLASS()
+class APearlGameMode : public AGameModeBase
+{
+    GENERATED_BODY()
+public:
+    APearlGameMode();
+};
+
+struct FPearlButton { FBox2D Rect; int32 Action; };
+
+UCLASS()
+class APearlController : public APlayerController
+{
+    GENERATED_BODY()
+public:
+    APearlController();
+    void BeginPlay() override;
+    void PlayerTick(float DeltaSeconds) override;
+    void Select(int32 Index);
+    void Act(int32 Action);
+    void Manual(double Dt);
+    void Tour(double Time);
+    void Capture();
+    FPearlScene Scene;
+    TArray<FPearlButton> Buttons;
+    FBox2D Scrub;
+    FVector2D Mouse, LastMouse;
+    bool Ready=false, Paused=false, Cutaway=false, Clean=false, Touring=false;
+    bool Orbit=false, Scrubbing=false, AutoOrbit=false;
+    bool Film=false, Proof=false;
+    int32 FrameIndex=0, Warmup=100, ProofStep=0;
+    double Yaw=-48, Pitch=16, Zoom=1, Spread=0, From=0, Goal=0, StartDelay=0, Progress=1;
+    double Time=0, TourTime=0, Crank=0, Road=0;
+    PearlMotion::EDrive Drive=PearlMotion::EDrive::Hybrid;
+};
+
+UCLASS()
+class APearlHUD : public AHUD
+{
+    GENERATED_BODY()
+public:
+    void DrawHUD() override;
+    UPROPERTY() TObjectPtr<class UFont> Typeface;
+};
