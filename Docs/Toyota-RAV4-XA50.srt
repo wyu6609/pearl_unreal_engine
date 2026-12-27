@@ -1,0 +1,204 @@
+1
+00:00:00,870 --> 00:00:05,370
+Meet the 2022 Toyota RAV4 Hybrid SE.
+
+2
+00:00:06,540 --> 00:00:10,880
+How can stopping at one red light
+help you pull away from the next?
+
+3
+00:00:11,310 --> 00:00:14,450
+Start with the 2.5-liter engine.
+
+4
+00:00:14,830 --> 00:00:17,650
+Watch the pistons turn the crankshaft.
+
+5
+00:00:18,000 --> 00:00:20,860
+Follow that shaft into the transmission.
+
+6
+00:00:20,940 --> 00:00:24,280
+It turns the carrier holding
+these four small gears.
+
+7
+00:00:24,400 --> 00:00:27,030
+They orbit the sun gear in the middle.
+
+8
+00:00:27,410 --> 00:00:31,380
+That gear connects to a motor-generator
+called MG1.
+
+9
+00:00:31,840 --> 00:00:35,120
+By adjusting its speed,
+Toyota can vary engine speed
+
+10
+00:00:35,120 --> 00:00:37,750
+while road speed stays steady.
+
+11
+00:00:38,310 --> 00:00:41,320
+Under the rear bench, this Hybrid SE
+
+12
+00:00:41,320 --> 00:00:44,200
+carries a 70-cell lithium-ion pack.
+
+13
+00:00:44,390 --> 00:00:46,590
+Follow the orange cables forward.
+
+14
+00:00:46,720 --> 00:00:49,370
+The inverter converts direct current
+
+15
+00:00:49,370 --> 00:00:51,550
+from the battery into alternating current.
+
+16
+00:00:51,700 --> 00:00:54,140
+That powers MG2, the electric motor
+
+17
+00:00:54,140 --> 00:00:56,890
+that can get the car rolling on its own.
+
+18
+00:00:57,070 --> 00:00:59,820
+Push the accelerator a little further.
+
+19
+00:00:59,920 --> 00:01:03,890
+The gas engine and electric drive
+can now work together.
+
+20
+00:01:04,050 --> 00:01:06,880
+Look between the front and rear axles.
+
+21
+00:01:06,980 --> 00:01:09,410
+There’s no driveshaft running down the middle.
+
+22
+00:01:09,590 --> 00:01:12,790
+Instead, a third electric machine
+sits at the back.
+
+23
+00:01:12,790 --> 00:01:16,530
+It drives the rear wheels
+through its own reduction gears.
+
+24
+00:01:17,060 --> 00:01:21,480
+Here’s a detail that’s easy to miss
+on this fifth-generation RAV4.
+
+25
+00:01:21,580 --> 00:01:25,600
+Up front, a coil spring wraps
+around each MacPherson strut.
+
+26
+00:01:25,890 --> 00:01:27,120
+Now look at the back.
+
+27
+00:01:27,260 --> 00:01:29,860
+The rear suspension uses multiple links.
+
+28
+00:01:29,900 --> 00:01:32,410
+The shock absorber sits beside the spring,
+
+29
+00:01:32,410 --> 00:01:34,700
+leaving room for the electric drive.
+
+30
+00:01:35,140 --> 00:01:36,850
+Turn the steering wheel
+
+31
+00:01:36,850 --> 00:01:40,350
+and follow the shaft down
+through the dashboard.
+
+32
+00:01:40,540 --> 00:01:43,710
+Universal joints carry that rotation
+
+33
+00:01:43,710 --> 00:01:46,600
+to a small gear called the pinion.
+
+34
+00:01:46,620 --> 00:01:48,130
+With electric assistance,
+
+35
+00:01:48,130 --> 00:01:51,620
+the rack slides sideways
+and moves the tie rods.
+
+36
+00:01:52,130 --> 00:01:54,840
+Follow the brake pedal as it moves.
+
+37
+00:01:54,860 --> 00:01:57,860
+A sensor measures how far you press it.
+
+38
+00:01:58,080 --> 00:02:02,720
+The brake controller coordinates
+two ways of slowing the car.
+
+39
+00:02:02,820 --> 00:02:06,450
+Brake fluid under pressure squeezes
+the pads against the discs.
+
+40
+00:02:06,530 --> 00:02:09,790
+The other way takes us back
+to the electric motor.
+
+41
+00:02:10,080 --> 00:02:13,520
+Back at that red light,
+watch the green pulses.
+
+42
+00:02:13,750 --> 00:02:15,980
+Energy is traveling toward the battery.
+
+43
+00:02:16,100 --> 00:02:18,080
+The wheels keep turning forward,
+
+44
+00:02:18,080 --> 00:02:20,760
+but now they drive the front motor
+as a generator.
+
+45
+00:02:21,070 --> 00:02:23,290
+That resistance slows the car.
+
+46
+00:02:23,470 --> 00:02:25,230
+When the light turns green,
+
+47
+00:02:25,230 --> 00:02:28,430
+some of that energy helps
+you pull away again.

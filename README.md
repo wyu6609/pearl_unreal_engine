@@ -1,81 +1,81 @@
 # Toyota RAV4 5th Gen Hybrid
 
-Explore the fifth-generation RAV4 **(XA50)** through a cutaway of the **2022 Toyota RAV4 Hybrid SE** in Unreal Engine 5.9 for Windows. Start with the Original Pearl preset from Pearl Garage, separate the vehicle, then inspect the engine, electrified transaxle, battery and independent rear drive.
+Explore the **2022 RAV4 Hybrid SE AWD (XA50)** in Unreal Engine 5.9. The Pearl Garage preset opens fully assembled. Pull the body apart, reveal the running chassis and follow the path from the front motor back to the battery.
 
-[Watch the 36-second Unreal render](Docs/Pearl.mp4) · [How the hybrid works](Docs/Hybrid.md) · [Source geometry](https://github.com/wyu6609/pearl-garage/tree/9082d7e3a9ee66c4d6d35e8b98d2ea5654bc35f9)
+![Pearl white RAV4 complete, exploded and reassembled, then the exposed hybrid drivetrain and suspension separating and returning to position](Docs/Toyota-RAV4-XA50.gif)
 
-![Toyota RAV4 5th Gen Hybrid opening sequence, rendered in Unreal Engine](Docs/Pearl.webp)
+[Open the GIF](Docs/Toyota-RAV4-XA50.gif) | [Watch the narrated film (2 min 29 s)](Docs/Toyota-RAV4-XA50.mp4) | [English subtitles](Docs/Toyota-RAV4-XA50.srt) | [XA50 measurements and sources](Docs/XA50.md) | [Hybrid system](Docs/Hybrid.md)
 
-[Assembled](Docs/Original.jpg) · [Exploded](Docs/Exploded.jpg) · [Drivetrain cutaway](Docs/Cutaway.jpg) · [Hybrid energy flow](Docs/Hybrid.jpg)
+## Launch on Windows
 
-## Launch
+Double-click **Preview.cmd**. The launcher builds PearlEditor, copies the installed Concept Car materials into an ignored project folder, prepares pearl paint and tinted glazing, then opens the app. The first run compiles shaders. Use **Play documentary** or **T** for the narrated tour. To start directly in the tour, use `Preview.cmd -Documentary`.
 
-Double-click **Preview.cmd** in a local checkout. The launcher builds PearlEditor, copies the installed Concept Car materials into an ignored project folder, prepares pearl paint and transparent glazing, then opens the app. Allow extra time on the first run for shader compilation.
+- Install Unreal Engine 5.9 with **Templates and Feature Packs**, DX12 and Shader Model 6 support. The development build used MSVC 14.44, Windows SDK 10.0.26100 and UE 5.9.0.
+- The Windows viewer reads the checked-in geometry, studio environment and audio locally. It needs no Node installation or web server.
+- In Unreal Editor, use **Play** from Entry after setup. The studio is created at runtime. **Pearl.uproject** preserves the original module and asset paths.
+- For a custom engine location, run `.\Tools\Build.ps1 -EngineRoot 'D:\Epic\UE_5.9' -Launch` in PowerShell.
 
-The Unreal project file remains **Pearl.uproject** so existing build scripts and asset paths continue to work.
+## Inspect the car
 
-- Windows, UE 5.9 with **Templates and Feature Packs**, DX12 and Shader Model 6.
-- A compatible C++ toolchain. The development build used MSVC 14.44, Windows SDK 10.0.26100 and UE 5.9.0.
-- The car data, lighting environment and custom materials are in the checkout. The runtime does not need Node, an external car model or a running web server.
-- The studio is created when the game starts. In the editor use **Play** from the Entry map after setup. The editor viewport is empty before Play.
-
-If UE is installed outside the launcher default or the registered 5.9 path, specify its directory in PowerShell.
-
-```powershell
-.\Tools\Build.ps1 -EngineRoot 'D:\Epic\UE_5.9' -Launch
-```
-
-## Inspect
-
-The opening animation holds on the car and separates its parts over five seconds. Drag the bottom rail to any point. Select a component to isolate it and fit the camera. Use **Play tour** for a guided sequence through the running mechanisms.
+All **20 views** open at **0% separation**, fully assembled with covers in place. Drag the bottom slider to separate the parts. Selecting the same view again resets the camera and assembly.
 
 | Control | Action |
 | --- | --- |
 | Drag / mouse wheel | Orbit / zoom |
 | Arrow keys | Previous or next view |
-| A / E | Assemble / explode the selected view |
-| C | Toggle internal cutaway in supported views |
-| 1 / 2 / 3 | Electric drive / hybrid acceleration / regenerative braking |
-| Space | Pause or resume motion |
-| O / R | Toggle turntable / reset the current view |
-| T / H | Play or stop the tour / hide or show controls |
+| A / E | Assemble / explode |
+| C | Toggle the cutaway in supported views |
+| Space | Pause or resume animation and narration |
+| O / R | Toggle auto orbit / reset the view |
+| T / H | Play or stop the documentary / hide or show controls |
 | Esc | Exit the standalone viewer |
 
-In **Full vehicle**, press **C** to remove the exterior and cabin while keeping the drivetrain, suspension and wheels in place.
+| Select | Look for |
+| --- | --- |
+| [Full vehicle](Docs/Original.jpg) | Press **E** for the [exploded view](Docs/Exploded.jpg). Press **A**, then **C** for the [running chassis](Docs/Cutaway.jpg). |
+| [Engine](Docs/Engine.jpg) | Press **C** to see the crankshaft, connecting rods, pistons, camshafts and timing chain. [Cooling and manifold notes](Docs/EngineDetails.md) |
+| [Hybrid system](Docs/Hybrid.jpg) | Cyan pulses show drive power. Open [Energy recovery](Docs/Recovery.jpg) for green pulses returning to the pack. The pulses fade as the harness separates. |
+| [Front suspension](Docs/Front-suspension.jpg) and [rear suspension](Docs/Rear-suspension.jpg) | Compare a spring around a front strut with a separate rear shock and coil. [Mounting details](Docs/Suspension.md) |
+| [Steering](Docs/Steering.jpg) | Follow the handwheel, shafts and tie rods. **C** uncovers the [rack and electric assist](Docs/Steering-internals.jpg). |
+| [Brake controls](Docs/Brake-controls.jpg) | Follow the pedal to the master cylinder and [actuator](Docs/Actuator.jpg). In **Wheels & brakes**, press **C** to inspect the left front disc, caliper and pads. |
+| [Cabin & cargo](Docs/Cabin.jpg) | Inspect the seats, dashboard, rear trim and spare wheel storage. |
 
-In **Hybrid system**, assemble the harness to see cyan pulses travel along the orange cables. Electric mode sends energy from the battery to the front power electronics. Hybrid mode adds the engine and rear assist. Regen sends energy back into the pack while the drivetrain continues rotating forward. The pulses fade as the harness disconnects.
+## Documentary
 
-![Running engine with the block and head lifted out of view](Docs/Engine.jpg)
+[Preview the first 11 seconds](Docs/Pearl.webp) or play the full film in the viewer. The film uses the same live cutaways as the viewer, with a dedicated score, mechanical sound effects and narration. The MP4 includes eight chapters and selectable English captions. Chapter markers depend on player support.
 
-## What drives the model
+| Start | Chapter | Start | Chapter |
+| --- | --- | --- | --- |
+| 0:00 | Engine and crankshaft | 1:17 | Front struts and rear shocks |
+| 0:18 | Power split and eCVT | 1:35 | Electric power steering |
+| 0:38 | Battery, inverter and MG2 | 1:52 | Hydraulic brake controls |
+| 0:57 | Electric all-wheel drive | 2:10 | Regenerative braking |
 
-- **Geometry** comes from [Pearl Garage](https://github.com/wyu6609/pearl-garage/blob/9082d7e3a9ee66c4d6d35e8b98d2ea5654bc35f9/src/model/exploded.js). The exporter starts with the Original Pearl preset and omits the black roof spoiler. The model contains 55 groups and 1,305,517 triangles. A compact binary stores shared vertices and indices. The manifest preserves original part names and separation vectors.
-- **Motion** uses a slider-crank model, cam drive, a circulating timing chain, valve motion, planetary speed relationships and front and rear reductions. The shell separates by prescribed rigid translations. See [PearlMotion.cpp](Source/Pearl/PearlMotion.cpp) for pivot locations and assumptions.
-- **Rendering** uses the UE Concept Car library for clear coat, flake normals, glass, tire rubber and metal. [PearlFinish.py](Tools/PearlFinish.py) adjusts local material copies. [Studio.py](Tools/Studio.py) authored the included hardware shader, emissive material and studio HDR environment. The stage uses area lighting, virtual shadow maps and Lumen with hardware ray tracing on supported systems.
-- **Limits** include approximate casings, illustrative gear and valve timing, simplified canvas decals and translated cargo panels. The drive modes demonstrate energy direction at reduced speed. Geometry and motion are illustrative. Use Toyota service documentation for repairs.
+## What the model reproduces
 
-## Render a movie or inspect the frames
+- **Geometry.** The [Pearl Garage source](https://github.com/wyu6609/pearl-garage/blob/9082d7e3a9ee66c4d6d35e8b98d2ea5654bc35f9/src/model/exploded.js) supplies Original Pearl. The exporter omits the optional black roof spoiler, retains the factory roof cap and adds suspension, cooling, steering and brake detail. Its 64 groups contain 1,388,293 triangles. The binary stores vertices and indices. The manifest preserves part names and separation vectors.
+- **Motion.** [PearlMotion.cpp](Source/Pearl/PearlMotion.cpp) uses slider-crank geometry, valve timing, a circulating timing chain, planetary speed relationships and front and rear reductions. The steering linkage and brake pedal use explicit pivot points. The shell separates by prescribed translations.
+- **Rendering.** [PearlFinish.py](Tools/PearlFinish.py) adapts local UE Concept Car paint, flake normals and glass. The scene also uses the template's tire rubber and metal. [Studio.py](Tools/Studio.py) authored the hardware shader, emissive material and HDR environment. The stage uses area lighting, virtual shadow maps and Lumen with hardware ray tracing on supported systems.
+- **Accuracy.** Tests verify the 2,690 mm wheelbase and 1,600 / 1,619 mm front / rear track. Body contours, internal castings, hose routes, shaft motion and separation paths remain illustrative. The model does not simulate hydraulic pressure, traction limits or Toyota control software. See the [assembly audit](Docs/XA50.md) for measured differences. Use Toyota service documentation for repairs.
+
+## Render and verify
 
 ```powershell
 .\Tools\Render.ps1 -Proof
+.\Tools\Render.ps1 -TourCheck
+.\Tools\Render.ps1 -Demo -FFmpeg 'C:\Tools\ffmpeg.exe'
 .\Tools\Render.ps1 -FFmpeg 'C:\Tools\ffmpeg.exe'
-```
-
-The proof run writes 16 PNGs covering assembled, exploded and cutaway states plus every filter. The movie run writes 1,080 PNG frames under **Saved/Captures** at a fixed animation step of 1/30 second. FFmpeg with libx264 creates **Saved/Pearl.mp4** at 1920 x 1080. Repeat renders reuse these filenames. Use `-SkipBuild` with an up-to-date editor module.
-
-## Test the motion
-
-Run `.\Tools\Test.ps1` in PowerShell to check rod and piston alignment through 720 degrees of crank rotation and validate the planetary gear speeds in Unreal. The report is in **Saved/MotionReport**.
-
-## Validate or regenerate the geometry
-
-Run the independent asset tests using Node 22.15 or newer.
-
-```powershell
+.\Tools\Test.ps1
 node --test Tools/ExportPearl.test.mjs
 ```
 
-To re-export, use a separate clean checkout of Pearl Garage pinned to the linked revision and run `npm ci` there first. Then run the following from the Pearl Unreal checkout.
+**Proof** checks assembly reset and writes 25 PNGs. **TourCheck** writes 26 sample frames. **Demo** renders a 16-second loop without the interface and writes **Saved/Toyota-RAV4-XA50.gif**. The movie run writes 3,576 JPEGs in **Saved/Captures** at 24 fps and muxes the stereo mix, captions and chapters into **Saved/Pearl.mp4** at 1920 x 1080. Each mode reuses its own filenames. Use `-SkipBuild` with an up-to-date editor module.
+
+The Unreal tests check the crank over 720 degrees, power-split gear speeds, wheel rotation, steering, cooling and brake motion. See **Saved/MotionReport**. The geometry tests use Node 22.15 or newer and read the exported model directly.
+
+## Regenerate the geometry
+
+Use a separate clean checkout of [Pearl Garage at 9082d7e](https://github.com/wyu6609/pearl-garage/tree/9082d7e3a9ee66c4d6d35e8b98d2ea5654bc35f9) and run `npm ci` there. Then run the following from the Unreal checkout.
 
 ```powershell
 node Tools/ExportPearl.mjs ..\pearl-garage

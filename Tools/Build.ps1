@@ -1,5 +1,5 @@
 [CmdletBinding()]
-param([string]$EngineRoot = $env:UE_ROOT, [switch]$SkipBuild, [switch]$Launch)
+param([string]$EngineRoot = $env:UE_ROOT, [switch]$SkipBuild, [switch]$Launch, [switch]$Documentary)
 $ErrorActionPreference = 'Stop'
 if (!$EngineRoot) {
     $EngineRoot = Get-ItemPropertyValue -LiteralPath 'HKCU:\Software\Epic Games\Unreal Engine\Builds' -Name '5.9' -ErrorAction SilentlyContinue
@@ -27,6 +27,7 @@ if (!(Test-Path "$destination\M_PearlCoat.uasset") -or !(Test-Path "$destination
     & $studio $project -run=pythonscript "-script=$PSScriptRoot\PearlFinish.py" -AllowCommandletRendering -RenderOffscreen -unattended -nop4 -nosplash -nosound '-ini:EditorPerProjectUserSettings:[/Script/ModelContextProtocol.ModelContextProtocolSettings]:bAutoStartServer=False' -stdout
     if ($LASTEXITCODE -or !(Test-Path "$destination\M_PearlCoat.uasset") -or !(Test-Path "$destination\M_PearlGlass.uasset")) { throw "Concept Car finish creation failed. Check Saved\Logs\Pearl.log." }
 }
-if ($Launch) {
-    Start-Process -FilePath $editor -WorkingDirectory $root -ArgumentList ('"{0}" -game -windowed -ResX=1600 -ResY=900 -NoSplash -NoP4 -NoLiveCoding -ini:EditorPerProjectUserSettings:[/Script/ModelContextProtocol.ModelContextProtocolSettings]:bAutoStartServer=False' -f $project)
+if ($Launch -or $Documentary) {
+    $extra = if ($Documentary) { ' -Documentary' } else { '' }
+    Start-Process -FilePath $editor -WorkingDirectory $root -ArgumentList ('"{0}" -game -windowed -ResX=1600 -ResY=900 -NoSplash -NoP4 -NoLiveCoding -ini:EditorPerProjectUserSettings:[/Script/ModelContextProtocol.ModelContextProtocolSettings]:bAutoStartServer=False{1}' -f $project,$extra)
 }

@@ -74,7 +74,30 @@ bool FPearlScene::Load(UWorld* World)
     for (const auto& Value : Doc->GetArrayField(TEXT("sections")))
     {
         const auto& R = Value->AsObject();
-        const FString Id = R->GetStringField(TEXT("id")), Name = R->GetStringField(TEXT("name"));
+        FString Id = R->GetStringField(TEXT("id"));
+        const FString Name = R->GetStringField(TEXT("name"));
+        if (Id == TEXT("shell"))
+        {
+            static const TSet<FString> Interior = {
+                TEXT("Dashboard and console"),TEXT("Front seat"),TEXT("Rear seat"),TEXT("Analog dials"),
+                TEXT("Multi-information display"),TEXT("Hybrid system ready"),TEXT("Parking brake"),
+                TEXT("Speedometer needle"),TEXT("Fuel needle"),TEXT("Coolant needle"),TEXT("Hybrid power needle"),
+                TEXT("Infotainment"),TEXT("Navigation key"),TEXT("Interior trim"),TEXT("A-pillar trim"),
+                TEXT("Rear quarter trim"),TEXT("Cargo area trim"),TEXT("Cargo side trim")};
+            if (Name==TEXT("Steering wheel")) Id=TEXT("steering");
+            else if (Interior.Contains(Name)) Id=TEXT("cabin");
+        }
+        // Keep the pedal and booster separate from the four long pipe runs.
+        if (Id == TEXT("brakeControl") && (Name.Contains(TEXT("brake tube")) ||
+            Name.Contains(TEXT("flex hose")) || Name.Contains(TEXT("speed lead")) ||
+            Name.Contains(TEXT("tube clip")) || Name.Contains(TEXT("sensor lead")) ||
+            Name.Contains(TEXT("Connector sleeve")) || Name.Contains(TEXT("clip retainer")) ||
+            Name.Contains(TEXT("Hose ferrule")) || Name.Contains(TEXT("hose stay")) ||
+            Name.Contains(TEXT("hose union")) || Name.Contains(TEXT("banjo")) ||
+            Name.Contains(TEXT("speed pickup")) || Name.Contains(TEXT("actuator lead")) ||
+            Name.Contains(TEXT("actuator connector")) || Name==TEXT("Sensor connector") ||
+            Name==TEXT("Line collar") || Name==TEXT("Flare nut")))
+            Id=TEXT("brakeLines");
         const int32 Start = R->GetIntegerField(TEXT("start")), N = R->GetIntegerField(TEXT("count"));
         if (Start != Next || N < 3 || N%3 != 0 || N > NI-Next) return false;
         Next += N;

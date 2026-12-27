@@ -1,0 +1,44 @@
+;FFMETADATA1
+title=Toyota RAV4 5th Gen Hybrid | 2022 Hybrid SE
+artist=Pearl Garage
+comment=XA50 - A guided cutaway in Unreal Engine
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=18000
+title=Beneath the bodywork
+[CHAPTER]
+TIMEBASE=1/1000
+START=18000
+END=38000
+title=How the eCVT works
+[CHAPTER]
+TIMEBASE=1/1000
+START=38000
+END=57000
+title=From the battery to MG2
+[CHAPTER]
+TIMEBASE=1/1000
+START=57000
+END=77000
+title=Electric all-wheel drive
+[CHAPTER]
+TIMEBASE=1/1000
+START=77000
+END=95000
+title=Front struts and rear shocks
+[CHAPTER]
+TIMEBASE=1/1000
+START=95000
+END=112000
+title=Electric power steering
+[CHAPTER]
+TIMEBASE=1/1000
+START=112000
+END=130000
+title=Inside the brake controls
+[CHAPTER]
+TIMEBASE=1/1000
+START=130000
+END=149000
+title=Energy recovery

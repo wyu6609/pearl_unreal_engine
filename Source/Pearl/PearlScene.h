@@ -13,8 +13,8 @@ struct FPearlView
     FString Label;
     FString Caption;
     FString Sections;
-    double Yaw, Elevation, InitialSpread;
-    bool Cutaway;
+    double Yaw, Elevation;
+    bool HasCutaway;
 };
 const TArray<FPearlView>& PearlViews();
 
@@ -46,4 +46,5 @@ struct FPearlScene
     TArray<FBox> VisualBounds;
     int32 MovingCount = 0;
     double LastSpread = -1;
+    PearlMotion::EDrive LastMode = PearlMotion::EDrive::Hybrid;
 };

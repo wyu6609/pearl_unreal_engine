@@ -5,6 +5,7 @@
 #include "GameFramework/PlayerController.h"
 #include "GameFramework/HUD.h"
 #include "PearlScene.h"
+#include "PearlAudio.h"
 #include "PearlViewer.generated.h"
 
 UCLASS()
@@ -25,11 +26,13 @@ public:
     APearlController();
     void BeginPlay() override;
     void PlayerTick(float DeltaSeconds) override;
-    void Select(int32 Index);
+    void Select(int32 Index, bool Reveal=false);
     void Act(int32 Action);
     void Manual(double Dt);
     void Tour(double Time);
     void Capture();
+    void StopTour();
+    FPearlAudio Audio;
     FPearlScene Scene;
     TArray<FPearlButton> Buttons;
     FBox2D Scrub;
@@ -38,6 +41,7 @@ public:
     bool Orbit=false, Scrubbing=false, AutoOrbit=false;
     bool Film=false, Proof=false;
     int32 FrameIndex=0, Warmup=100, ProofStep=0;
+    bool TourCheck=false, StartTour=false, Demo=false;
     double Yaw=-48, Pitch=16, Zoom=1, Spread=0, From=0, Goal=0, StartDelay=0, Progress=1;
     double Time=0, TourTime=0, Crank=0, Road=0;
     PearlMotion::EDrive Drive=PearlMotion::EDrive::Hybrid;

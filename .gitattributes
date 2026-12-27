@@ -2,6 +2,7 @@
 *.bin binary
 *.uasset binary
 *.mp4 binary
+*.wav binary
 *.jpg binary
 *.png binary
 *.webp binary

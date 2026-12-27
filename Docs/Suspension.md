@@ -1,6 +1,6 @@
 # 2022 RAV4 Hybrid SE AWD suspension
 
-This model represents the U.S. XA50 Hybrid SE with electronic AWD and Japanese production. The parts references below cover the conventional hybrid. The rendering keeps Pearl Garage's wheelbase, track, wheel centres and blue finish.
+This model represents the U.S. XA50 Hybrid SE with electronic AWD and Japanese production. The parts references below cover the conventional hybrid. The rendering keeps Pearl Garage's 2,690 mm wheelbase and blue finish. [Dimensions.mjs](../Tools/Dimensions.mjs) corrects front and rear track to 1,600 and 1,619 mm.
 
 ## What changed
 
@@ -9,7 +9,7 @@ The original garage already drew two rear dampers, two rear springs, two front s
 | Group | Geometry and inspection detail |
 | --- | --- |
 | `strut` | Each front MacPherson strut now has a separate knuckle clevis and bolts, blue damper, piston rod, coil, lower perch, insulators, bellows, bump stop, bearing, tower mount, studs and cap. |
-| `suspension` | Existing front wishbones, crossmember, stabilizer, joints, half-shafts and hub stacks stay at the original wheel centres. The steering rack and tie rods now belong to `steering`. |
+| `suspension` | The front wishbones, crossmember, stabilizer, joints and half-shafts retain the original steering pivots. The bearing carriers meet the revised hub positions. The steering rack and tie rods now belong to `steering`. |
 | `rearFrame` | Existing rear subframe and anti-roll bar with added brackets for the upper arms. |
 | `rearLinks` | Trailing and upper arms, lower arms No. 1 and No. 2, toe adjuster, carriers and hubs. The formed No. 2 arm supports the coil. Each axle carrier holds a pin for the lower shock eye. |
 | `rearSpring` | Separate coil with upper and lower seats and isolators. |

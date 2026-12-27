@@ -1,4 +1,5 @@
 #include "PearlScene.h"
+#include "Materials/MaterialInstanceDynamic.h"
 #include "Camera/CameraActor.h"
 #include "Components/StaticMeshComponent.h"
 #include "ProceduralMeshComponent.h"
@@ -6,20 +7,26 @@
 const TArray<FPearlView>& PearlViews()
 {
     static const TArray<FPearlView> Views {
-        {TEXT("Full vehicle"),TEXT("Blizzard Pearl   /   Original Pearl preset"),TEXT("*"),-48,16,0,false},
-        {TEXT("Body & doors"),TEXT("Outer panels, liftgate and glazing"),TEXT("shell frontLeft frontRight rearLeft rearRight liftgate roofSkin roofRailLeft roofRailRight moonroof leftTrim rightTrim frontBumper rearBumper lampLeft lampRight rearLampLeft rearLampRight"),-58,21,.54,false},
-        {TEXT("Chassis"),TEXT("Structural members and suspension"),TEXT("chassis suspension strut brakes hitch sparePan"),-46,29,.35,false},
-        {TEXT("Wheels & brakes"),TEXT("18-inch alloy, tire, rotor and caliper"),TEXT("wheels brakes strut"),-62,22,.52,false},
-        {TEXT("Engine"),TEXT("A25A-FXS   /   2.5 L inline four"),TEXT("engine"),18,12,0,true},
-        {TEXT("Hybrid system"),TEXT("Traction battery, power control and e-AWD"),TEXT("engine transaxle powerSplit MG1 MG2 inverter battery cables rear"),-63,32,0,true},
-        {TEXT("Transaxle"),TEXT("Front eCVT   /   MG1 and MG2"),TEXT("transaxle powerSplit MG1 MG2"),65,25,.24,true},
-        {TEXT("Power split"),TEXT("Sun, planet carrier and output ring"),TEXT("powerSplit"),-76,12,.12,true},
-        {TEXT("Battery"),TEXT("Lithium-ion   /   70 cells under the rear seat"),TEXT("battery"),-24,36,.24,true},
-        {TEXT("Inverter"),TEXT("Power control unit   /   DC and AC conversion"),TEXT("inverter"),-46,37,.32,true},
-        {TEXT("Rear drive"),TEXT("Independent rear electric motor and reduction gears"),TEXT("rear"),-61,22,.25,true},
-        {TEXT("Underbody"),TEXT("Fuel tank, exhaust, heat shields and suspension"),TEXT("underCover floor exhaust suspension strut chassis rear"),-52,-32,.46,false},
-        {TEXT("Electrical"),TEXT("Body loom, engine harness and distribution"),TEXT("wiring roofWiring distribution engineWiring engineHardware forwardCamera backupCamera leftRadar rightRadar frontRadar"),-56,26,.4,false},
-        {TEXT("Headlamp"),TEXT("Driver-side LED projector and guide optics"),TEXT("lampLeft"),-34,23,.68,false},
+        {TEXT("Full vehicle"),TEXT("Blizzard Pearl   /   Original Pearl preset"),TEXT("*"),-48,16,false},
+        {TEXT("Body & doors"),TEXT("Outer panels, liftgate and glazing"),TEXT("shell frontLeft frontRight rearLeft rearRight liftgate roofSkin roofRailLeft roofRailRight moonroof leftTrim rightTrim frontBumper rearBumper lampLeft lampRight rearLampLeft rearLampRight"),-58,21,false},
+        {TEXT("Chassis"),TEXT("Structural members and suspension"),TEXT("chassis suspension strut brakes hitch sparePan rearLinks rearFrame rearAxle rearShock rearSpring steering brakeControl brakeLines"),-46,29,false},
+        {TEXT("Wheels & brakes"),TEXT("18-inch wheels, discs, calipers, struts and rear shocks"),TEXT("wheels brakes strut rearShock rearSpring"),-62,22,true},
+        {TEXT("Engine"),TEXT("A25A-FXS   /   2.5 L inline four"),TEXT("engine bay engineHardware engineWiring cooling manifold"),-137,31,true},
+        {TEXT("Hybrid system"),TEXT("Traction battery, power control and e-AWD"),TEXT("engine transaxle powerSplit MG1 MG2 inverter battery cables rear"),-63,32,true},
+        {TEXT("Transaxle"),TEXT("Front eCVT   /   MG1 and MG2"),TEXT("transaxle powerSplit MG1 MG2"),65,25,true},
+        {TEXT("Power split"),TEXT("Sun, planet carrier and output ring"),TEXT("powerSplit"),-76,12,true},
+        {TEXT("Battery"),TEXT("Lithium-ion   /   70 cells under the rear seat"),TEXT("battery"),-24,36,true},
+        {TEXT("Inverter"),TEXT("Power control unit   /   DC and AC conversion"),TEXT("inverter"),-46,37,true},
+        {TEXT("Rear drive"),TEXT("Independent rear electric motor and reduction gears"),TEXT("rear"),-61,22,true},
+        {TEXT("Underbody"),TEXT("Fuel tank, exhaust, heat shields and suspension"),TEXT("underCover floor exhaust manifold suspension strut chassis rear rearFrame rearAxle rearLinks rearShock rearSpring steering brakeLines brakeControl"),-52,-32,false},
+        {TEXT("Electrical"),TEXT("Body loom, engine harness and distribution"),TEXT("wiring roofWiring distribution engineWiring engineHardware forwardCamera backupCamera leftRadar rightRadar frontRadar"),-56,26,false},
+        {TEXT("Front suspension"),TEXT("MacPherson struts, lower arms and stabilizer"),TEXT("suspension strut"),-31,16,false},
+        {TEXT("Rear suspension"),TEXT("Multi-link rear axle with separate springs and shocks"),TEXT("rearLinks rearFrame rearAxle rearShock rearSpring rear"),-139,16,false},
+        {TEXT("Steering"),TEXT("Electric assist   /   Rack and pinion"),TEXT("steering"),-137,19,true},
+        {TEXT("Brake controls"),TEXT("Pedal, stroke sensor, booster and hydraulic actuator"),TEXT("brakeControl"),-148,22,true},
+        {TEXT("Cabin & cargo"),TEXT("Dashboard, seating and spare wheel storage"),TEXT("cabin cargoDeck spareTrim spareWheel spareScrew spareJack spareHolder spareBag"),-124,27,false},
+        {TEXT("Cooling"),TEXT("Engine radiator, condenser and cooling fan"),TEXT("cooling"),-160,13,false},
+        {TEXT("Energy recovery"),TEXT("Regenerative braking   /   Front motor to battery"),TEXT("MG2 inverter battery cables brakeControl brakeLines brakes rear"),-72,34,true},
     };
     return Views;
 }
@@ -37,13 +44,20 @@ void FPearlScene::Select(int32 Index, bool Cutaway)
     {
         List.Reset();
         PearlViews()[5].Sections.ParseIntoArrayWS(List);
-        List.Append({TEXT("wheels"),TEXT("suspension"),TEXT("strut"),TEXT("brakes"),TEXT("exhaust")});
+        List.Append({TEXT("wheels"),TEXT("suspension"),TEXT("strut"),TEXT("brakes"),TEXT("exhaust"),
+            TEXT("rearLinks"),TEXT("rearFrame"),TEXT("rearAxle"),TEXT("rearShock"),TEXT("rearSpring"),
+            TEXT("steering"),TEXT("brakeControl"),TEXT("brakeLines"),TEXT("manifold")});
     }
     int32 Count=0;
     for (auto& P : Pieces)
     {
         const bool InGroup = Index==0 && !RollingChassis ? (P.Id!=TEXT("wiring") && P.Id!=TEXT("roofWiring")) : List.Contains(P.Id);
-        P.Shown=InGroup && !(Cutaway && P.Cover);
+        const bool CabinWheel=Index==17 && P.Id==TEXT("steering") && P.Name==TEXT("Steering wheel");
+        const bool EngineDetail=Cutaway && Index==4;
+        P.Shown=(InGroup || CabinWheel) && !(Cutaway && P.Cover) && (!EngineDetail || P.Id==TEXT("engine"));
+        // Show one front brake at inspection scale. The other wheels would hide the pads.
+        if (Cutaway && Index==3)
+            P.Shown=P.Id==TEXT("brakes") && P.SourceCenter.X<0. && P.SourceCenter.Z>0.;
         if (P.Shown) ++Count;
         P.Mesh->SetVisibility(P.Shown);
     }
@@ -90,10 +104,12 @@ void FPearlScene::Pose(double Spread,double Crank,double Road,double Clock,Pearl
         Shift.Z=-Bounds.Min.Z+(View==0 ? .15 : 6.);
         LastSpread=Spread;
     }
+    const double Steer=View==15 ? .86*FMath::Sin(Clock*1.9) : 0.;
+    const double Brake=(View==16 || View==19) ? (.5-.5*FMath::Cos(Clock*2.9)) : 0.;
     for(auto& P : Pieces)
     {
         if(!P.Shown || (!Reframe && !P.Moving)) continue;
-        FTransform T=P.Moving ? PearlMotion::Evaluate(P.Id,P.Name,P.SourceCenter,Crank,Road,Spread) : FTransform::Identity;
+        FTransform T=P.Moving ? PearlMotion::Evaluate(P.Id,P.Name,P.SourceCenter,Crank,Road,Spread,Steer,Brake) : FTransform::Identity;
         T.AddToTranslation(Shift + P.Offset*Spread);
         P.Mesh->SetRelativeTransform(T);
     }
@@ -104,11 +120,17 @@ void FPearlScene::Pose(double Spread,double Crank,double Road,double Clock,Pearl
     static const TArray<FVector> AC={{132,-29,79},{118,-28,60},{107,-31,35},{92,-35,30},
         {-30,-35,30},{-45,-37,32},{-81,-41,34},{-104,-35,33},{-111,-29,36},{-121,-21,45},{-136,-10,49},{-142,-3,50}};
     const bool Regen=Mode==PearlMotion::EDrive::Regen;
+    if (LastMode!=Mode && !Tracers.IsEmpty())
+    {
+        if (auto* Pulse=Cast<UMaterialInstanceDynamic>(Tracers[0]->GetMaterial(0)))
+            Pulse->SetVectorParameterValue(TEXT("Light"),Regen ? FLinearColor(.03f,4.8f,.62f) : FLinearColor(.07f,3.4f,4.8f));
+        LastMode=Mode;
+    }
     for(int32 J=0;J<Tracers.Num();++J)
     {
         auto* M=Tracers[J];
         const bool Rear=J>=9;
-        const bool Show=View==5 && Spread<.08 && (!Rear || Mode==PearlMotion::EDrive::Hybrid);
+        const bool Show=(View==5 || View==19) && Spread<.08 && (!Rear || Mode==PearlMotion::EDrive::Hybrid);
         M->SetVisibility(Show);
         if(!Show) continue;
         const double T=FMath::Frac(Clock*(Rear?.38:.51)+(Rear?(J-9)/13.:J/9.));

@@ -50,11 +50,11 @@ void APearlHUD::DrawHUD()
     }
     const int32 View=C->Scene.View, Mode=int32(C->Drive);
     const auto& V=PearlViews()[View];
-    const TCHAR* States[]={TEXT("Electric"),TEXT("Hybrid"),TEXT("Regen")};
+    const TCHAR* States[]={TEXT("Electric drive"),TEXT("Hybrid drive"),TEXT("Regenerative braking")};
     const TCHAR* Paths[]={
-        TEXT("Battery  >  Inverter  >  Front motor     /     Engine stopped"),
+        TEXT("The battery feeds the inverter and front motor. The engine is off."),
         TEXT("Engine and MG2 drive the front axle. The rear motor assists."),
-        TEXT("Front motor  >  Inverter  >  Battery     /     Recovering energy")};
+        TEXT("Green pulses follow recovered energy back to the battery.")};
     // Subtle edge fades keep white captions readable on a reflected light strip.
     for (int32 J=0; J<36; ++J)
     {
@@ -62,7 +62,7 @@ void APearlHUD::DrawHUD()
         const FLinearColor Wash(.002f,.006f,.012f,A*A*.84f);
         Box(0,J*5,W,5,Wash);
         Box(0,H-(J+1)*5,W,5,Wash);
-        if(!C->Film) Box(J*9,0,9,H,FLinearColor(.003f,.008f,.014f,A*.78f));
+        if(!C->Touring) Box(J*9,0,9,H,FLinearColor(.003f,.008f,.014f,A*.78f));
     }
     // Three offset chevrons form the layer mark.
     for(int32 I=0; I<3; ++I)
@@ -80,33 +80,54 @@ void APearlHUD::DrawHUD()
         {
             const FVector Screen=Project(Point+C->Scene.Shift);
             const float X=Screen.X/S, Y=Screen.Y/S;
-            const float Tx=FMath::Clamp(X+Dx,C->Film?24.f:248.f,W-Width-24.f);
-            const float Ty=FMath::Clamp(Y+Dy,C->Film?96.f:156.f,H-160.f);
+            const float Tx=FMath::Clamp(X+Dx,C->Touring?24.f:248.f,W-Width-24.f);
+            const float Ty=FMath::Clamp(Y+Dy,C->Touring?96.f:156.f,H-160.f);
             const float End=FMath::Clamp(X,Tx+10,Tx+Width-10);
             Line(X,Y,End,Ty+14,Ice,1.2f);
             Box(X-3,Y-3,6,6,Ice);
             Box(Tx,Ty,Width,28,Ink);
             Label(Tx+Width*.5f,Ty+5,Text,11,Snow,true,true);
         };
-        Pin({136,-28,69},-80,-161,TEXT("Front drive"),116);
-        Pin({-78,0,54},-179,-106,TEXT("Traction battery"),144);
-        Pin({-148,1,37},27,108,TEXT("Rear motor"),117);
+        Pin({136,-28,69},-80,-161,Mode==2 ? TEXT("Generating") : TEXT("Front drive"),116);
+        Pin({-78,0,54},-179,-106,Mode==2 ? TEXT("Charging") : TEXT("Traction battery"),144);
+        Pin({-148,1,37},27,108,Mode==1 ? TEXT("Rear assist") : TEXT("Rear motor"),117);
     }
-    if(C->Film)
+    if(C->Touring)
     {
         const float T=C->TourTime;
-        const FString Title=View==0?(T<1.7f?TEXT("Original Pearl"):T<9.?TEXT("Exploded assembly"):TEXT("Reassembly")):
-            View==5?FString(States[Mode]) + (Mode==2?TEXT(" braking"):TEXT(" drive")):V.Label;
-        Label(40,H-105,Title,26,Snow,true);
-        Label(42,H-57,View==5?FString(Paths[Mode]):V.Caption,13,Silver);
-        Box(42,H-24,(W-84)*T/36.,2,Ice);
+        const TCHAR* Title=*V.Label;
+        const TCHAR* Detail=*V.Caption;
+        const FLinearColor Accent=Mode==2 ? FLinearColor(.31f,1.f,.49f) : Ice;
+        if(View==0)
+        {
+            Title = T<5.?TEXT("Toyota RAV4 5th Gen Hybrid"):T<12.?TEXT("Beneath the bodywork"):TEXT("Back on the road");
+            Detail = T<12.?TEXT("2022 Hybrid SE    /    XA50    /    Electronic on-demand AWD"):TEXT("Recovered energy helps power the next start.");
+        }
+        if(View==4) { Title=TEXT("Inside the engine"); Detail=TEXT("A25A-FXS    /    2.5 L inline four    /    Atkinson cycle"); }
+        if(View==7) {Title=TEXT("The power split"); Detail=T<24.5?TEXT("The crankshaft drives the planet carrier."):TEXT("The sun gear connects to the motor-generator MG1.");}
+        if(View==6) {Title=TEXT("Electronic CVT"); Detail=TEXT("MG1 helps control engine speed independently of road speed.");}
+        if(View==5) { Title=States[Mode]; Detail=Paths[Mode]; }
+        if(View==5 && T>=57. && T<64.) Detail=TEXT("219 combined net horsepower    /    Gasoline and electric drive");
+        if(View==5 && T>=64. && T<70.) Detail=TEXT("An electric cable links the rear drive to the inverter.");
+        if(View==15) Detail=T<100.?TEXT("Steering wheel, column and intermediate shaft"):TEXT("Electric motor assistance    /    14.3 to 1 steering ratio");
+        if(View==3) { Title=TEXT("Friction braking"); Detail=TEXT("Hydraulic pressure pushes the pads against each disc."); }
+        if(View==16) Detail=T<118.?TEXT("The stroke sensor measures pedal travel."):TEXT("Electronic control coordinates hydraulic braking and regeneration.");
+        if(View==2) {Title=TEXT("The XA50 chassis"); Detail=TEXT("Sport-tuned suspension on the Hybrid SE");}
+        Label(42,H-106,Title,26,Snow,true);
+        Label(43,H-58,Detail,13,Silver);
+        Box(42,H-21,(W-84),1,Rule);
+        Box(42,H-22,(W-84)*T/149.,2,Accent);
+        if(!C->Film)
+        {
+            Button(W-294,24,112,C->Paused?TEXT("Resume"):TEXT("Pause"),24,C->Paused);
+            Button(W-175,24,142,TEXT("Exit film    T"),26,false);
+        }
         return;
     }
-    for(int32 I=0;I<3;++I) Button(W-344+I*104,24,100,States[I],20+I,Mode==I);
-    Label(W-471,33,TEXT("DRIVE MODE"),10,Silver,true);
+    Button(W-213,24,181,TEXT("Play documentary"),26,false);
     Line(32,80,W-32,80,Rule);
     Label(36,108,TEXT("COMPONENTS"),10,Slate,true);
-    const float Step=FMath::Min(35.f,(H-288.f)/PearlViews().Num());
+    const float Step=FMath::Min(35.f,(H-278.f)/PearlViews().Num());
     for(int32 I=0; I<PearlViews().Num(); ++I)
     {
         const float Y=139+I*Step;
@@ -116,18 +137,29 @@ void APearlHUD::DrawHUD()
             Box(30,Y,201,Step-1,On?FLinearColor(.045f,.18f,.23f,.78f):FLinearColor(.1f,.16f,.22f,.4f));
             if(On) Box(30,Y,2.4f,Step-1,Ice);
         }
-        Label(45,Y+8,FString::Printf(TEXT("%02d"),I+1),10,On?Ice:Slate,true);
-        Label(78,Y+6,PearlViews()[I].Label,12,On?Snow:Hot?Ice:Silver,On);
+        Label(45,Y+5,FString::Printf(TEXT("%02d"),I+1),10,On?Ice:Slate,true);
+        Label(78,Y+4,PearlViews()[I].Label,12,On?Snow:Hot?Ice:Silver,On);
     }
     Label(266,99,View==0 && C->Cutaway ? FString(TEXT("Drivetrain, suspension and wheels")) : V.Caption,13,Snow,true);
-    if(View==5 || View==4 || View==6 || View==7 || View==10)
-        Label(266,125,Paths[Mode],11,Ice);
-    if(V.Cutaway || View==0) Button(W-162,98,128,TEXT("Cutaway    C"),23,C->Cutaway);
-    Button(30,H-136,96,TEXT("Reset    R"),27,false);
-    Button(130,H-136,101,TEXT("Orbit    O"),28,C->AutoOrbit);
+    if(View==5)
+    {
+        const TCHAR* Flow[]={
+            TEXT("Battery to front motor. The gas engine is off."),
+            TEXT("Engine and front motor drive together. The rear motor assists."),
+            TEXT("Front motor to battery. Braking recovers energy.")};
+        Label(266,125,C->Spread>=.08 ? TEXT("Assemble to follow the energy flow.") : Flow[Mode],
+            12,Mode==2?FLinearColor(.34f,1.f,.52f):Ice);
+    }
+    if(View==0)
+        Button(W-213,98,181,C->Cutaway?TEXT("Show body    C"):TEXT("Show drivetrain    C"),23,C->Cutaway);
+    else if(View==3)
+        Button(W-213,98,181,C->Cutaway?TEXT("Show wheels    C"):TEXT("Front brake    C"),23,C->Cutaway);
+    else if(V.HasCutaway)
+        Button(W-213,98,181,C->Cutaway?TEXT("Show covers    C"):TEXT("Show inside    C"),23,C->Cutaway);
+    Button(30,H-126,201,TEXT("Auto orbit    O"),28,C->AutoOrbit);
     Line(32,H-84,W-32,H-84,Rule);
     Button(32,H-64,110,C->Paused?TEXT("Play"):TEXT("Pause"),24,C->Paused);
-    Button(146,H-64,115,C->Touring?TEXT("Stop tour"):TEXT("Play tour"),26,C->Touring);
+    Button(146,H-64,115,TEXT("Reset    R"),27,false);
     Button(283,H-64,116,TEXT("Assemble"),29,C->Spread<.001f);
     const float Left=423, Right=W-383, Mid=H-47;
     C->Scrub=FBox2D(FVector2D(Left*S,(Mid-20)*S),FVector2D(Right*S,(Mid+20)*S));

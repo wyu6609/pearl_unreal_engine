@@ -72,12 +72,12 @@ bool FPearlChassisTest::RunTest(const FString& Parameters)
 {
     using PearlMotion::Evaluate;
     using PearlMotion::IsCutaway;
-    const FVector Front(-1.345, .364, .805);
-    const FVector Rear(1.345, .364, .805);
+    const FVector Front(-1.345, .364, .800);
+    const FVector Rear(1.345, .364, .8095);
     const double QuarterTurn = UE_DOUBLE_PI / 2.;
     for (const FVector& Center : {Front, Rear})
     {
-        const FVector Hub(-Center.X * 100., -80.5, 36.4);
+        const FVector Hub(-Center.X * 100., -Center.Z * 100., 36.4);
         const FTransform Rim = Evaluate(TEXT("wheels"), TEXT("Black alloy"), Center, 0., QuarterTurn, 0.);
         const FTransform Disc = Evaluate(TEXT("brakes"), Center.X < 0. ? TEXT("Front brake disc") :
             TEXT("Rear brake disc"), Center, 0., QuarterTurn, 0.);
