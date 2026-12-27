@@ -28,6 +28,18 @@ test('Original Pearl has complete inspection groups and no alternate equipment',
   assert.equal(cells.size, 70)
 })
 
+test('Original Pearl omits the black roof spoiler but retains the stock liftgate and roof hardware', () => {
+  const gate = sections.filter(s => s.id === 'liftgate')
+  assert(!sections.some(s => s.finish === 'Gloss black roof spoiler'))
+  assert(!gate.some(s => s.name === 'Roof spoiler'))
+  assert(gate.some(s => s.name === 'Liftgate roof cap' && s.finish === 'pearl-paint'))
+  for (const name of ['Liftgate outer skin', 'High-mounted stop lamp', 'Rear wiper arm and blade'])
+    assert(gate.some(s => s.name === name), name)
+  for (const id of ['roofRailLeft', 'roofRailRight'])
+    assert(sections.some(s => s.id === id), id)
+  assert(sections.some(s => s.id === 'frontBumper' && s.name === 'Lower spoiler screw'))
+})
+
 test('All faces belong to a valid range and reference finite vertices with unit normals', () => {
   assert(xyz.every(Number.isFinite))
   for (let i = 0; i < xyz.length; i += 6) {

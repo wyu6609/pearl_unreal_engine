@@ -62,7 +62,15 @@ pose({})
 body.getObjectByName('engine-bay').visible = true
 const view = makeExploded(parts, makeWheels(), null, null, paint.tint)
 view.root.updateMatrixWorld(true)
-const batches = view.root.children.filter(item => item.userData.ranges)
+// The base liftgate carries an optional black overlay. The garage hides it at
+// runtime, but makeExploded still emits it as a separate material batch.
+const batches = view.root.children.filter(item => {
+  const { ranges } = item.userData
+  if (!ranges) return false
+  if (preset.build.spoiler || item.name !== 'liftgate' || item.material.name !== 'Gloss black roof spoiler') return true
+  assert(ranges.every(r => r.name === 'Roof spoiler'), 'Unexpected parts in the optional spoiler batch')
+  return false
+})
 const total = f => batches.reduce((sum, item) => sum + f(item), 0)
 const vertices = total(m => m.geometry.attributes.position.count)
 const indices = total(m => m.geometry.index?.count ?? m.geometry.attributes.position.count)
