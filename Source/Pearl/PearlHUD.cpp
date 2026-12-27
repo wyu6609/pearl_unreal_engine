@@ -119,7 +119,7 @@ void APearlHUD::DrawHUD()
         Label(45,Y+8,FString::Printf(TEXT("%02d"),I+1),10,On?Ice:Slate,true);
         Label(78,Y+6,PearlViews()[I].Label,12,On?Snow:Hot?Ice:Silver,On);
     }
-    Label(266,99,V.Caption,13,Snow,true);
+    Label(266,99,View==0 && C->Cutaway ? FString(TEXT("Drivetrain, suspension and wheels")) : V.Caption,13,Snow,true);
     if(View==5 || View==4 || View==6 || View==7 || View==10)
         Label(266,125,Paths[Mode],11,Ice);
     if(V.Cutaway || View==0) Button(W-162,98,128,TEXT("Cutaway    C"),23,C->Cutaway);

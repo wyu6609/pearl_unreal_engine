@@ -30,10 +30,19 @@ void FPearlScene::Select(int32 Index, bool Cutaway)
     const auto& V=PearlViews()[Index];
     TArray<FString> List;
     V.Sections.ParseIntoArrayWS(List);
+    // On the full car, remove the skin and seats so C reveals the whole
+    // drivetrain in situ. Wheels and suspension preserve its orientation.
+    const bool RollingChassis=Index==0 && Cutaway;
+    if(RollingChassis)
+    {
+        List.Reset();
+        PearlViews()[5].Sections.ParseIntoArrayWS(List);
+        List.Append({TEXT("wheels"),TEXT("suspension"),TEXT("strut"),TEXT("brakes"),TEXT("exhaust")});
+    }
     int32 Count=0;
     for (auto& P : Pieces)
     {
-        const bool InGroup = Index==0 ? (P.Id!=TEXT("wiring") && P.Id!=TEXT("roofWiring")) : List.Contains(P.Id);
+        const bool InGroup = Index==0 && !RollingChassis ? (P.Id!=TEXT("wiring") && P.Id!=TEXT("roofWiring")) : List.Contains(P.Id);
         P.Shown=InGroup && !(Cutaway && P.Cover);
         if (P.Shown) ++Count;
         P.Mesh->SetVisibility(P.Shown);

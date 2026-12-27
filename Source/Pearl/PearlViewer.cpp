@@ -43,6 +43,7 @@ void APearlController::BeginPlay()
     if(!Ready)
     {
         UE_LOG(LogTemp,Error,TEXT("PEARL missing or invalid geometry / materials. Run Preview.cmd to provision the UE template assets."));
+        if(Proof || Film) FPlatformMisc::RequestExitWithStatus(false,1);
         return;
     }
     bShowMouseCursor=!(Film || Proof);
@@ -82,7 +83,12 @@ void APearlController::Act(int32 Action)
     Touring=false;
     if(PearlViews().IsValidIndex(Action)) Select(Action);
     if(Action>=20 && Action<=22) { Drive=EDrive(Action-20); Paused=false; }
-    if(Action==23) { Cutaway=!Cutaway; Scene.Select(Scene.View,Cutaway); }
+    if(Action==23 && (Scene.View==0 || PearlViews()[Scene.View].Cutaway))
+    {
+        Cutaway=!Cutaway;
+        if(Scene.View==0) { StartDelay=0.; Progress=1.; }
+        Scene.Select(Scene.View,Cutaway);
+    }
     if(Action==27) { Select(Scene.View); AutoOrbit=false; }
     if(Action==28) AutoOrbit=!AutoOrbit;
     if(Action==29 || Action==30)
@@ -121,7 +127,6 @@ void APearlController::Manual(double Dt)
         if(Orbit || Scrubbing) Touring=false;
         LastMouse=Mouse;
     }
-    if(!IsInputKeyDown(EKeys::LeftMouseButton)) Orbit=Scrubbing=false;
     if(HasMouse && Orbit)
     {
         AutoOrbit=false;
@@ -133,6 +138,8 @@ void APearlController::Manual(double Dt)
         StartDelay=0; Progress=1.;
         Spread=Goal=FMath::Clamp((Mouse.X-Scrub.Min.X)/Scrub.GetSize().X,0.,1.);
     }
+    // A complete tap can arrive in one input frame. Consume its position first.
+    if(!IsInputKeyDown(EKeys::LeftMouseButton)) Orbit=Scrubbing=false;
     if(Tap(EKeys::MouseScrollUp) || Tap(EKeys::MouseScrollDown))
     {
         Touring=false;
@@ -177,7 +184,7 @@ void APearlController::Tour(double T)
 void APearlController::Capture()
 {
     if(Warmup>0) { --Warmup; return; }
-    const int32 Count=PearlViews().Num()+1;
+    const int32 Count=PearlViews().Num()+2;
     if((Film && FrameIndex>=FPS*Duration) || (Proof && FrameIndex>=Count))
     {
         UE_LOG(LogTemp,Display,TEXT("PEARL finished %d captures"),FrameIndex);
@@ -187,8 +194,9 @@ void APearlController::Capture()
     {
         if(ProofStep==0)
         {
-            Select(FMath::Max(0,FrameIndex-1));
+            Act(FrameIndex==Count-1 ? 0 : FMath::Max(0,FrameIndex-1));
             if(FrameIndex==1) Spread=1.;
+            if(FrameIndex==Count-1) Act(23);
         }
         if(++ProofStep<14) return;
         ProofStep=0;

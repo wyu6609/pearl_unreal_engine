@@ -17,7 +17,7 @@ if (!$EngineRoot) {
 $editor = Join-Path $EngineRoot 'Engine\Binaries\Win64\UnrealEditor-Cmd.exe'
 $mode = if ($Proof) { '-PearlProof' } else { '-PearlFilm' }
 $prefix = if ($Proof) { 'View' } else { 'Tour' }
-$count = if ($Proof) { 15 } else { 1080 }
+$count = if ($Proof) { 16 } else { 1080 }
 $frames = Join-Path $root 'Saved\Captures'
 $start = Get-Date
 & $editor "$root\Pearl.uproject" -game -windowed -ResX=1920 -ResY=1080 -ForceRes -unattended -NoLiveCoding -nop4 -nosplash -nosound -RenderOffscreen -NoScreenMessages '-ExecCmds=r.ScreenPercentage 125' '-ini:EditorPerProjectUserSettings:[/Script/ModelContextProtocol.ModelContextProtocolSettings]:bAutoStartServer=False' $mode "-Warmup=$Warmup" -stdout
