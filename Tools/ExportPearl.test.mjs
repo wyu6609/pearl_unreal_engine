@@ -5,12 +5,33 @@ import { readFileSync } from 'node:fs'
 import { endianness } from 'node:os'
 
 const asset = ext => readFileSync(new URL('../Content/Pearl/Data/Car.' + ext, import.meta.url))
-const { preset, sections, vertices, indices } = JSON.parse(asset('json'))
+const { preset, sections, vertices, indices, detail } = JSON.parse(asset('json'))
 const bytes = asset('bin')
 assert.equal(endianness(), 'LE')
 assert.equal(bytes.length, vertices * 24 + indices * 4)
 const xyz = new Float32Array(bytes.buffer, bytes.byteOffset, vertices * 6)
 const faces = new Uint32Array(bytes.buffer, bytes.byteOffset + vertices * 24, indices)
+
+test('Detailed mesh preserves picking boundaries and stays inside the binary budget', () => {
+  assert(bytes.length < 100*1024*1024)
+  assert.equal(sections.length,17654)
+  assert.equal(new Set(sections.map(s=>s.id)).size,69)
+  assert(detail.sectionsRefined >= 7600 && detail.sourceTriangles < indices/3)
+  const f=detail.features
+  assert(f.roundedBoxes>4500 && f.turnedProfiles>1700 && f.insetRims>400)
+  assert(f.hexChamfers>=618 && f.threadedShanks>=55 && f.pressKnurls>=20 && f.nutBores>=29)
+  assert(f.catalogMarks>=12 && f.weldBeads>=6 && f.toolRings>=34 && f.coverReveals>=9)
+  let last=-1
+  for(const s of sections){
+    if(s.turningAxis)assert(Math.abs(Math.hypot(...s.turningAxis)-1)<1e-6)
+    const first=last+1
+    for(let i=s.start;i<s.start+s.count;i++){
+      assert(faces[i]>=first,'shared vertex outside the selection range')
+      last=Math.max(last,faces[i])
+    }
+  }
+  assert.equal(last+1,vertices)
+})
 
 test('Original Pearl has complete inspection groups and no alternate equipment', () => {
   assert.equal(preset.name, 'Original Pearl')
@@ -116,6 +137,83 @@ test('Independent rear springs and shocks have distinct mounts and travel out fr
     for (const spread of [0, 0.5, 1]) {
       const spring = bounds([springs[i]], spread), shock = bounds([shocks[i]], spread)
       assert(i ? shock.min[2] > spring.max[2] : shock.max[2] < spring.min[2])
+    }
+  }
+})
+
+test('Rear bridge and pressings clear the barrel and remain attached to both cradle rails', () => {
+  const aft = name => sections.filter(s => s.id === 'rearFrame' && s.name === name && bounds([s],0).min[0] > 1.5)
+  const [bridge] = aft('Crossmember'), ribs = aft('Pressed strengthening rib')
+  assert.equal(ribs.length, 4)
+  const rails = parts('rearFrame','Rear cradle rail',2)
+  const shell = bounds(parts('rear','Motor barrel',1),0)
+  const axisX = (shell.min[0]+shell.max[0])/2, axisY = (shell.min[1]+shell.max[1])/2
+  // Bound each individual face rather than the whole swept stamping. The
+  // end bells, casting ribs and studs all fit the 128 mm radial envelope.
+  for (const s of [bridge,...ribs]) {
+    for (let i=s.start; i<s.start+s.count; i+=3) {
+      const triangle = {start:i,count:3,offset:s.offset}
+      for (let k=0; k<=40; k++) {
+        const t = k/40, u = Math.max(0,(t-.6)/.4)
+        const axial = u*u*(3-2*u)
+        const {min,max} = bounds([triangle],t)
+        if (min[2] > -.007-.637*axial || max[2] < -.21-.742*axial) continue
+        const dx = Math.max(0,min[0]-axisX-.045*t)
+        const dy = Math.max(0,axisY-.483*t-max[1])
+        assert(Math.hypot(dx,dy) > .128, s.name + ' at ' + t)
+      }
+    }
+  }
+  for (const side of [-1,1]) {
+    const end = bounds([rails[side<0?0:1]],0)
+    const touches = faces.subarray(bridge.start,bridge.start+bridge.count).some(idx =>
+      [0,1,2].every(j => xyz[6*idx+j] >= end.min[j] && xyz[6*idx+j] <= end.max[j]))
+    assert(touches)
+  }
+})
+
+test('Rear reduction gear teeth clear the mating flanks through a pitch cycle', () => {
+  const tau = Math.PI*2
+  const gear = (teeth,x,bore) => {
+    const [s] = parts('rear','Reduction gear · ' + teeth + 'T',1)
+    const edges = []
+    for (let k=s.start; k<s.start+s.count; k+=3) {
+      const tri = [0,1,2].map(i=>6*faces[k+i])
+      const high = Math.max(...tri.map(i=>xyz[i+2]))
+      const top = tri.filter(i=>xyz[i+2]===high)
+      if (top.length!==2) continue
+      const edge = top.map(i=>[xyz[i]*1000-x,xyz[i+1]*1000-364])
+      if (Math.hypot(...edge[0])>bore+.1) edges.push(edge)
+    }
+    return {x,teeth,edges}
+  }
+  function gap(a,b,turn) {
+    const spin = tau*turn/a.teeth, mate = -tau*turn/b.teeth
+    let clearance = Infinity
+    const facesLeft = a.x>b.x
+    const near = (x,y,left) => Math.abs(y)<25 && (x<0)===left
+    const edges = b.edges.filter(([[x,y]])=>near(x,y,!facesLeft))
+    for (const [[x,y]] of a.edges) {
+      if (!near(x,y,facesLeft)) continue
+      const u = a.x-b.x + x*Math.cos(spin)-y*Math.sin(spin)
+      const v = x*Math.sin(spin)+y*Math.cos(spin)
+      const px = u*Math.cos(mate)+v*Math.sin(mate), py = -u*Math.sin(mate)+v*Math.cos(mate)
+      if (Math.abs(py)>20) continue
+      for (const [[x1,y1],[x2,y2]] of edges) {
+        const p = x1*py-y1*px, q = x2*py-y2*px
+        if (p*q>0 || p===q) continue
+        const w = p/(p-q)
+        clearance = Math.min(clearance,Math.hypot(px,py)-Math.hypot(x1+(x2-x1)*w,y1+(y2-y1)*w))
+      }
+    }
+    return clearance
+  }
+  const counter = 1345 + Math.hypot(101,46), motor = 1345 + Math.hypot(165,75)
+  for (const [left,right] of [[gear(71,1345,69),gear(18,counter,13)],
+      [gear(41,counter,13),gear(15,motor,10)]]) {
+    for (let i=0; i<=60; i++) {
+      const mm = Math.min(gap(left,right,i/60), gap(right,left,-i/60))
+      assert(mm>0 && mm<1, left.teeth + 'T at ' + i + ' gap ' + mm)
     }
   }
 })

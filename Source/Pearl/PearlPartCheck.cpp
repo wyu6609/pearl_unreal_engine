@@ -18,14 +18,53 @@ void APearlController::CheckParts(int32 W,int32 H)
         UpdatePointer(true,false);
     };
     if(!Scene.CompleteCatalog) { Fail(TEXT("incomplete catalog")); return; }
-    if(FrameIndex==6)
+    auto Press=[this](int32 Action)
     {
-        const auto* Close=Buttons.FindByPredicate([](const FPearlButton& B){return B.Action==ClearPart;});
-        if(!Close) { Fail(TEXT("missing close button")); return; }
-        Mouse=Close->Rect.GetCenter();
+        const auto* B=Buttons.FindByPredicate([Action](const FPearlButton& Entry){return Entry.Action==Action;});
+        if(!B) return false;
+        Mouse=B->Rect.GetCenter();
         BeginPointer();
         UpdatePointer(true,false);
-        if(Picked.IsValid()) { Fail(TEXT("close button")); return; }
+        return true;
+    };
+    if(FrameIndex==6)
+    {
+        if(!ProofStep)
+        {
+            if(!Press(ClearPart) || Picked.IsValid()) { Fail(TEXT("close button")); return; }
+            Select(0);
+            Act(UseEnglish);
+        }
+        if(++ProofStep<14) return;
+        if(!Press(ToggleLanguages) || !LanguageMenu) { Fail(TEXT("dropdown")); return; }
+        FScreenshotRequest::RequestScreenshot(CaptureDir/TEXT("Part0006.png"),false,false);
+        ++FrameIndex;
+        ProofStep=0;
+        return;
+    }
+    if(FrameIndex>=7)
+    {
+        if(++ProofStep>1500) { Fail(TEXT("download timeout")); return; }
+        if(ProofStep==2)
+        {
+            if(FrameIndex==7)
+            {
+                if(!Press(UseCantonese) || !IsChinese() || LanguageMenu) { Fail(TEXT("dropdown selection")); return; }
+            }
+            else Act(UseEnglish);
+            if(!Press(DownloadMovie) || !MovieCopy.IsValid()) { Fail(TEXT("download button")); return; }
+            return;
+        }
+        if(ProofStep<5 || MovieCopy.IsValid()) return;
+        const FString Expected=FrameIndex==7?TEXT("Toyota-RAV4-XA50.mp4"):TEXT("Toyota-RAV4-XA50 (1).mp4");
+        if(FPaths::GetCleanFilename(SavedMovie)!=Expected) { Fail(TEXT("saved film filename")); return; }
+        if(FrameIndex==7)
+        {
+            FScreenshotRequest::RequestScreenshot(CaptureDir/TEXT("Part0007.png"),false,false);
+            ++FrameIndex;
+            ProofStep=0;
+            return;
+        }
         UE_LOG(LogTemp,Display,TEXT("PEARL part inspection passed"));
         FPlatformMisc::RequestExitWithStatus(false,0);
         return;
@@ -37,7 +76,7 @@ void APearlController::CheckParts(int32 W,int32 H)
             case 0: Select(0); break;
             case 1:
                 Act(UseCantonese);
-                if(!Chinese || !Picked.IsValid()) { Fail(TEXT("language switch")); return; }
+                if(!IsChinese() || !Picked.IsValid()) { Fail(TEXT("language switch")); return; }
                 break;
             case 2:
                 Act(UseEnglish);
@@ -45,8 +84,8 @@ void APearlController::CheckParts(int32 W,int32 H)
                 if(Picked.IsValid()) { Fail(TEXT("hidden selection")); return; }
                 Select(4,true);
                 break;
-            case 3: Spread=.78; break;
-            case 4: StartLesson(false); break;
+            case 3: Spread=.78; Act(LanguageBase+PearlHindi); break;
+            case 4: StartLesson(false); Act(LanguageBase+PearlBangla); break;
             case 5: Select(AcceleratorView,true); Accelerator=.45; Act(UseCantonese); break;
         }
         if(FrameIndex!=1 && FrameIndex!=3 && Picked.IsValid()) { Fail(TEXT("view reset")); return; }
@@ -84,7 +123,10 @@ void APearlController::CheckParts(int32 W,int32 H)
     if(ProofStep<18) return;
     if(!Picked.IsValid()) { Fail(TEXT("lost selection")); return; }
     const auto& Text=Scene.PartText(Picked);
-    if(Text.Title.IsEmpty() || Text.TitleZh.IsEmpty() || Text.Description.IsEmpty() || Text.DescriptionZh.IsEmpty())
+    if(Text.Title.IsEmpty() || Text.TitleZh.IsEmpty() || Text.Description.IsEmpty() || Text.DescriptionZh.IsEmpty()
+        || Text.Impact.IsEmpty() || Text.ImpactZh.IsEmpty()
+        || Text.TitleHi.IsEmpty() || Text.DescriptionHi.IsEmpty() || Text.ImpactHi.IsEmpty()
+        || Text.TitleBn.IsEmpty() || Text.DescriptionBn.IsEmpty() || Text.ImpactBn.IsEmpty())
         { Fail(TEXT("part text")); return; }
     UE_LOG(LogTemp,Display,TEXT("PEARL pick %d: %s range %d %s"),FrameIndex,*Scene.Pieces[Picked.Piece].Id,Picked.Range,*Text.Title);
     ProofStep=0;

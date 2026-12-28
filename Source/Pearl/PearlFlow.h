@@ -1,11 +1,13 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "PearlLesson.h"
 
 // Documentary inset. Keep the battery on the left even when power reverses.
 // All geometry is in the same logical canvas units as APearlHUD::DrawHUD.
 template<class L, class B, class D>
-inline void DrawPearlFlow(float W, float H, double T, bool Chinese, L& Label, B& Box, D& Line)
+inline void DrawPearlFlow(float W, float H, double T, bool Chinese, L& Label, B& Box, D& Line,
+    const FPearlLesson* Live=nullptr)
 {
     if (T < 11.3 || T >= 149. || H < 252.f) return;
 
@@ -196,17 +198,74 @@ inline void DrawPearlFlow(float W, float H, double T, bool Chinese, L& Label, B&
             Chinese ? 12.f : 11.f,White,true,!Side);
     };
 
-    // Phase comes from tour time so scrubbing, pausing and offline capture
-    // give the same pulse position. Arrowheads stay visible on a still frame.
-    auto Trace = [&](float U,float V,float EndX,float EndY,FLinearColor Color,float Phase)
+    // Editorial time chooses the subject. The drive state supplies movement.
+    // Control and suspension links are descriptive, so do not imply measured
+    // power with traveling dots when a shot only shows their connectivity.
+    auto Trace = [&](float U,float V,float EndX,float EndY,FLinearColor Color,float Phase,bool Secondary=false)
     {
         const float Dx=EndX-U, Dy=EndY-V;
         const float Scale=FMath::InvSqrt(Dx*Dx+Dy*Dy);
         const float Nx=Dx*Scale, Ny=Dy*Scale;
         Line(X+U,Y+V,X+EndX,Y+EndY,Rail,1.5f);
+        double Progress=0.;
+        bool Pulsing=false;
+        if (Live)
+        {
+            const auto& HState=Live->Hybrid;
+            const bool Back=Shot->Route==R::Recover;
+            if (Back || Shot->Route==R::Drive)
+            {
+                // Upper-level label order is fixed. DC and AC can differ in
+                // hybrid operation, so qualify each leg independently.
+                const double Kw=Secondary ? HState.MG2Kw : HState.BatteryKw;
+                if ((Back ? -Kw : Kw)<=.05) return;
+                Progress=(Secondary ? Live->MG2Phase : Live->FlowPhase)*(Back ? -1. : 1.);
+                Pulsing=true;
+            }
+            else if ((Shot->First.Mark==M::Motor && Shot->Tint==C::Mechanical) ||
+                     Shot->First.Mark==M::Converter)
+            {
+                if (!Live->ShowRearFlow(0.)) return;
+                Progress=Live->RearPhase;
+                Pulsing=true;
+            }
+            else if (Shot->Tint==C::Recovery)
+            {
+                if (!Live->Recovering) return;
+                Progress=-Live->MG2Phase;
+                Pulsing=true;
+            }
+            else if (Shot->First.Mark==M::Piston || Shot->First.Mark==M::Crank ||
+                     Shot->First.Mark==M::Gear || Shot->First.Mark==M::Pack)
+            {
+                if (Shot->First.Mark==M::Pack)
+                {
+                    if (HState.BatteryKw<=.05) return;
+                    Progress=Live->FlowPhase;
+                }
+                else if (Secondary && Shot->Route==R::Join)
+                {
+                    if (HState.MG2Kw<=.05) return;
+                    Progress=Live->MG2Phase;
+                }
+                else
+                {
+                    if (HState.EngineKw<=.05 || (Shot->First.Mark==M::Gear && HState.MG1Kw>=-.05)) return;
+                    Progress=Live->Crank/UE_DOUBLE_PI;
+                }
+                Pulsing=true;
+            }
+            else if (Shot->First.Mark==M::Brake || (Shot->Route==R::Fork && Shot->Tint==C::Control))
+            {
+                if (Secondary ? !Live->Recovering : HState.FrictionKw<=.05) return;
+                Progress=Secondary ? -Live->MG2Phase : Live->Road/UE_DOUBLE_PI;
+                Pulsing=true;
+            }
+        }
         for (int32 I=-1; I<=1; I+=2)
             Line(X+EndX,Y+EndY,X+EndX-6*Nx+4*I*Ny,Y+EndY-6*Ny-4*I*Nx,Color,1.8f);
-        const float P=FMath::Frac(float(T)*.96f+Phase);
+        if (!Pulsing) return;
+        const float P=float(Progress+Phase-FMath::FloorToDouble(Progress+Phase));
         const float A=X+U+P*Dx, B0=Y+V+P*Dy;
         Line(A-8*Nx,B0-8*Ny,A,B0,Color,2.4f);
         Box(A-3,B0-2,6,4,Color); Box(A-2,B0-3,4,6,Color);
@@ -218,7 +277,7 @@ inline void DrawPearlFlow(float W, float H, double T, bool Chinese, L& Label, B&
         Node(36,126,Shot->Second,Blue,true);
         Node(283,91,Shot->Third,Accent);
         Trace(154,71,255,84,Amber,0);
-        Trace(154,126,255,100,Blue,0);
+        Trace(154,126,255,100,Blue,0,true);
     }
     else if (Shot->Route==R::Fork)
     {
@@ -227,7 +286,7 @@ inline void DrawPearlFlow(float W, float H, double T, bool Chinese, L& Label, B&
         Node(188,71,Shot->Second,Amber,true);
         Node(188,126,Shot->Third,Other,true);
         Trace(85,84,164,71,Amber,0);
-        Trace(85,100,164,126,Other,0);
+        Trace(85,100,164,126,Other,0,true);
     }
     else
     {
@@ -241,6 +300,6 @@ inline void DrawPearlFlow(float W, float H, double T, bool Chinese, L& Label, B&
             Label(X+234,Y+57,Chinese ? TEXT("交流") : TEXT("AC"),10,Accent,true,true);
         }
         Trace(Reverse ? 148 : 85,86,Reverse ? 85 : 148,86,Accent,Reverse ? .5f : 0.f);
-        Trace(Reverse ? 265 : 202,86,Reverse ? 202 : 265,86,Accent,Reverse ? 0.f : .5f);
+        Trace(Reverse ? 265 : 202,86,Reverse ? 202 : 265,86,Accent,Reverse ? 0.f : .5f,true);
     }
 }

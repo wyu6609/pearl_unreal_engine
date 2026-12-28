@@ -173,57 +173,53 @@ The other way takes us back
 to the electric motor.
 
 41
-00:02:10,067 --> 00:02:12,933
-Back at that red light,
-watch the green pulses.
-
-42
-00:02:13,578 --> 00:02:15,437
-Energy is traveling toward the battery.
-
-43
-00:02:15,943 --> 00:02:17,593
-The wheels keep turning forward,
-
-44
-00:02:17,593 --> 00:02:19,827
-but now they drive the front motor
-as a generator.
-
-45
-00:02:20,750 --> 00:02:22,600
-That resistance slows the car.
-
-46
-00:02:23,278 --> 00:02:24,745
-When the light turns green,
-
-47
-00:02:24,745 --> 00:02:27,412
-some of that energy helps
-you pull away again.
-
-48
-00:02:29,170 --> 00:02:31,530
+00:02:10,170 --> 00:02:12,530
 A conventional gasoline car
 
-49
-00:02:31,530 --> 00:02:33,970
+42
+00:02:12,530 --> 00:02:14,970
 loses most braking energy as heat.
 
-50
-00:02:34,270 --> 00:02:36,770
+43
+00:02:15,270 --> 00:02:17,770
 This hybrid saves some for the next start.
 
-51
-00:02:37,140 --> 00:02:39,530
+44
+00:02:18,140 --> 00:02:20,530
 That's a big advantage in city traffic.
 
-52
-00:02:39,760 --> 00:02:43,630
+45
+00:02:20,760 --> 00:02:24,630
 The EPA rates this hybrid at 41 miles
 per gallon in the city.
 
-53
-00:02:45,180 --> 00:02:48,540
-The gas-only all-wheel-drive XLE gets 27.
+46
+00:02:29,217 --> 00:02:32,083
+Back at that red light,
+watch the green pulses.
+
+47
+00:02:32,728 --> 00:02:34,587
+Energy is traveling toward the battery.
+
+48
+00:02:35,093 --> 00:02:36,743
+The wheels keep turning forward,
+
+49
+00:02:36,743 --> 00:02:38,977
+but now they drive the front motor
+as a generator.
+
+50
+00:02:39,900 --> 00:02:41,750
+That resistance slows the car.
+
+51
+00:02:42,428 --> 00:02:43,895
+When the light turns green,
+
+52
+00:02:43,895 --> 00:02:46,562
+some of that energy helps
+you pull away again.

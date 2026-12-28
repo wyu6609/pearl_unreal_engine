@@ -14,23 +14,43 @@ bool FPearlScene::LoadParts(TMap<FString,int32>& Keys)
             UE_LOG(LogTemp,Error,TEXT("PEARL missing component catalog %s"),Name);
             return false;
         }
+        TArray<FString> Localized;
+        const FString IndicPath=Path.LeftChop(4)+TEXT(".indic.tsv");
+        if(!FFileHelper::LoadFileToStringArray(Localized,*IndicPath) || Localized.Num()!=Lines.Num())
+        {
+            UE_LOG(LogTemp,Warning,TEXT("PEARL missing Indic catalog %s"),*IndicPath);
+            CompleteCatalog=false;
+            Localized.Reset();
+        }
+        int32 Row=0;
         for (const FString& Line : Lines)
         {
             TArray<FString> Fields;
             Line.ParseIntoArray(Fields,TEXT("\t"),false);
-            if (Fields.Num()!=6 || Fields.ContainsByPredicate([](const FString& F){return F.IsEmpty();}))
+            if (Fields.Num()!=8 || Fields.ContainsByPredicate([](const FString& F){return F.IsEmpty();}))
             {
                 UE_LOG(LogTemp,Error,TEXT("PEARL invalid component entry in %s"),Name);
                 return false;
             }
             const FString Key=Fields[0]+TEXT(":")+Fields[1];
             if (Keys.Contains(Key)) return false;
+            TArray<FString> Extra;
+            if(Localized.IsValidIndex(Row)) Localized[Row].ParseIntoArray(Extra,TEXT("\t"),false);
+            if(Extra.Num()!=8 || Extra[0]!=Fields[0] || Extra[1]!=Fields[1] ||
+                Extra.ContainsByPredicate([](const FString& F){return F.IsEmpty();}))
+            {
+                Extra={Fields[0],Fields[1],Fields[2],Fields[2],Fields[4],Fields[4],Fields[6],Fields[6]};
+                CompleteCatalog=false;
+            }
+            ++Row;
             Keys.Add(Key,Catalog.Add(FPearlPartText{MoveTemp(Fields[2]),MoveTemp(Fields[3]),
-                MoveTemp(Fields[4]),MoveTemp(Fields[5])}));
+                MoveTemp(Fields[4]),MoveTemp(Fields[5]),MoveTemp(Fields[6]),MoveTemp(Fields[7]),
+                MoveTemp(Extra[2]),MoveTemp(Extra[3]),MoveTemp(Extra[4]),MoveTemp(Extra[5]),
+                MoveTemp(Extra[6]),MoveTemp(Extra[7])}));
         }
     }
-    UE_LOG(LogTemp,Display,TEXT("PEARL loaded %d bilingual part descriptions"),Catalog.Num());
-    return true;
+    UE_LOG(LogTemp,Display,TEXT("PEARL loaded %d four-language part descriptions"),Catalog.Num());
+    return CompleteCatalog;
 }
 
 namespace

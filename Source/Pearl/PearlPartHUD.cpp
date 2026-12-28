@@ -1,5 +1,5 @@
 #include "PearlViewer.h"
-#include "PearlChinese.h"
+#include "PearlText.h"
 #include "CanvasItem.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Engine/Canvas.h"
@@ -39,7 +39,7 @@ namespace
     void WrapPartText(const FString& Text,const FSlateFontInfo& Font,float Width,TArray<FString>& Lines)
     {
         Lines.Reset();
-        const auto Measure=FSlateApplication::Get().GetRenderer()->GetFontMeasureService();
+
         const FString Punctuation=TEXT("，、。；）.,)");
         int32 Start=0;
         while(Start<Text.Len())
@@ -48,7 +48,7 @@ namespace
             int32 End=Start+1;
             for(;End<=Text.Len();++End)
             {
-                if(Measure->Measure(FStringView(*Text+Start,End-Start),Font).X>Width) break;
+                if(PearlText::Measure(Text.Mid(Start,End-Start),Font)>Width) break;
                 if(End==Text.Len() || FChar::IsWhitespace(Text[End]) ||
                    ((Text[End-1]>=0x2e80 || Text[End]>=0x2e80) && !Punctuation.Contains(FString::Chr(Text[End]))))
                     Break=End;
@@ -73,16 +73,18 @@ void APearlHUD::DrawPart(APearlController* C,float S,float W,float H)
     const FSlateFontInfo Title(Typeface.Get(),FMath::Max(8.f,18.f*S),TEXT("Bold"));
     const FSlateFontInfo Detail(Typeface.Get(),FMath::Max(8.f,13.f*S),TEXT("Regular"));
     constexpr float Width=366.f, Pad=19.f;
-    if(LastText!=TextIndex || LastScale!=S || LastChinese!=C->Chinese)
+    if(LastText!=TextIndex || LastScale!=S || LastLanguage!=C->Language)
     {
-        WrapPartText(C->Chinese?Text.TitleZh:Text.Title,Title,(Width-2*Pad)*S,NameLines);
-        WrapPartText(C->Chinese?Text.DescriptionZh:Text.Description,Detail,(Width-2*Pad)*S,DetailLines);
+        WrapPartText(C->Language==PearlHindi?Text.TitleHi:C->Language==PearlBangla?Text.TitleBn:C->IsChinese()?Text.TitleZh:Text.Title,Title,(Width-2*Pad)*S,NameLines);
+        WrapPartText(C->Language==PearlHindi?Text.DescriptionHi:C->Language==PearlBangla?Text.DescriptionBn:C->IsChinese()?Text.DescriptionZh:Text.Description,Detail,(Width-2*Pad)*S,DetailLines);
+        WrapPartText(C->Language==PearlHindi?Text.ImpactHi:C->Language==PearlBangla?Text.ImpactBn:C->IsChinese()?Text.ImpactZh:Text.Impact,Detail,(Width-2*Pad)*S,ImpactLines);
         LastText=TextIndex;
         LastScale=S;
-        LastChinese=C->Chinese;
+        LastLanguage=C->Language;
     }
     const float NameStep=FMath::Max(30.f,14.f/S), DetailStep=FMath::Max(23.f,14.f/S);
-    const float Height=66.f+NameStep*NameLines.Num()+DetailStep*DetailLines.Num();
+    const float Height=66.f+NameStep*NameLines.Num()+DetailStep*DetailLines.Num()
+        +(ImpactLines.IsEmpty()?0.f:44.f+DetailStep*ImpactLines.Num());
     const bool Pedals=Scene.View==AcceleratorView || Scene.View==PedalBoxView;
     const float Left=C->InLesson?399.f:264.f, Right=W-Width-(Pedals?333.f:32.f);
     const float Top=157.f, Bottom=H-146.f-Height;
@@ -96,8 +98,17 @@ void APearlHUD::DrawPart(APearlController* C,float S,float W,float H)
     float X=C->CardLeft?Left:Right, Y=C->CardTop?Top:Bottom;
     if(Visible && Point.X>X-15 && Point.X<X+Width+15 && Point.Y>Y-15 && Point.Y<Y+Height+15)
     {
-        C->CardTop=!C->CardTop;
-        Y=C->CardTop?Top:Bottom;
+        const float OtherX=C->CardLeft?Right:Left;
+        if(Point.X<OtherX-15 || Point.X>OtherX+Width+15)
+        {
+            C->CardLeft=!C->CardLeft;
+            X=OtherX;
+        }
+        else
+        {
+            C->CardTop=Point.Y>H*.5;
+            Y=C->CardTop?Top:Bottom;
+        }
     }
     if(Visible && FPlatformTime::Seconds()>=C->NextPinCheck)
     {
@@ -137,16 +148,22 @@ void APearlHUD::DrawPart(APearlController* C,float S,float W,float H)
     Line(X,Y,X+Width,Y,Ice,2);
     auto Label=[&](float Row,const FString& Value,const FSlateFontInfo& Font,FLinearColor Color)
     {
-        FCanvasTextItem Item(FVector2D(FMath::RoundToFloat((X+Pad)*S),FMath::RoundToFloat(Row*S)),FText::FromString(Value),Font,Color);
-        Canvas->DrawItem(Item);
+        PearlText::Draw(Canvas,FVector2D(FMath::RoundToFloat((X+Pad)*S),FMath::RoundToFloat(Row*S)),Value,Font,Color,false,(Width-Pad*2)*S);
     };
     const FString& View=PartSystem(Scene.Pieces[Pick.Piece].Id);
-    const FString Heading=C->Chinese?TEXT("零件    /    ")+PearlChinese(View):TEXT("PART    /    ")+View.ToUpper();
+    const FString Heading=PearlText::Translate(TEXT("PART"),C->Language)+TEXT("    /    ")+PearlText::Translate(View,C->Language).ToUpper();
     Label(Y+14,Heading,Small,Ice);
     float Row=Y+38;
     for(const auto& L:NameLines) { Label(Row,L,Title,White); Row+=NameStep; }
     Row+=8;
     for(const auto& L:DetailLines) { Label(Row,L,Detail,Body); Row+=DetailStep; }
+    if(!ImpactLines.IsEmpty())
+    {
+        Line(X+Pad,Row+9,X+Width-Pad,Row+9,FLinearColor(.12f,.24f,.31f),1);
+        Label(Row+17,PearlText::Translate(TEXT("WHY IT MATTERS"),C->Language),Small,Ice);
+        Row+=44;
+        for(const auto& L:ImpactLines) { Label(Row,L,Detail,White); Row+=DetailStep; }
+    }
     const float CX=X+Width-22, CY=Y+22;
     const FBox2D Close(FVector2D((CX-18)*S,(CY-18)*S),FVector2D((CX+18)*S,(CY+18)*S));
     const auto Color=Close.IsInside(C->Mouse)?Ice:Body;

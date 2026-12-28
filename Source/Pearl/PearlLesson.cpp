@@ -3,7 +3,7 @@
 namespace
 {
     // Keyframes describe pedal travel only. The same integrator drives the
-    // interactive and recorded runs. Rear assist is a separate scripted cue.
+    // interactive and recorded runs. Torque and motor selection are outputs.
     struct FPedalKey
     {
         double Seconds, Accelerator, Brake;
@@ -11,7 +11,7 @@ namespace
     constexpr FPedalKey CityStop[] = {
         {0.,0.,0.}, {1.,0.,0.}, {2.5,.30,0.}, {5.,.30,0.}, {6.5,.64,0.},
         {8.,.64,0.}, {8.8,.86,0.}, {10.,.86,0.}, {11.,0.,0.}, {13.,0.,0.},
-        {14.,0.,.24}, {16.2,0.,.24}, {17.5,0.,.61}, {19.5,0.,.61},
+        {14.,0.,.095}, {16.2,0.,.095}, {17.5,0.,.58}, {19.5,0.,.58},
         {20.5,0.,.30}, {FPearlLesson::ReplayDuration,0.,.30}
     };
 
@@ -57,7 +57,12 @@ void FPearlLesson::ClearInput()
     Replaying=ReplayHold=false;
     GasHeld=BrakeHeld=false;
     Accelerator=Brake=0.;
-    UpdateOutputs();
+    // Clear requests immediately even on a paused frame. Do not advance
+    // simulation time, SOC, angular positions or integrated work.
+    Friction=AccelerationMps2=0.;
+    EngineOn=RearAssist=Driving=Recovering=RecoveryLimited=false;
+    Hybrid.ClearDemand(SpeedMps*3.6);
+    Stage=SpeedMps>0. ? EPearlStage::Coast : EPearlStage::Ready;
 }
 
 void FPearlLesson::SetPedals(bool GasKey,bool BrakeKey,double GasSlider,double BrakeSlider)
@@ -97,18 +102,24 @@ void FPearlLesson::Step()
     Brake=PedalTravel(Brake);
     Accelerator=Brake>0. ? 0. : PedalTravel(Accelerator);
 
-    // Use total requested braking to slow the vehicle. The split between
-    // electrical and friction braking must not apply that deceleration twice.
-    const double PreviousSpeed=Speed;
-    const double Pull=.43*Accelerator*(1.-.84*Speed);
-    const double Resistance=.02*Speed+(Accelerator>0. ? 0. : .022);
-    Speed=FMath::Clamp(Speed+(Pull-Resistance-.30*Brake)*StepSeconds,0.,1.);
-    UpdateOutputs();
-
-    // Slow visual time for the gear train. Leave the crank at its last angle
-    // when combustion stops so the pistons do not jump to a new phase.
-    Road+=.5*(PreviousSpeed+Speed)*StepSeconds;
-    if (EngineOn) Crank+=(1.6+2.8*Accelerator)*StepSeconds;
+    // Treat a released lesson pedal as a zero-wheel-torque glide, with no
+    // creep. Brake demand commands recovery before blending friction.
+    // Keep manual runs in the city lesson's displayed range. Reduce the
+    // demand smoothly until axle force balances road load. This is a lesson
+    // boundary only, not an estimate of the vehicle's production governor.
+    const double SpeedKmh=SpeedMps*3.6;
+    const double Demand=FMath::Min(Accelerator,FMath::Clamp((100.-SpeedKmh)/10.,0.,1.));
+    Hybrid.Step(StepSeconds,SpeedKmh,Demand,Brake,false,false,0.,false,Demand==0. && Brake==0.);
+    // Axle torques in N m, radius in m, forces in N. Sum both brake
+    // contributions once. Static rolling resistance cannot reverse the car.
+    const double PreviousSpeed=SpeedMps;
+    const double WheelForce=(Hybrid.DriveNm-Hybrid.RegenNm-Hybrid.FrictionNm)/FPearlHybrid::RadiusM;
+    const double Resistance=FPearlHybrid::RollingCrr*FPearlHybrid::MassKg*9.81
+        +.5*1.225*FPearlHybrid::CdA*SpeedMps*SpeedMps;
+    SpeedMps=FMath::Max(0.,SpeedMps+(WheelForce-Resistance)*StepSeconds/FPearlHybrid::MassKg);
+    DistanceM+=.5*(PreviousSpeed+SpeedMps)*StepSeconds;
+    AccelerationMps2=(SpeedMps-PreviousSpeed)/StepSeconds;
+    UpdateOutputs(StepSeconds);
     if (Replaying && Time>=ReplayDuration)
     {
         Replaying=false;
@@ -116,22 +127,60 @@ void FPearlLesson::Step()
     }
 }
 
-void FPearlLesson::UpdateOutputs()
+void FPearlLesson::UpdateOutputs(double Dt)
 {
-    Driving=Accelerator>0. && Speed>0.;
-    EngineOn=Driving && Accelerator>=(EngineOn ? .43 : .50);
-    RearAssist=Replaying && EngineOn && Time>=8.5 && Time<10.;
-
-    // In this example the motor can take a moderate braking demand. Fade
-    // that capability near rest, with friction supplying the balance.
-    const double Capacity=.36*FMath::Clamp((Speed-.04)/.24,0.,1.);
-    const double Regeneration=FMath::Min(Brake,Capacity);
-    Friction=Brake-Regeneration;
-    Recovering=Regeneration>0.;
-    RecoveryLimited=Speed>0. && Friction>0.;
+    Crank=Hybrid.Crank*DisplayScale;
+    Road=Hybrid.Road*DisplayScale;
+    Speed=FMath::Clamp(SpeedMps*3.6/100.,0.,1.);
+    Driving=Hybrid.DriveNm>0. && SpeedMps>0.;
+    EngineOn=Hybrid.EngineOn;
+    RearAssist=Hybrid.RearAssist && Driving;
+    Recovering=Hybrid.Recovering && SpeedMps>0.;
+    const double Braking=Hybrid.FrictionNm+Hybrid.RegenNm;
+    Friction=SpeedMps>0. && Braking>0. ? Brake*Hybrid.FrictionNm/Braking : Brake;
+    RecoveryLimited=SpeedMps>0. && Friction>0.;
+    RecoveredWh+=Hybrid.RegenKw*Dt/3.6;
+    FrictionWh+=Hybrid.FrictionKw*Dt/3.6;
+    // Pulse direction follows signed power, with a sublinear frequency
+    // to keep both gentle recovery and hard acceleration readable.
+    const auto Pulses=[Dt](double Kw)
+    {
+        return FMath::Abs(Kw)>.05 ? Dt*FMath::Sign(Kw)*.14*FMath::Sqrt(FMath::Abs(Kw)) : 0.;
+    };
+    if (ShowFlow(0.)) FlowPhase+=Pulses(Hybrid.BatteryKw);
+    if (ShowRearFlow(0.)) RearPhase+=Pulses(Hybrid.RearKw);
+    MG2Phase+=Pulses(Hybrid.MG2Kw);
+    Aux.Integrate(Dt,Hybrid.EngineKw/131.,(FMath::Abs(Hybrid.MG2Kw)+FMath::Abs(Hybrid.RearKw)
+        +FMath::Abs(Hybrid.MG1Kw))/128.,FMath::Abs(Hybrid.BatteryKw)/30.,SpeedMps/22.);
 
     if (Speed<=0.) Stage=Brake>0. ? EPearlStage::Hold : EPearlStage::Ready;
-    else if (Brake>0.) Stage=RecoveryLimited ? EPearlStage::Blend : EPearlStage::Recover;
+    else if (RecoveryLimited) Stage=EPearlStage::Blend;
+    else if (Recovering) Stage=EPearlStage::Recover;
     else if (Driving) Stage=EngineOn ? EPearlStage::Assist : EPearlStage::Electric;
     else Stage=EPearlStage::Coast;
+}
+
+void FPearlLesson::Demonstrate(PearlMotion::EDrive Mode,double DeltaSeconds,double GasInput,double BrakeInput)
+{
+    if (Paused || !FMath::IsFinite(DeltaSeconds) || DeltaSeconds<=0.) return;
+    // A constant-speed dynamometer demonstration for isolated systems.
+    // The test stand supplies or absorbs the nonzero wheel force. Do not
+    // confuse it with the free-running longitudinal city lesson above.
+    const bool Assist=Mode==PearlMotion::EDrive::Hybrid, Regen=Mode==PearlMotion::EDrive::Regen;
+    Brake=BrakeInput>=0. ? PedalTravel(BrakeInput) : (Regen ? .36 : 0.);
+    Accelerator=Brake>0. ? 0. : GasInput>=0. ? PedalTravel(GasInput) : (Regen ? 0. : Assist ? .82 : .24);
+    SpeedMps=(Assist ? 42. : 28.)/3.6;
+    PendingSteps+=FMath::Min(DeltaSeconds,30.)*StepsPerSecond;
+    while (PendingSteps>=1.-1.e-9)
+    {
+        PendingSteps-=1.;
+        Time=double(++StepIndex)/StepsPerSecond;
+        constexpr double Dt=1./StepsPerSecond;
+        // Each test point starts at 60% charge. A virtual external supply
+        // absorbs the net energy so an idle exhibit can loop indefinitely.
+        Hybrid.SOC=.60;
+        Hybrid.Step(Dt,SpeedMps*3.6,Accelerator,Brake,false,false,0.,false);
+        DistanceM+=SpeedMps*Dt;
+        UpdateOutputs(Dt);
+    }
 }

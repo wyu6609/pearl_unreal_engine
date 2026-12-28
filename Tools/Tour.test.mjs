@@ -10,6 +10,37 @@ const published = 'Docs/Toyota-RAV4-XA50'
 const chapters = file('Tools/Chapters.ffmeta').split('[CHAPTER]').slice(1)
 const duration = 169
 
+test('the menu and encoder address the same distinct narrations in order', () => {
+  const menu = [...file('Source/Pearl/PearlLanguages.h').matchAll(/\{\s*TEXT\("([^"]+)"\),\s*TEXT\("([^"]+)"\),\s*TEXT\("([^"]+)"\),\s*TEXT\("([^"]+)"\)\s*}/g)]
+  const movie = [...file('Tools/Render.ps1').matchAll(/Stem='([^']+)'/g)]
+  assert.equal(menu.length, 5)
+  for (const field of [1,2,3,4]) assert.equal(new Set(menu.map(entry=>entry[field])).size, menu.length)
+  assert.equal(menu[0][1], 'en')
+  assert.deepEqual(menu.map(entry=>entry[4]), movie.map(entry=>entry[1]))
+  assert.match(menu.find(entry=>entry[4]==='Tour.zh')[2], /粤语/)
+  assert.match(menu.find(entry=>entry[4]==='Tour.cmn')[2], /普通话/)
+})
+
+test('downloadable movie has five narrations and five corresponding subtitle tracks', () => {
+  const movie = read(published + '.mp4')
+  assert.equal(movie.toString('ascii', 4, 8), 'ftyp')
+  const start = movie.indexOf('moov') - 4
+  assert.ok(start > 0 && start < movie.indexOf('mdat'))
+  const metadata = movie.toString('latin1', start, start + movie.readUInt32BE(start))
+  assert.equal(metadata.match(/mp4a/g)?.length, 5)
+  assert.equal(metadata.match(/tx3g/g)?.length, 5)
+  assert.equal(metadata.match(/English/g)?.length, 2)
+  for (const language of ['Cantonese', 'Mandarin']) {
+    assert.equal(metadata.split(language).length-1, 2)
+    assert.ok(metadata.includes('Simplified Chinese (' + language + ')'))
+  }
+  assert.match(metadata, /Hindi/)
+  assert.match(metadata, /Bangla/)
+  const header = metadata.indexOf('mvhd') + 4
+  assert.equal(movie[start + header], 0)
+  assert.equal(movie.readUInt32BE(start + header + 16) / movie.readUInt32BE(start + header + 12), duration)
+})
+
 test('Chapter boundaries form a continuous 169-second tour', () => {
   let end = 0
   assert.equal(chapters.length,9)
@@ -23,7 +54,7 @@ test('Chapter boundaries form a continuous 169-second tour', () => {
   assert.equal(end,duration*1000)
 })
 
-for (const [lang,audio,cc,expected] of [['English','','',53],['Cantonese','.zh','.zh-Hans',37]]) {
+for (const [lang,audio,cc,expected] of [['English','','',52],['Cantonese','.zh','.zh-Hans',37],['Hindi','.hi','.hi-IN',53],['Bangla','.bn-BD','.bn-BD',53],['Mandarin','.cmn','.cmn-Hans',37]]) {
   test(lang + ' supports switching at a shared PCM sample index', () => {
     const wav = read(asset + audio + '.wav')
     assert.equal(wav.toString('ascii',0,4),'RIFF')
@@ -43,10 +74,14 @@ for (const [lang,audio,cc,expected] of [['English','','',53],['Cantonese','.zh',
     assert.equal(fmt.readUInt16LE(12),4)
     assert.equal(fmt.readUInt16LE(14),16)
     assert.equal(chunks.data.length,48000*4*duration)
+    const yue = lang==='Mandarin' ? read(asset + '.zh.wav') : null
+    const yueData = yue ? yue.indexOf('data') + 8 : 0
     for(const c of chapters) {
       const start = Number(c.match(/START=(\d+)/)[1])*192
       const end = Number(c.match(/END=(\d+)/)[1])*192
-      assert(chunks.data.subarray(start,end).some(x=>x!==0))
+      const pcm = chunks.data.subarray(start,end)
+      assert(pcm.some(x=>x!==0))
+      if (yue) assert.ok(!pcm.equals(yue.subarray(yueData+start,yueData+end)), 'Duplicated Cantonese chapter at ' + start/192000 + ' s')
     }
   })
   test(lang + ' captions match the published file and do not overlap', () => {
@@ -68,8 +103,14 @@ for (const [lang,audio,cc,expected] of [['English','','',53],['Cantonese','.zh',
       end=b
       assert(lines.length && lines.every(l=>l.trim()))
       assert.doesNotMatch(lines.join(' '),/[\uFFFD]|\?{2}/)
-      if (cc) assert.match(lines.join(' '),/\p{Script=Han}/u)
+      if (lang==='Cantonese' || lang==='Mandarin') assert.match(lines.join(' '),/\p{Script=Han}/u)
+      if (lang==='Hindi') assert.match(lines.join(' '),/\p{Script=Devanagari}/u)
+      if (lang==='Bangla') assert.match(lines.join(' '),/\p{Script=Bengali}/u)
     }
-    assert(end>168000)
+    // Each language gets a music-only hold after the answer to the red-light question.
+    assert(end>166000 && end<=168800)
+    const words=cues.at(-1).split('\n').slice(2).join(' ')
+    assert.match(words,/pull away again|再次起步|आगे बढ़ाने|গাড়ি ছাড়তে/u)
+    assert.match(chapters[8],/START=149000/)
   })
 }

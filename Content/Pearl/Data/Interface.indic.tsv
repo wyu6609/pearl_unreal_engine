@@ -1,0 +1,267 @@
+FINISHED	समाप्त	শেষ
+Fuel injection	ईंधन इंजेक्शन	জ্বালানি ইনজেকশন
+D-4S   /   Port injectors, high-pressure pump and direct injectors	D-4S   /   पोर्ट इंजेक्टर, उच्च दबाव पंप और सीधे इंजेक्टर	D-4S   /   পোর্ট ইনজেক্টর, উচ্চচাপের পাম্প ও সরাসরি ইনজেক্টর
+Wipers & washers	वाइपर और वॉशर	ওয়াইপার ও ওয়াশার
+Front and rear wipers, reservoir and washer lines	अगले और पिछले वाइपर, टंकी और नलियाँ	সামনে ও পেছনের ওয়াইপার, ট্যাংক ও হোস
+Front linkage    C	अगला लिंक    C	সামনের লিংক    C
+Full system    C	पूरा सिस्टम    C	পুরো ব্যবস্থা    C
+Windshield wipers   /   Motor, linkage and two pivots	विंडशील्ड वाइपर   /   मोटर, लिंक और दो धुरियाँ	উইন্ডশিল্ড ওয়াইপার   /   মোটর, লিংক ও দুই অক্ষ
+Full cabin    C	पूरा केबिन    C	পুরো কেবিন    C
+Second row    C	दूसरी कतार    C	দ্বিতীয় সারি    C
+Second row   /   Center belt, vents and USB-C sockets	दूसरी कतार   /   बीच की बेल्ट, वेंट और USB-C पोर्ट	দ্বিতীয় সারি   /   মাঝের বেল্ট, ভেন্ট ও USB-C পোর্ট
+Vehicle files unavailable	गाड़ी की फ़ाइलें नहीं मिलीं	গাড়ির ফাইল পাওয়া যায়নি
+Extract the complete Windows ZIP again. Developers can run Tools/Build.ps1 to restore materials.	पूरी Windows ZIP फिर निकालें। सामग्री बहाल करने के लिए डेवलपर Tools/Build.ps1 चला सकते हैं।	পুরো Windows ZIP আবার খুলুন। উপকরণ ফেরাতে ডেভেলপাররা Tools/Build.ps1 চালাতে পারেন।
+Electric drive	इलेक्ट्रिक ड्राइव	বৈদ্যুতিক ড্রাইভ
+Hybrid drive	हाइब्रिड ड्राइव	হাইব্রিড ড্রাইভ
+Regenerative braking	रीजनरेटिव ब्रेकिंग	রিজেনারেটিভ ব্রেকিং
+The battery feeds the inverter and front motor. The engine is off.	बैटरी इन्वर्टर और अगली मोटर को बिजली देती है। इंजन बंद है।	ব্যাটারি ইনভার্টার ও সামনের মোটরে বিদ্যুৎ দেয়। ইঞ্জিন বন্ধ।
+Engine and MG2 drive the front axle. The rear motor assists.	इंजन और MG2 अगली धुरी चलाते हैं। पिछली मोटर मदद करती है।	ইঞ্জিন ও MG2 সামনের অক্ষ চালায়। পেছনের মোটর সহায়তা করে।
+Green pulses follow recovered energy back to the battery.	हरी लहरें बैटरी में लौटती ऊर्जा दिखाती हैं।	সবুজ ঢেউ ব্যাটারিতে ফেরা শক্তি দেখায়।
+Toyota RAV4 5th Gen Hybrid	टोयोटा RAV4 पाँचवीं पीढ़ी हाइब्रिड	টয়োটা RAV4 পঞ্চম প্রজন্মের হাইব্রিড
+XA50    /    2022 HYBRID SE	XA50    /    2022 हाइब्रिड SE	XA50    /    2022 হাইব্রিড SE
+Generating	बिजली बन रही है	বিদ্যুৎ উৎপাদন
+Front drive	अगली ड्राइव	সামনের ড্রাইভ
+Charging	चार्ज हो रहा है	চার্জ হচ্ছে
+Traction battery	ट्रैक्शन बैटरी	ট্র্যাকশন ব্যাটারি
+Rear assist	पिछली मोटर की मदद	পেছনের সহায়তা
+Rear motor	पिछली मोटर	পেছনের মোটর
+Try a city stop    D	शहर में रुकें    D	শহরে থামুন    D
+Exit city stop    D	दृश्य छोड़ें    D	দৃশ্য ছাড়ুন    D
+CITY STOP	शहर में रुकना	শহরে থামা
+PAUSED	ठहरा हुआ	বিরতি
+REPLAY	फिर देखें	আবার দেখুন
+MANUAL	मैनुअल	ম্যানুয়াল
+Ready to roll	चलने को तैयार	চলার জন্য প্রস্তুত
+The engine is off.	इंजन बंद है।	ইঞ্জিন বন্ধ।
+Press the accelerator gently to start.	चलने के लिए एक्सेलरेटर हल्का दबाएँ।	চলতে অ্যাক্সিলারেটর হালকা চাপুন।
+Electric launch	मोटर से शुरुआत	মোটরে যাত্রা শুরু
+Front motor MG2 turns the wheels.	अगली मोटर MG2 पहिए घुमाती है।	সামনের মোটর MG2 চাকা ঘোরায়।
+Press farther to bring in the engine.	इंजन के लिए और दबाएँ।	ইঞ্জিন চালু করতে আরও চাপুন।
+Engine joins in	इंजन भी चालू	ইঞ্জিনও চালু
+The engine and front motor share	इंजन और अगली मोटर मिलकर	ইঞ্জিন ও সামনের মোটর মিলে
+the load. Release to coast.	गाड़ी चलाते हैं। अब पैर उठाएँ।	গাড়ি চালায়। এবার পা তুলুন।
+Rear assist example	पिछली मोटर की मदद का उदाहरण	পেছনের সহায়তার উদাহরণ
+The rear motor adds drive at the	ज़्यादा पकड़ चाहिए तो पिछली मोटर	বেশি গ্রিপ লাগলে পেছনের মোটর
+back wheels when extra grip helps.	पिछले पहियों को बल देती है।	পেছনের চাকায় বল যোগ করে।
+Coasting	बिना पेडल दबाए	প্যাডেল ছাড়া চলা
+The wheels are still turning.	पहिए अब भी घूम रहे हैं।	চাকা এখনো ঘুরছে।
+Brake gently to recover energy.	ऊर्जा लौटाने के लिए हल्का ब्रेक लगाएँ।	শক্তি ফেরাতে হালকা ব্রেক করুন।
+The wheels turn MG2 to generate	पहिए MG2 को घुमाते हैं और बनी	চাকা MG2 ঘোরায় আর উৎপন্ন
+electricity that charges the battery.	बिजली से बैटरी चार्ज होती है।	বিদ্যুতে ব্যাটারি চার্জ হয়।
+Blended braking	मिली-जुली ब्रेकिंग	সমন্বিত ব্রেকিং
+MG2 still generates electricity.	MG2 अभी भी बिजली बना रही है।	MG2 এখনো বিদ্যুৎ তৈরি করছে।
+Disc brakes add stopping force.	डिस्क ब्रेक भी बल लगाते हैं।	ডিস্ক ব্রেকও বল যোগ করে।
+Recovery fades at low speed.	कम गति पर कम ऊर्जा लौटती है।	কম গতিতে কম শক্তি ফেরে।
+Disc brakes bring the car to rest.	डिस्क ब्रेक गाड़ी रोकते हैं।	ডিস্ক ব্রেক গাড়ি থামায়।
+Stopped	गाड़ी रुकी	গাড়ি থেমেছে
+The brakes hold the car still.	ब्रेक गाड़ी को थामे हैं।	ব্রেক গাড়ি ধরে রেখেছে।
+Stored energy can help it start again.	जमा ऊर्जा फिर चलने में मदद करेगी।	জমা শক্তি আবার চলতে কাজে লাগবে।
+Front wheels	अगले पहिए	সামনের চাকা
+Wheel speed	पहियों की गति	চাকার গতি
+Brake	ब्रेक	ব্রেক
+Press Space to resume.	जारी रखने को Space दबाएँ।	চালাতে Space চাপুন।
+Press C to see the drivetrain.	ड्राइवट्रेन के लिए C दबाएँ।	ড্রাইভট্রেন দেখতে C চাপুন।
+Hold W or S, or drag a slider. Release to lift.	W या S दबाएँ या स्लाइडर खींचें। छोड़ने पर पैर उठेगा।	W বা S ধরে রাখুন বা স্লাইডার টানুন। ছাড়লে পা উঠবে।
+Restart replay    Enter	फिर से चलाएँ    Enter	আবার চালান    Enter
+Replay city stop    /    22 s    /    Enter	शहर में रुकना    /    22 सेकंड    /    Enter	শহরে থামা    /    22 সেকেন্ড    /    Enter
+Illustrative example	समझाने के लिए उदाहरण	বোঝানোর উদাহরণ
+Warm engine, room to charge the battery.	इंजन गर्म है, बैटरी में चार्ज की जगह है।	ইঞ্জিন গরম, ব্যাটারিতে চার্জের জায়গা আছে।
+Beneath the bodywork	बॉडी के नीचे	বডির নিচে
+Back on the road	फिर सड़क पर	আবার পথে
+2022 Hybrid SE    /    XA50    /    Electronic on-demand AWD	2022 हाइब्रिड SE    /    XA50    /    ज़रूरत पर इलेक्ट्रॉनिक AWD	2022 হাইব্রিড SE    /    XA50    /    প্রয়োজনে ইলেকট্রনিক AWD
+Recovered energy helps power the next start.	लौटी ऊर्जा फिर चलने में काम आती है।	ফিরে আসা শক্তি আবার চলতে কাজে লাগে।
+Inside the engine	इंजन के अंदर	ইঞ্জিনের ভেতরে
+A25A-FXS    /    2.5 L inline four    /    Atkinson cycle	A25A-FXS    /    2.5 L इनलाइन चार    /    एटकिंसन चक्र	A25A-FXS    /    2.5 L ইনলাইন চার    /    অ্যাটকিনসন চক্র
+The power split	शक्ति का बँटवारा	শক্তির বণ্টন
+The crankshaft drives the planet carrier.	क्रैंकशाफ्ट प्लैनेट कैरियर घुमाता है।	ক্র্যাঙ্কশ্যাফট প্ল্যানেট ক্যারিয়ার ঘোরায়।
+The sun gear connects to the motor-generator MG1.	सन गियर मोटर जनरेटर MG1 से जुड़ता है।	সান গিয়ার মোটর জেনারেটর MG1-এর সঙ্গে যুক্ত।
+Electronic CVT	इलेक्ट्रॉनिक CVT	ইলেকট্রনিক CVT
+MG1 helps control engine speed independently of road speed.	MG1 गाड़ी की गति से अलग इंजन की गति सँभालने में मदद करती है।	গাড়ির গতি থেকে আলাদাভাবে ইঞ্জিনের গতি সামলাতে MG1 সাহায্য করে।
+219 combined net horsepower    /    Gasoline and electric drive	कुल 219 हॉर्सपावर    /    पेट्रोल और बिजली	মোট 219 হর্সপাওয়ার    /    পেট্রোল ও বিদ্যুৎ
+An electric cable links the rear drive to the inverter.	बिजली का केबल पिछली ड्राइव को इन्वर्टर से जोड़ता है।	বৈদ্যুতিক কেবল পেছনের ড্রাইভ ও ইনভার্টারকে জোড়ে।
+Two sensors report pedal travel to the hybrid controller.	दो सेंसर पेडल की चाल हाइब्रिड नियंत्रक को बताते हैं।	দুই সেন্সর প্যাডেলের সরণ হাইব্রিড নিয়ন্ত্রককে জানায়।
+Steering wheel, column and intermediate shaft	स्टीयरिंग व्हील, कॉलम और बीच का शाफ्ट	স্টিয়ারিং হুইল, কলাম ও মাঝের শ্যাফট
+Electric motor assistance    /    14.3 to 1 steering ratio	मोटर की मदद    /    स्टीयरिंग अनुपात 14.3:1	মোটরের সহায়তা    /    স্টিয়ারিং অনুপাত 14.3:1
+Friction braking	घर्षण ब्रेकिंग	ঘর্ষণ ব্রেকিং
+Hydraulic pressure pushes the pads against each disc.	द्रव का दबाव पैड को हर डिस्क पर दबाता है।	তরলের চাপ প্রতি ডিস্কে প্যাড চেপে ধরে।
+The stroke sensor measures pedal travel.	स्ट्रोक सेंसर पेडल की चाल मापता है।	স্ট্রোক সেন্সর প্যাডেলের সরণ মাপে।
+Electronic control coordinates hydraulic braking and regeneration.	इलेक्ट्रॉनिक नियंत्रण हाइड्रॉलिक ब्रेक और ऊर्जा वापसी में तालमेल रखता है।	ইলেকট্রনিক নিয়ন্ত্রণ হাইড্রোলিক ব্রেক ও শক্তি ফেরানোর সমন্বয় করে।
+The XA50 chassis	XA50 चेसिस	XA50 চ্যাসিস
+Sport-tuned suspension on the Hybrid SE	हाइब्रिड SE का स्पोर्ट सस्पेंशन	হাইব্রিড SE-এর স্পোর্ট সাসপেনশন
+Resume	जारी रखें	চালিয়ে যান
+Pause	रोकें	বিরতি
+Exit film    T	फ़िल्म छोड़ें    T	ফিল্ম ছাড়ুন    T
+Play documentary	वृत्तचित्र चलाएँ	তথ্যচিত্র দেখুন
+COMPONENTS	पुर्ज़े	যন্ত্রাংশ
+Drivetrain, suspension and wheels	ड्राइवट्रेन, सस्पेंशन और पहिए	ড্রাইভট্রেন, সাসপেনশন ও চাকা
+Electric water pump   /   Impeller, stator and thermostat	विद्युत पंप   /   इम्पेलर, स्टेटर और थर्मोस्टैट	বৈদ্যুতিক পাম্প   /   ইমপেলার, স্টেটর ও থার্মোস্ট্যাট
+Battery to front motor. The gas engine is off.	बैटरी से अगली मोटर तक। इंजन बंद है।	ব্যাটারি থেকে সামনের মোটরে। ইঞ্জিন বন্ধ।
+Engine and front motor drive together. The rear motor assists.	इंजन और अगली मोटर साथ चलते हैं। पिछली मोटर मदद करती है।	ইঞ্জিন ও সামনের মোটর একসঙ্গে চলে। পেছনের মোটর সহায়তা করে।
+Front motor to battery. Braking recovers energy.	अगली मोटर से बैटरी तक। ब्रेक से ऊर्जा लौटती है।	সামনের মোটর থেকে ব্যাটারিতে। ব্রেকে শক্তি ফেরে।
+Assemble to follow the energy flow.	ऊर्जा का बहाव देखने के लिए पुर्ज़े जोड़ें।	শক্তির প্রবাহ দেখতে অংশগুলো জোড়া দিন।
+Show body    C	बॉडी दिखाएँ    C	বডি দেখুন    C
+Show drivetrain    C	ड्राइवट्रेन    C	ড্রাইভট্রেন    C
+Show wheels    C	पहिए दिखाएँ    C	চাকা দেখুন    C
+Front brake    C	अगला ब्रेक    C	সামনের ব্রেক    C
+Cooling loop    C	कूलिंग पथ    C	কুলিং পথ    C
+Inside pump    C	पंप के अंदर    C	পাম্পের ভেতর    C
+Show covers    C	कवर दिखाएँ    C	কভার দেখুন    C
+Show inside    C	अंदर देखें    C	ভেতরে দেখুন    C
+PEDAL TRAVEL	पेडल की चाल	প্যাডেলের সরণ
+Drag to press	खींचकर दबाएँ	টেনে চাপুন
+Hold    P	थामें    P	ধরুন    P
+Cycle    P	दोहराएँ    P	পুনরাবৃত্তি    P
+A65     /     DUAL HALL SENSOR	A65     /     दो हॉल सेंसर	A65     /     দুই হল সেন্সর
+VPA    Position	VPA    स्थिति	VPA    অবস্থান
+VPA2    Cross-check	VPA2    जाँच	VPA2    যাচাই
+Illustrative voltages   /   5 V scale	उदाहरण वोल्टेज   /   5 V पैमाना	নমুনা ভোল্টেজ   /   5 V স্কেল
+A29     /     HYBRID CONTROL ECU	A29     /     हाइब्रिड नियंत्रण ECU	A29     /     হাইব্রিড নিয়ন্ত্রণ ECU
+The ECU checks both signals	ECU दोनों संकेत जाँचता है।	ECU দুই সংকেত যাচাই করে।
+and uses speed and battery state	गति और बैटरी की स्थिति से	গতি ও ব্যাটারির অবস্থা দেখে
+to request motor torque and	मोटर का टॉर्क और इंजन की	মোটরের টর্ক ও ইঞ্জিনের
+engine power as needed.	शक्ति की माँग तय करता है।	শক্তির চাহিদা ঠিক করে।
+Auto orbit    O	अपने आप घूमें    O	নিজে ঘুরবে    O
+Play	चलाएँ	চালান
+Reset    R	रीसेट    R	রিসেট    R
+Assemble	जोड़ें	জোড়া দিন
+Explode	अलग करें	আলাদা করুন
+Hide controls    H	नियंत्रण छिपाएँ    H	নিয়ন্ত্রণ লুকান    H
+Drag to orbit     /     Scroll to zoom     /     Space to pause	खींचकर घुमाएँ     /     स्क्रॉल से ज़ूम     /     Space से रोकें	টেনে ঘোরান     /     স্ক্রলে জুম     /     Space দিয়ে থামান
+Full vehicle	पूरी गाड़ी	পুরো গাড়ি
+Blizzard Pearl   /   Original Pearl preset	ब्लिज़र्ड पर्ल   /   मूल पर्ल प्रीसेट	ব্লিজার্ড পার্ল   /   মূল পার্ল প্রিসেট
+Body & doors	बॉडी और दरवाज़े	বডি ও দরজা
+Outer panels, liftgate and glazing	बाहरी पैनल, पिछला दरवाज़ा और शीशे	বাইরের প্যানেল, পেছনের দরজা ও কাচ
+Chassis	चेसिस	চ্যাসিস
+Structural members and suspension	ढाँचा और सस्पेंशन	কাঠামো ও সাসপেনশন
+Wheels & brakes	पहिए और ब्रेक	চাকা ও ব্রেক
+18-inch wheels, discs, calipers, struts and rear shocks	18 इंच पहिए, डिस्क, कैलिपर, स्ट्रट और पिछले शॉक	18 ইঞ্চি চাকা, ডিস্ক, ক্যালিপার, স্ট্রাট ও পেছনের শক
+Engine	इंजन	ইঞ্জিন
+A25A-FXS   /   2.5 L inline four	A25A-FXS   /   2.5 L इनलाइन चार	A25A-FXS   /   2.5 L ইনলাইন চার
+Hybrid system	हाइब्रिड सिस्टम	হাইব্রিড ব্যবস্থা
+Traction battery, power control and e-AWD	ट्रैक्शन बैटरी, शक्ति नियंत्रण और e-AWD	ট্র্যাকশন ব্যাটারি, শক্তি নিয়ন্ত্রণ ও e-AWD
+Transaxle	ट्रांसऐक्सल	ট্রান্সঅ্যাক্সেল
+Front eCVT   /   MG1 and MG2	अगला eCVT   /   MG1 और MG2	সামনের eCVT   /   MG1 ও MG2
+Power split	शक्ति विभाजन	শক্তি বণ্টন
+Sun, planet carrier and output ring	सन गियर, प्लैनेट कैरियर और आउटपुट रिंग	সান গিয়ার, প্ল্যানেট ক্যারিয়ার ও আউটপুট রিং
+Battery	बैटरी	ব্যাটারি
+Lithium-ion   /   70 cells under the rear seat	लिथियम आयन   /   पिछली सीट के नीचे 70 सेल	লিথিয়াম আয়ন   /   পেছনের সিটের নিচে 70 সেল
+Inverter	इन्वर्टर	ইনভার্টার
+Power control unit   /   DC and AC conversion	शक्ति नियंत्रण इकाई   /   DC और AC परिवर्तन	শক্তি নিয়ন্ত্রণ ইউনিট   /   DC ও AC রূপান্তর
+Rear drive	पिछली ड्राइव	পেছনের ড্রাইভ
+Independent rear electric motor and reduction gears	अलग पिछली मोटर और रिडक्शन गियर	আলাদা পেছনের মোটর ও রিডাকশন গিয়ার
+Underbody	निचला हिस्सा	নিচের অংশ
+Fuel tank, exhaust, heat shields and suspension	ईंधन टंकी, निकास, ताप ढाल और सस्पेंशन	জ্বালানি ট্যাংক, এক্সহস্ট, তাপঢাল ও সাসপেনশন
+Electrical	विद्युत तंत्र	বিদ্যুৎ ব্যবস্থা
+Body loom, engine harness and distribution	बॉडी और इंजन की वायरिंग, बिजली वितरण	বডি ও ইঞ্জিনের তার, বিদ্যুৎ বিতরণ
+Front suspension	अगला सस्पेंशन	সামনের সাসপেনশন
+MacPherson struts, lower arms and stabilizer	मैकफ़र्सन स्ट्रट, निचली आर्म और स्टेबलाइज़र	ম্যাকফারসন স্ট্রাট, নিচের বাহু ও স্ট্যাবিলাইজার
+Rear suspension	पिछला सस्पेंशन	পেছনের সাসপেনশন
+Multi-link rear axle with separate springs and shocks	मल्टी लिंक पिछली धुरी, अलग स्प्रिंग और शॉक	মাল্টি লিংক পেছনের অক্ষ, আলাদা স্প্রিং ও শক
+Steering	स्टीयरिंग	স্টিয়ারিং
+Electric assist   /   Rack and pinion	विद्युत सहायता   /   रैक और पिनियन	বৈদ্যুতিক সহায়তা   /   র‍্যাক ও পিনিয়ন
+Brake controls	ब्रेक नियंत्रण	ব্রেক নিয়ন্ত্রণ
+Pedal, stroke sensor, booster and hydraulic actuator	पेडल, स्ट्रोक सेंसर, बूस्टर और हाइड्रॉलिक एक्चुएटर	প্যাডেল, স্ট্রোক সেন্সর, বুস্টার ও হাইড্রোলিক অ্যাকচুয়েটর
+Cabin & cargo	केबिन और सामान	কেবিন ও মালপত্র
+Dashboard, seating and spare wheel storage	डैशबोर्ड, सीटें और अतिरिक्त पहिए की जगह	ড্যাশবোর্ড, সিট ও অতিরিক্ত চাকার জায়গা
+Cooling	कूलिंग	শীতলীকরণ
+Engine coolant   /   Pump, bypass plumbing and radiator	इंजन कूलेंट   /   पंप, बायपास पाइप और रेडिएटर	ইঞ্জিন কুল্যান্ট   /   পাম্প, বাইপাস পাইপ ও রেডিয়েটর
+Energy recovery	ऊर्जा वापसी	শক্তি পুনরুদ্ধার
+Regenerative braking   /   Front motor to battery	रीजनरेटिव ब्रेकिंग   /   अगली मोटर से बैटरी तक	রিজেনারেটিভ ব্রেকিং   /   সামনের মোটর থেকে ব্যাটারিতে
+Accelerator	एक्सेलरेटर	অ্যাক্সিলারেটর
+Floor hinge, bent rod and dual Hall sensor	फ़र्श पर कब्ज़ा, मुड़ी रॉड और दो हॉल सेंसर	মেঝেতে কবজা, বাঁকা রড ও দুই হল সেন্সর
+Pedals & ECU	पेडल और ECU	প্যাডেল ও ECU
+Pedal box   /   Six wires connect A65 to the hybrid controller at A29	पेडल बॉक्स   /   छह तार A65 को हाइब्रिड नियंत्रक के A29 से जोड़ते हैं	প্যাডেল বক্স   /   ছয় তার A65 ও হাইব্রিড নিয়ন্ত্রকের A29 জোড়ে
+PART	पुर्ज़ा	যন্ত্রাংশ
+WHY IT MATTERS	क्यों ज़रूरी है	কেন জরুরি
+MP4 saved	MP4 सहेजा	MP4 সংরক্ষিত
+Subtitles on    S	उपशीर्षक चालू    S	সাবটাইটেল চালু    S
+Subtitles off    S	उपशीर्षक बंद    S	সাবটাইটেল বন্ধ    S
+Saving...	सहेज रहे हैं...	সংরক্ষণ হচ্ছে...
+Download MP4	MP4 डाउनलोड	MP4 ডাউনলোড
+Saved to Downloads	डाउनलोड में सहेजा	ডাউনলোডে সংরক্ষিত
+Save failed. Click to retry.	सहेजा नहीं गया। फिर क्लिक करें।	সংরক্ষণ হয়নি। আবার ক্লিক করুন।
+    Show in folder	    फ़ोल्डर में देखें	    ফোল্ডারে দেখুন
+Check disk space and the included MP4.	डिस्क की जगह और साथ की MP4 जाँचें।	ডিস্কের জায়গা ও সঙ্গে থাকা MP4 যাচাই করুন।
+Extract the entire ZIP to a new folder, then run Pearl.exe from that folder.	पूरी ZIP नए फ़ोल्डर में निकालें और वहीं से Pearl.exe चलाएँ।	পুরো ZIP নতুন ফোল্ডারে খুলে সেখান থেকে Pearl.exe চালান।
+If the problem continues, download a fresh copy of the ZIP.	दिक्कत बनी रहे तो ZIP फिर डाउनलोड करें।	সমস্যা থাকলে ZIP আবার ডাউনলোড করুন।
+Recovering energy	ऊर्जा लौट रही है	শক্তি ফিরছে
+City fuel economy	शहर में माइलेज	শহরের মাইলেজ
+The discs turn motion into heat.	डिस्क गति की ऊर्जा को गर्मी में बदलती हैं।	ডিস্ক গতিশক্তিকে তাপে বদলায়।
+MG2 converts part of that motion into electricity.	MG2 कुछ गतिज ऊर्जा को बिजली में बदलती है।	MG2 কিছু গতিশক্তিকে বিদ্যুতে বদলায়।
+2022 RAV4   /   EPA estimates, U.S. mpg	2022 RAV4   /   EPA अनुमान, मील प्रति अमेरिकी गैलन	2022 RAV4   /   EPA অনুমান, মাইল প্রতি মার্কিন গ্যালন
+2022 RAV4 AWD    /    EPA MPG	2022 RAV4 AWD    /    EPA माइलेज	2022 RAV4 AWD    /    EPA মাইলেজ
+Where does braking energy go?	ब्रेक की ऊर्जा कहाँ जाती है?	ব্রেকের শক্তি কোথায় যায়?
+Hybrid SE	हाइब्रिड SE	হাইব্রিড SE
+Gas XLE	पेट्रोल XLE	পেট্রোল XLE
+Some stored in pack	कुछ बैटरी में जमा	কিছু ব্যাটারিতে জমা
+Mostly heat	अधिकतर गर्मी	বেশির ভাগ তাপ
+Bars show city mpg. Right column shows highway.	पट्टियाँ शहर का माइलेज, दाईं ओर हाईवे का।	বারে শহরের মাইলেজ, ডানদিকে মহাসড়কের।
+The hybrid also uses friction brakes.	हाइब्रिड में घर्षण ब्रेक भी हैं।	হাইব্রিডেও ঘর্ষণ ব্রেক আছে।
+Click a part to see what it does	काम जानने के लिए पुर्ज़े पर क्लिक करें	কাজ জানতে যন্ত্রাংশে ক্লিক করুন
+Crankshaft	क्रैंकशाफ्ट	ক্র্যাঙ্কশ্যাফট
+Planet gears	प्लैनेट गियर	প্ল্যানেট গিয়ার
+Sun gear	सन गियर	সান গিয়ার
+Wheel travel	पहिए की चाल	চাকার সরণ
+Coil spring	कॉइल स्प्रिंग	কয়েল স্প্রিং
+Damper	डैम्पर	ড্যাম্পার
+Shaft	शाफ्ट	শ্যাফট
+Pinion	पिनियन	পিনিয়ন
+Rack	रैक	র‍্যাক
+Brake ECU	ब्रेक ECU	ব্রেক ECU
+Hydraulics	हाइड्रॉलिक्स	হাইড্রোলিকস
+From piston travel to rotation	पिस्टन की चाल से घुमाव	পিস্টনের সরণ থেকে ঘূর্ণন
+Piston	पिस्टन	পিস্টন
+Connecting rod	कनेक्टिंग रॉड	কানেক্টিং রড
+What turns the planet gears?	प्लैनेट गियर कौन घुमाता है?	প্ল্যানেট গিয়ার কী ঘোরায়?
+Carrier	कैरियर	ক্যারিয়ার
+The generator connection	जनरेटर का जोड़	জেনারেটরের সংযোগ
+Speed control at steady road speed	स्थिर रफ़्तार पर इंजन गति नियंत्रण	স্থির গতিতে ইঞ্জিনের গতি নিয়ন্ত্রণ
+Engine rpm	इंजन RPM	ইঞ্জিন RPM
+Under the rear seat	पिछली सीट के नीचे	পেছনের সিটের নিচে
+70 cells	70 सेल	70 সেল
+DC output	DC निकास	DC আউটপুট
+Along the orange cables	नारंगी तारों से	কমলা রঙের তার দিয়ে
+Direct to alternating current	DC से AC धारा	DC থেকে AC প্রবাহ
+Front drive with the engine off	इंजन बंद, अगली मोटर चालू	ইঞ্জিন বন্ধ, সামনের মোটর চালু
+Driver torque request	चालक की टॉर्क माँग	চালকের টর্ক চাহিদা
+Pedal	पेडल	প্যাডেল
+Hybrid ECU	हाइब्रिड ECU	হাইব্রিড ECU
+Two sources of front torque	अगले टॉर्क के दो स्रोत	সামনের টর্কের দুই উৎস
+Front axle	अगली धुरी	সামনের অক্ষ
+Rear assist on demand	ज़रूरत पर पिछली मोटर की मदद	প্রয়োজনে পেছনের মোটরের সহায়তা
+Rear axle	पिछली धुरी	পেছনের অক্ষ
+Lower speed, more wheel torque	कम गति, पहियों पर अधिक टॉर्क	কম গতি, চাকায় বেশি টর্ক
+Reduction	रिडक्शन	রিডাকশন
+Rear wheels	पिछले पहिए	পেছনের চাকা
+How the chassis handles a bump	चेसिस झटका कैसे सँभालता है	চ্যাসিস যেভাবে ধাক্কা সামলায়
+Front spring surrounds the strut	अगला स्प्रिंग स्ट्रट के चारों ओर है	সামনের স্প্রিং স্ট্রাট ঘিরে থাকে
+Rear spring and damper sit apart	पीछे स्प्रिंग और डैम्पर अलग हैं	পেছনে স্প্রিং ও ড্যাম্পার আলাদা
+Steering input	स्टीयरिंग का घुमाव	স্টিয়ারিংয়ের ঘূর্ণন
+Steering wheel	स्टीयरिंग व्हील	স্টিয়ারিং হুইল
+Column	कॉलम	কলাম
+Rotation through the joints	जोड़ों से घुमाव	জোড়া দিয়ে ঘূর্ণন
+U-joints	यू जॉइंट	ইউ জয়েন্ট
+Electric steering assist	स्टीयरिंग में मोटर की मदद	স্টিয়ারিংয়ে মোটরের সহায়তা
+EPS motor	EPS मोटर	EPS মোটর
+Rack travel turns the wheels	रैक खिसकने से पहिए मुड़ते हैं	র‍্যাক সরলে চাকা ঘোরে
+Tie rods	टाई रॉड	টাই রড
+Measuring brake demand	ब्रेक की माँग का माप	ব্রেকের চাহিদা মাপা
+Travel sensor	चाल सेंसर	সরণ সেন্সর
+Blending two braking forces	दो ब्रेक बलों का मेल	দুই ব্রেক বলের সমন্বয়
+Regeneration	ऊर्जा वापसी	শক্তি ফেরত
+Friction converts motion to heat	घर्षण से गति गर्मी में बदलती है	ঘর্ষণে গতিশক্তি তাপে বদলায়
+Pads	पैड	প্যাড
+Disc	डिस्क	ডিস্ক
+The wheels now drive MG2	अब पहिए MG2 को घुमाते हैं	এবার চাকা MG2 ঘোরায়
+Power flows back to the battery	बिजली बैटरी में लौटती है	বিদ্যুৎ ব্যাটারিতে ফেরে
+Recovered energy helps the next start	लौटी ऊर्जा फिर चलने में मदद करती है	ফেরা শক্তি আবার চলতে সাহায্য করে
+Language	भाषा	ভাষা
+English audio	अंग्रेज़ी आवाज़	ইংরেজি কণ্ঠ
+Hindi audio	हिंदी आवाज़	হিন্দি কণ্ঠ
+Bangla audio	बांग्ला आवाज़	বাংলা কণ্ঠ
+Cantonese audio	कैंटोनीज़ आवाज़	ক্যান্টনিজ কণ্ঠ
+Mandarin audio	मंदारिन आवाज़	মান্দারিন কণ্ঠ
+Show in folder	फ़ोल्डर में देखें	ফোল্ডারে দেখুন
+Ready	तैयार	প্রস্তুত
+The engine turns MG1 to charge	इंजन MG1 को घुमाता है ताकि	ইঞ্জিন MG1 ঘোরায় যাতে
+the battery while stopped.	रुकी गाड़ी की बैटरी चार्ज हो।	গাড়ি থামলেও ব্যাটারি চার্জ হয়।

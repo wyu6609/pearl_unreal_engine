@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process'
 import assert from 'node:assert/strict'
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync } from 'node:fs'
+import { writeDetailPack } from './DetailPack.mjs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { registerHooks } from 'node:module'
@@ -94,8 +95,20 @@ const stock = view.root.children.filter(item => {
   assert(ranges.every(r => r.name === 'Roof spoiler'), 'Unexpected parts in the optional spoiler batch')
   return false
 })
+// Rebuild the short hub as a stepped shaft, with a pilot inside the
+// damper bore. Its shoulder meets the carrier. These are schematic mm.
 const batches = prepareSuspension(T, prepareExterior(T, stock))
 const additions = new T.Group()
+const input = new T.Group()
+input.name = 'powerSplit'
+const profile = [[0,79.5],[17.9,79.5],[17.9,106.5],[22,106.5],[24,108],[24,128],[22,130],[0,130]]
+const shaft = new T.Mesh(new T.LatheGeometry(profile.map(p => new T.Vector2(...p)),96)
+  .rotateX(Math.PI/2).translate(-1583,511,0).scale(.001,.001,.001),
+  new T.MeshStandardMaterial({color:0x677785, metalness:.56, roughness:.28}))
+shaft.name = 'Input hub'
+shaft.userData.offset = [.222,-.617,.042]
+input.add(shaft)
+additions.add(input)
 addSuspension(T, additions)
 addEngineDetails(T, additions)
 addEngineCoolant(T, additions)
@@ -204,6 +217,10 @@ for (const mesh of batches) {
     const move = name === 'Steering wheel' ? [-.22,1.07,.03152] : range.offset
     const delta = new T.Vector3().fromArray(move).add(cargoShift)
     const correct = trackCorrection(id, name)
+    // The source journal ends 6.5 mm short of the damper and the pins
+    // end 2 mm short of the carrier. Keep existing animation pivots (metres).
+    const carrierPin = id === 'powerSplit' && name === 'Carrier pin'
+    const journal = id === 'engine' && name === 'Main journal'
     // Garage groups front pillar belts with the bench and the rear vents
     // with the dashboard. Split by actual bind-pose extent, before batching.
     const bounds = id === 'shell' && (name === 'Rear seat' || name === 'Dashboard and console')
@@ -215,6 +232,8 @@ for (const mesh of batches) {
       // Unused pole vertices and zero-area seam triangles need a unit normal too.
       if (!n.lengthSq()) n.set(0, 1, 0)
       if (correct) correct(point, n)
+      if (journal && point.z > .0729) point.z = .0795
+      if (carrierPin && point.z < .13) point.z = .127
       point.toArray(xyz, (base + i) * 6)
       n.toArray(xyz, (base + i) * 6 + 3)
       bounds?.expandByPoint(point)
@@ -253,6 +272,5 @@ assert.equal(new Set(sections.filter(s => /^Li-ion cell C\d{3}$/.test(s.name)).m
 const output = resolve(dirname(fileURLToPath(import.meta.url)), '../Content/Pearl/Data')
 mkdirSync(output, { recursive: true })
 const manifest = { revision, preset, vertices, indices, sections }
-writeFileSync(resolve(output, 'Car.bin'), new Uint8Array(data))
-writeFileSync(resolve(output, 'Car.json'), JSON.stringify(manifest) + '\n')
+writeDetailPack(output, manifest, xyz, faces)
 console.log({ groups: groups.size, closed, opened })

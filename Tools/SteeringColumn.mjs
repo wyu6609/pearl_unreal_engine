@@ -45,7 +45,7 @@ export function addSteeringColumn(T, parent) {
     add(name, mat, new T.BoxGeometry(...sizes), p, move).rotation.z = tilt
   }
   // A closed cross section leaves a real opening through each annular part.
-  function turn(name, mat, center, axis, profile, move, count = 36) {
+  function turn(name, mat, center, axis, profile, move, count = 72) {
     const g = new T.LatheGeometry([...profile, profile[0]].map(p => new T.Vector2(...p)), count)
     add(name, mat, g, center, move, new T.Quaternion().setFromUnitVectors(up,axis))
   }

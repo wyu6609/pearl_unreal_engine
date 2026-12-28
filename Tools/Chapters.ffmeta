@@ -41,9 +41,9 @@ title=Inside the brake controls
 TIMEBASE=1/1000
 START=130000
 END=149000
-title=Energy recovery
+title=Hybrid SE and gasoline XLE AWD
 [CHAPTER]
 TIMEBASE=1/1000
 START=149000
 END=169000
-title=Hybrid SE and gasoline XLE AWD
+title=From the red light to the next start

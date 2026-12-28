@@ -1,5 +1,5 @@
 #include "PearlViewer.h"
-#include "PearlChinese.h"
+#include "PearlText.h"
 #include "PearlFlow.h"
 #include "PearlLesson.h"
 #include "Engine/Canvas.h"
@@ -47,6 +47,8 @@ FCityCue CityCue(const FPearlLesson& Lesson)
             return {TEXT("Stopped"), TEXT("The brakes hold the car still."),
                     TEXT("Stored energy can help it start again.")};
         default:
+            if(Lesson.EngineOn)
+                return {TEXT("Charging"), TEXT("The engine turns MG1 to charge"), TEXT("the battery while stopped.")};
             return {TEXT("Ready to roll"), TEXT("The engine is off."),
                     TEXT("Press the accelerator gently to start.")};
     }
@@ -65,15 +67,14 @@ void APearlHUD::DrawHUD()
     const float W=Canvas->SizeX/S, H=Canvas->SizeY/S;
     const FLinearColor Snow(.94f,.97f,1), Silver(.55f,.65f,.74f), Slate(.31f,.40f,.48f);
     const FLinearColor Ice(.18f,.82f,.95f), Ink(.005f,.011f,.017f,.88f), Rule(.29f,.44f,.55f,.35f);
-    auto Label=[&](float X,float Y,const FString& String,float Size,FLinearColor Color,bool Strong=false,bool Center=false)
+    auto Label=[&](float X,float Y,const FString& String,float Size,FLinearColor Color,bool Strong=false,bool Center=false,float Max=0)
     {
         const float Points=FMath::Max(8.f,Size*S);
         const FName Face(Strong?TEXT("Bold"):TEXT("Regular"));
         const FSlateFontInfo Font=Typeface?FSlateFontInfo(Typeface.Get(),Points,Face):
             FCoreStyle::GetDefaultFontStyle(Face,Points);
-        FCanvasTextItem Item(FVector2D(FMath::RoundToFloat(X*S),FMath::RoundToFloat(Y*S)),FText::FromString(C->Chinese?PearlChinese(String):String),Font,Color);
-        Item.bCentreX=Center;
-        Canvas->DrawItem(Item);
+        PearlText::Draw(Canvas,FVector2D(FMath::RoundToFloat(X*S),FMath::RoundToFloat(Y*S)),
+            PearlText::Translate(String,C->Language),Font,Color,Center,Max*S);
     };
     auto Box=[&](float X,float Y,float Width,float Height,FLinearColor Color)
     {
@@ -94,7 +95,7 @@ void APearlHUD::DrawHUD()
         const bool Hot=Hit(X,Y,Wid,34,Index);
         Box(X,Y,Wid,34,On?FLinearColor(.035f,.153f,.192f,.92f):Hot?FLinearColor(.07f,.11f,.15f,.88f):Ink);
         if(On) Box(X,Y+32,Wid,2,Ice);
-        Label(X+Wid*.5f,Y+8,Title,11,On?Ice:Hot?Snow:Silver,true,true);
+        Label(X+Wid*.5f,Y+8,Title,11,On?Ice:Hot?Snow:Silver,true,true,Wid-10);
     };
     if(!C->Ready)
     {
@@ -112,7 +113,9 @@ void APearlHUD::DrawHUD()
 #endif
         return;
     }
-    const int32 View=C->Scene.View, Mode=int32(C->Drive);
+    const int32 View=C->Scene.View;
+    const auto& DisplayState=C->InLesson?C->Lesson:C->Stand;
+    const int32 Mode=DisplayState.Recovering?2:DisplayState.EngineOn?1:0;
     const auto& V=PearlViews()[View];
     const TCHAR* States[]={TEXT("Electric drive"),TEXT("Hybrid drive"),TEXT("Regenerative braking")};
     const TCHAR* Paths[]={
@@ -140,15 +143,68 @@ void APearlHUD::DrawHUD()
     Label(404,30,TEXT("XA50    /    2022 HYBRID SE"),12,Silver,true);
     if(!C->Film)
     {
-        const float LangX=W-(C->Touring?690:C->InLesson?448:629);
-        Button(LangX,24,96,TEXT("English"),UseEnglish,!C->Chinese);
-        Button(LangX+100,24,115,TEXT("简体中文"),UseCantonese,C->Chinese);
         if(C->Touring)
-            Button(W-464,24,155,C->Chinese?(C->Subtitles?TEXT("字幕 开    S"):TEXT("字幕 关    S")):
+            Button(W-464,24,155,C->IsChinese()?(C->Subtitles?TEXT("字幕 开    S"):TEXT("字幕 关    S")):
                 (C->Subtitles?TEXT("Subtitles on    S"):TEXT("Subtitles off    S")),ToggleSubtitles,C->Subtitles);
-        else if(C->Chinese && !C->InLesson) Label(LangX-120,31,TEXT("粤语解说"),12,Ice,true);
     }
-    if(View==5 && !C->Picked.IsValid() && C->Spread<.04 && C->Zoom<=1.06 && C->Yaw>=-94 && C->Yaw<-49 && C->Pitch>16 && C->Pitch<54)
+    // Draw last and register hits first so a dropdown never activates the
+    // cutaway, the pin card or the documentary underneath it.
+    auto HeaderTools=[&]()
+    {
+        if(C->Film) return;
+        const float End=W-(C->Touring?478.f:C->InLesson?227.f:409.f);
+        const float SaveX=End-156, LangX=SaveX-170;
+        const FLinearColor Dark(.005f,.014f,.024f,.99f), Hover(.034f,.102f,.135f);
+        auto Tool=[&](float X,float Y,float Width,float Height,int32 Action,bool On=false)
+        {
+            const FBox2D R(FVector2D(X*S,Y*S),FVector2D((X+Width)*S,(Y+Height)*S));
+            C->Buttons.Insert(FPearlButton{R,Action},0);
+            const bool Hot=R.IsInside(C->Mouse) && !C->Proof;
+            Box(X,Y,Width,Height,On || Hot ? Hover : Dark);
+            return Hot || On ? Ice : Snow;
+        };
+        const bool Busy=C->MovieCopy.IsValid();
+        const auto SaveColor=Tool(SaveX,24,156,34,DownloadMovie,Busy);
+        Line(SaveX+17,32,SaveX+17,43,Ice,1.6f);
+        Line(SaveX+12,39,SaveX+17,44,Ice,1.6f);
+        Line(SaveX+22,39,SaveX+17,44,Ice,1.6f);
+        Line(SaveX+10,48,SaveX+24,48,Ice,1.6f);
+        Label(SaveX+33,32,Busy?(C->IsChinese()?TEXT("正在保存"):TEXT("Saving...")):
+            (C->IsChinese()?TEXT("下载 MP4"):TEXT("Download MP4")),11,SaveColor,true);
+        const auto LangColor=Tool(LangX,24,156,34,ToggleLanguages,C->LanguageMenu);
+        Label(LangX+15,32,PearlLanguages[C->Language].Name,11,LangColor,true);
+        const float Tip=C->LanguageMenu?38:44;
+        Line(LangX+129,82-Tip,LangX+135,Tip,Ice,1.8f);
+        Line(LangX+135,Tip,LangX+141,82-Tip,Ice,1.8f);
+        if(C->LanguageMenu)
+        {
+            const float Width=256, RowHeight=56;
+            Box(LangX+3,68,Width,RowHeight*PearlLanguageCount,FLinearColor(0,0,0,.25f));
+            for(int32 I=0;I<PearlLanguageCount;++I)
+            {
+                const float Y=64+I*RowHeight;
+                const auto Tint=Tool(LangX,Y,Width,RowHeight,LanguageBase+I,C->LanguageCursor==I);
+                Label(LangX+16,Y+7,PearlLanguages[I].Name,12,Tint,true);
+                Label(LangX+16,Y+30,PearlLanguages[I].Voice,10,Silver);
+                if(I==C->Language)
+                {
+                    Line(LangX+220,Y+27,LangX+225,Y+32,Ice,2);
+                    Line(LangX+225,Y+32,LangX+236,Y+21,Ice,2);
+                }
+            }
+            Line(LangX,64,LangX+Width,64,Ice,2);
+        }
+        else if(C->MovieNoticeUntil>FPlatformTime::Seconds())
+        {
+            const bool OK=!C->SavedMovie.IsEmpty();
+            Tool(End-367,65,367,61,OK?RevealMovie:DownloadMovie);
+            Label(End-351,73,OK?(C->IsChinese()?TEXT("已保存至下载文件夹"):TEXT("Saved to Downloads")):
+                (C->IsChinese()?TEXT("保存失败，点击重试"):TEXT("Save failed. Click to retry.")),11,OK?Ice:Snow,true);
+            Label(End-351,98,OK?FPaths::GetCleanFilename(C->SavedMovie)+(C->IsChinese()?FString(TEXT("    打开文件夹")):PearlText::Translate(TEXT("    Show in folder"),C->Language)):
+                (C->IsChinese()?TEXT("请检查磁盘空间及影片文件。"):TEXT("Check disk space and the included MP4.")),10,Silver);
+        }
+    };
+    if(C->Scene.CrankTrace || (View==5 && !C->Picked.IsValid() && C->Spread<.04 && C->Zoom<=1.06 && C->Yaw>=-94 && C->Yaw<-49 && C->Pitch>16 && C->Pitch<54))
     {
         auto Pin=[&](const FVector& Point,float Dx,float Dy,const TCHAR* Text,float Width)
         {
@@ -162,9 +218,29 @@ void APearlHUD::DrawHUD()
             Box(Tx,Ty,Width,28,Ink);
             Label(Tx+Width*.5f,Ty+5,Text,11,Snow,true,true);
         };
-        Pin({136,-28,69},-80,-161,Mode==2 ? TEXT("Generating") : TEXT("Front drive"),116);
-        Pin({-78,0,54},-179,-106,Mode==2 ? TEXT("Charging") : TEXT("Traction battery"),144);
-        Pin({-148,1,37},27,108,Mode==1 ? TEXT("Rear assist") : TEXT("Rear motor"),117);
+        if(C->Scene.CrankTrace)
+        {
+            // Project the crank axis in UE centimetres. Its five journals run
+            // from source z=-345 to +55 mm. The carrier lies at +123 mm.
+            const double U=C->Scene.TraceProgress;
+            if(U<.81) Pin({158.3,14.5,51.1},-147,-167,C->IsChinese()?TEXT("曲轴"):TEXT("Crankshaft"),145);
+            const FVector A(158.3,14.5,51.1), B(158.3,-12.3,51.1);
+            const FVector From=Project(A+C->Scene.Shift);
+            const FVector To=Project(FMath::Lerp(A,B,FMath::Clamp((C->TourTime-18.1)/2.55,0.,1.))+C->Scene.Shift);
+            const FLinearColor Warm(1.f,.65f,.21f);
+            Line(From.X/S,From.Y/S,To.X/S,To.Y/S,Warm.CopyWithNewOpacity(.63f),2.f);
+            Box(To.X/S-4,To.Y/S-4,8,8,Warm);
+            // The plate is annular. Anchor the label on its near rim, away
+            // from the sun gear and the bore at its centre.
+            if(C->TourTime>=20.45) Pin({164.1,-12.3,52.7},171,-157,C->IsChinese()?TEXT("行星架"):TEXT("Carrier"),132);
+        }
+        else
+        {
+            const auto& Live=C->InLesson?C->Lesson:C->Stand;
+            Pin({136,-28,69},-80,-161,Live.Hybrid.MG2Kw<-.05 ? TEXT("Generating") : TEXT("Front drive"),116);
+            Pin({-78,0,54},-179,-106,Live.BatteryCharging() ? TEXT("Charging") : TEXT("Traction battery"),144);
+            Pin({-148,1,37},27,108,Live.RearAssist ? TEXT("Rear assist") : TEXT("Rear motor"),117);
+        }
     }
     if(C->Touring)
     {
@@ -188,36 +264,38 @@ void APearlHUD::DrawHUD()
         if(View==3) { Title=TEXT("Friction braking"); Detail=TEXT("Hydraulic pressure pushes the pads against each disc."); }
         if(View==16) Detail=T<118.?TEXT("The stroke sensor measures pedal travel."):TEXT("Electronic control coordinates hydraulic braking and regeneration.");
         if(View==2) {Title=TEXT("The XA50 chassis"); Detail=TEXT("Sport-tuned suspension on the Hybrid SE");}
-        if(T>=149.)
+        const bool Comparing=T>=130. && T<149.;
+        if(Comparing)
         {
-            Title=T<154.?TEXT("Friction braking"):T<159.5?TEXT("Recovering energy"):TEXT("City fuel economy");
-            Detail=T<154.?TEXT("The discs turn motion into heat."):T<159.5?TEXT("MG2 converts part of that motion into electricity."):TEXT("2022 RAV4   /   EPA estimates, U.S. mpg");
-            if(C->Chinese)
+            Title=T<134.8?TEXT("Friction braking"):T<140.?TEXT("Recovering energy"):TEXT("City fuel economy");
+            Detail=T<134.8?TEXT("The discs turn motion into heat."):T<140.?TEXT("MG2 converts part of that motion into electricity."):TEXT("2022 RAV4   /   EPA estimates, U.S. mpg");
+            if(C->IsChinese())
             {
-                Title=T<154.?TEXT("摩擦制动"):T<159.5?TEXT("回收能量"):TEXT("市区油耗对比");
-                Detail=T<154.?TEXT("制动盘把动能转化为热量。"):T<159.5?TEXT("二号电机把部分动能转化为电能。"):TEXT("2022 款 RAV4   /   美国环保署估算值，每加仑英里数");
+                Title=T<134.8?TEXT("摩擦制动"):T<140.?TEXT("回收能量"):TEXT("市区油耗对比");
+                Detail=T<134.8?TEXT("制动盘把动能转化为热量。"):T<140.?TEXT("二号电机把部分动能转化为电能。"):TEXT("2022 款 RAV4   /   美国环保署估算值，每加仑英里数");
             }
         }
-        DrawPearlFlow(W,H,T,C->Chinese,Label,Box,Line);
-        if(T>=149.)
+        if(!Comparing && T<166.5 && !C->Scene.CrankTrace)
+            DrawPearlFlow(W,H,T>=149.?T-19.:T,C->IsChinese(),Label,Box,Line,&C->Stand);
+        if(Comparing)
         {
             const float X=W-408, Y=95;
             const FLinearColor Gold(1.f,.59f,.24f), Green(.27f,.92f,.58f);
             Box(X,Y,376,178,Ink);
-            const bool Compare=T>=159.5;
-            Label(X+20,Y+15,Compare?(C->Chinese?TEXT("2022 款四驱车型   /   美国 EPA"):TEXT("2022 RAV4 AWD    /    EPA MPG")):
-                (C->Chinese?TEXT("制动时，动能去了哪里？"):TEXT("Where does braking energy go?")),13,Snow,true);
+            const bool Compare=T>=140.;
+            Label(X+20,Y+15,Compare?(C->IsChinese()?TEXT("2022 款四驱车型   /   美国 EPA"):TEXT("2022 RAV4 AWD    /    EPA MPG")):
+                (C->IsChinese()?TEXT("制动时，动能去了哪里？"):TEXT("Where does braking energy go?")),13,Snow,true);
             for(int32 I=0;I<2;I++)
             {
                 const bool HybridRow=I==0;
                 const float Row=Y+52+I*52;
                 const FLinearColor Tint=HybridRow?Green:Gold;
-                const double Reveal=Compare?(HybridRow?159.5:165.15):(HybridRow?154.:149.);
+                const double Reveal=Compare?(HybridRow?140.:140.32):(HybridRow?134.8:130.);
                 const float Progress=FMath::Clamp((T-Reveal)/.85,0.,1.);
-                if(Compare && T>=Reveal && (HybridRow?T<165.15:T<169.))
+                if(Compare && T>=Reveal)
                     Box(X+6,Row-4,3,27,Tint);
-                Label(X+20,Row,HybridRow?(C->Chinese?TEXT("混动 SE"):TEXT("Hybrid SE")):
-                    (C->Chinese?TEXT("汽油 XLE"):TEXT("Gas XLE")),12,Tint,true);
+                Label(X+20,Row,HybridRow?(C->IsChinese()?TEXT("混动 SE"):TEXT("Hybrid SE")):
+                    (C->IsChinese()?TEXT("汽油 XLE"):TEXT("Gas XLE")),12,Tint,true);
                 if(Compare)
                 {
                     const int City=HybridRow?41:27, Highway=HybridRow?38:33;
@@ -231,27 +309,30 @@ void APearlHUD::DrawHUD()
                 }
                 else
                 {
-                    const float Pulse=FMath::Frac(T*.92f);
+                    const auto& Live=C->Stand;
+                    const double Work=HybridRow?Live.RecoveredWh:Live.FrictionWh;
+                    const float Pulse=float(Work-FMath::FloorToDouble(Work));
                     Line(X+113,Row+9,X+189,Row+9,Rule,2);
-                    if(Progress>0.) Box(X+113+71*Pulse,Row+6,6,6,Tint);
-                    Label(X+204,Row,HybridRow?(C->Chinese?TEXT("部分电能存入电池"):TEXT("Some stored in pack")):
-                        (C->Chinese?TEXT("主要转化为热量"):TEXT("Mostly heat")),11,Snow,true);
+                    if(Progress>0. && (HybridRow?Live.Hybrid.RegenKw:Live.Hybrid.FrictionKw)>.05) Box(X+113+71*Pulse,Row+6,6,6,Tint);
+                    Label(X+204,Row,HybridRow?(C->IsChinese()?TEXT("部分电能存入电池"):TEXT("Some stored in pack")):
+                        (C->IsChinese()?TEXT("主要转化为热量"):TEXT("Mostly heat")),11,Snow,true);
                 }
             }
-            Label(X+19,Y+145,Compare?(C->Chinese?TEXT("横条为市区里程，右列为高速里程"):TEXT("Bars show city mpg. Right column shows highway.")):
-                (C->Chinese?TEXT("混动车也会使用摩擦制动。"):TEXT("The hybrid also uses friction brakes.")),10,Silver);
+            Label(X+19,Y+145,Compare?(C->IsChinese()?TEXT("横条为市区里程，右列为高速里程"):TEXT("Bars show city mpg. Right column shows highway.")):
+                (C->IsChinese()?TEXT("混动车也会使用摩擦制动。"):TEXT("The hybrid also uses friction brakes.")),10,Silver);
         }
         Label(42,H-106,Title,24,Snow,true);
         Label(43,H-58,Detail,12,Silver);
         if(!C->Film && C->Subtitles)
         {
-            for(const FPearlCue& Cue:C->Captions[C->Chinese?1:0])
+            for(const FPearlCue& Cue:C->Captions[C->Language])
             {
                 if(T<Cue.Begin) break;
                 if(T>=Cue.End) continue;
-                const float Wid=FMath::Clamp(Cue.Text.Len()*(C->Chinese?21.f:11.5f)+42.f,260.f,W-94.f);
+                const FSlateFontInfo SubFont(Typeface.Get(),FMath::Max(8.f,16.f*S),TEXT("Regular"));
+                const float Wid=FMath::Clamp(PearlText::Measure(Cue.Text,SubFont)/S+48.f,260.f,W-94.f);
                 Box((W-Wid)*.5f,H-163,Wid,42,Ink);
-                Label(W*.5f,H-156,Cue.Text,16,Snow,false,true);
+                Label(W*.5f,H-156,Cue.Text,16,Snow,false,true,Wid-20);
                 break;
             }
         }
@@ -259,9 +340,14 @@ void APearlHUD::DrawHUD()
         Box(42,H-22,(W-84)*T/169.,2,Accent);
         if(!C->Film)
         {
-            Button(W-294,24,112,C->Paused?TEXT("Resume"):TEXT("Pause"),TogglePlayback,C->Paused);
+            if(C->TourCamera.Held() && !C->Paused)
+            {
+                Button(W-294,24,112,TEXT("PAUSED"),TogglePlayback,true);
+            }
+            else Button(W-294,24,112,C->Paused?TEXT("Resume"):TEXT("Pause"),TogglePlayback,C->Paused);
             Button(W-175,24,142,TEXT("Exit film    T"),ToggleTour,false);
         }
+        HeaderTools();
         return;
     }
     auto Primary=[&](float X,float Y,float Width,const FString& Title,int32 Action)
@@ -288,7 +374,7 @@ void APearlHUD::DrawHUD()
         Button(W-184,H-64,152,TEXT("Hide controls    H"),ToggleHUD,false);
         Label(W-369,H-125,TEXT("Drag to orbit     /     Scroll to zoom     /     Space to pause"),10,Silver);
         if(C->Picked.IsValid()) DrawPart(C,S,W,H);
-        else Label(C->InLesson?406:266,H-125,C->Chinese?TEXT("点击零件查看名称和功能"):TEXT("Click a part to see what it does"),11,Ice,true);
+        else Label(C->InLesson?406:266,H-125,C->IsChinese()?TEXT("点击零件查看名称和功能"):TEXT("Click a part to see what it does"),11,Ice,true);
 
         // Register background regions last, so the controls inside still win.
         Hit(0,0,W,82,PanelBackground);
@@ -296,6 +382,7 @@ void APearlHUD::DrawHUD()
         if(C->InLesson) Hit(32,H*.5f-298,346,596,PanelBackground);
         else Hit(30,98,201,H-183,PanelBackground);
         if(View==AcceleratorView || View==PedalBoxView) Hit(W-314,H*.49f-213,282,423,PanelBackground);
+        HeaderTools();
     };
     if(C->InLesson)
     {
@@ -354,13 +441,16 @@ void APearlHUD::DrawHUD()
             }
             if(I==3) continue;
             const float Start=Center+19, End=Center+PitchX-19;
-            Line(Start,Axis,End,Axis,Flowing?Path:Rule,1.5f);
-            if(!Flowing) continue;
-            const float Tip=L.Recovering?Start:End, Tail=Tip+(L.Recovering?6:-6);
-            Line(Tail,Axis-5,Tip,Axis,Path,2);
-            Line(Tail,Axis+5,Tip,Axis,Path,2);
-            const float Phase=FMath::Frac(L.Time*1.5);
-            Box(FMath::Lerp(Start,End,L.Recovering?1.f-Phase:Phase)-2.5f,Axis-2.5f,5,5,Snow);
+            const bool Motor=I!=0;
+            const bool Active=Motor ? C->Cutaway && C->Spread<.08 && FMath::Abs(L.Hybrid.MG2Kw)>.05 : Flowing;
+            const bool Back=Motor ? L.Hybrid.MG2Kw<0. : L.BatteryCharging();
+            Line(Start,Axis,End,Axis,Active?(Back?Green:Ice):Rule,1.5f);
+            if(!Active) continue;
+            const float Tip=Back?Start:End, Tail=Tip+(Back?6:-6);
+            Line(Tail,Axis-5,Tip,Axis,Back?Green:Ice,2);
+            Line(Tail,Axis+5,Tip,Axis,Back?Green:Ice,2);
+            const double Cycle=Motor?L.MG2Phase:L.FlowPhase;
+            Box(FMath::Lerp(Start,End,float(Cycle-FMath::FloorToDouble(Cycle)))-2.5f,Axis-2.5f,5,5,Snow);
         }
         if(!C->Cutaway)
             Label(X,Y+229,TEXT("Press C to see the drivetrain."),11,Ice,true);
@@ -438,14 +528,14 @@ void APearlHUD::DrawHUD()
             if(On) Box(30,Y,2.4f,Step-1,Ice);
         }
         Label(45,Y+5,FString::Printf(TEXT("%02d"),I+1),10,On?Ice:Slate,true);
-        Label(78,Y+4,PearlViews()[I].Label,12,On?Snow:Hot?Ice:Silver,On);
+        Label(78,Y+4,PearlViews()[I].Label,12,On?Snow:Hot?Ice:Silver,On,false,150);
     }
     FString Caption=V.Caption;
     if(C->Cutaway && View==0) Caption=TEXT("Drivetrain, suspension and wheels");
     if(C->Cutaway && View==17) Caption=TEXT("Second row   /   Center belt, vents and USB-C sockets");
     if(C->Cutaway && View==WiperView) Caption=TEXT("Windshield wipers   /   Motor, linkage and two pivots");
     if(C->Cutaway && View==18) Caption=TEXT("Electric water pump   /   Impeller, stator and thermostat");
-    Label(266,99,Caption,13,Snow,true);
+    Label(266,99,Caption,13,Snow,true,false,W-750);
     if(View==5)
     {
         const TCHAR* Flow[]={

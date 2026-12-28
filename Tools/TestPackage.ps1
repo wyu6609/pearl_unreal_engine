@@ -10,11 +10,12 @@ param(
     [switch]$SkipLanguage,
     [switch]$Lesson,
     [switch]$Parts,
+    [switch]$Camera,
     [switch]$CantoneseLesson
 )
 $ErrorActionPreference = 'Stop'
 if ($CantoneseLesson) { $Lesson = $true }
-if ($SkipProof -and $SkipLanguage -and !$Lesson -and !$Parts) { throw 'Select at least one test.' }
+if ($SkipProof -and $SkipLanguage -and !$Lesson -and !$Parts -and !$Camera) { throw 'Select at least one test.' }
 $program = Get-Item -LiteralPath $Executable
 if ($program.Extension -ne '.exe') { throw 'Supply Pearl.exe or an Unreal Editor executable.' }
 $common = @('-windowed','-ForceRes','-NoSplash','-NoP4','-NoLiveCoding','-NoScreenMessages','-unattended')
@@ -38,20 +39,25 @@ if ($Project) {
         'Engine/Content/BasicShapes/Sphere.uasset',
         'Engine/Content/EngineFonts/Roboto.uasset',
         'Engine/Content/Slate/Fonts/DroidSansFallback.ttf',
-        'Pearl/Content/ConceptCar/Car/Assets/M_PearlCoat.uasset',
-        'Pearl/Content/ConceptCar/Car/Assets/M_PearlGlass.uasset',
+        'Pearl/Content/ConceptCar/Car/Assets/M_PearlPhoto.uasset',
+        'Pearl/Content/ConceptCar/Car/Assets/M_StudioWindow.uasset',
+        'Pearl/Content/ConceptCar/Car/Assets/M_StudioGrid.uasset',
+        'Pearl/Content/ConceptCar/Car/Assets/M_StudioSatin.uasset',
+        'Pearl/Content/ConceptCar/Car/Assets/M_StudioTire.uasset',
+        'Pearl/Content/ConceptCar/Car/Assets/M_PearlMachined.uasset',
+        'Pearl/Content/Pearl/Softboxes4K.uasset',
         'Pearl/Content/Pearl/Studio.uasset',
         'Pearl/Content/Pearl/M_Hardware.uasset',
         'Pearl/Content/Pearl/M_Light.uasset',
         'Pearl/Content/Pearl/M_Lens.uasset'
     )
-    foreach ($data in 'Car.bin','Car.json','Tour.srt','Tour.wav','Tour.zh.srt','Tour.zh.wav','Parts-Body.tsv','Parts-Drive.tsv','Parts-Systems.tsv') {
+    foreach ($data in 'Car.bin','Car.json','Tour.srt','Tour.wav','Tour.zh.srt','Tour.zh.wav','Tour.cmn.wav','Tour.cmn.srt','Tour.hi.wav','Tour.bn-BD.wav','Tour.hi.srt','Tour.bn-BD.srt','Interface.indic.tsv','Parts-Body.indic.tsv','Parts-Drive.indic.tsv','Parts-Systems.indic.tsv','Fonts/NotoSansDevanagari-Regular.ttf','Fonts/NotoSansBengali-Regular.ttf','Fonts/NotoSansDevanagari-Bold.ttf','Fonts/NotoSansBengali-Bold.ttf','Parts-Body.tsv','Parts-Drive.tsv','Parts-Systems.tsv') {
         $required += "Pearl/Content/Pearl/Data/$data"
     }
     foreach ($asset in $required) {
         if (!$entries.ContainsKey($asset)) { throw "Missing staged asset $asset" }
     }
-    foreach ($file in 'Windows.md','Engine\Extras\Redist\en-us\vc_redist.x64.exe') {
+    foreach ($file in 'Windows.md','Engine\Extras\Redist\en-us\vc_redist.x64.exe','Pearl\Docs\Toyota-RAV4-XA50.mp4') {
         if (!(Test-Path -LiteralPath (Join-Path $program.DirectoryName $file) -PathType Leaf)) {
             throw "Missing companion file $file"
         }
@@ -87,7 +93,7 @@ function Test-PearlCapture([string]$Name, [datetime]$Started) {
 function Invoke-PearlCheck([string]$Name, [string[]]$Options, [string[]]$Frames) {
     $log = Join-Path $report "$Name.log"
     $arguments = $common + $Options + ('-abslog="' + $log + '"')
-    $style = if ($Name -eq 'Language') { 'Normal' } else { 'Hidden' }
+    $style = if ($Name -in 'Language','Camera') { 'Normal' } else { 'Hidden' }
     $start = [datetime]::UtcNow
     # Wait for the bootstrapper and its game process. Only the language run
     # needs a visible viewport and live audio to exercise the playback device.
@@ -108,9 +114,12 @@ function Invoke-PearlCheck([string]$Name, [string[]]$Options, [string[]]$Frames)
         if ($Name -eq 'Parts' -and $text -notmatch 'PEARL part inspection passed') {
             throw "Part inspection checks did not complete. See $log"
         }
+        if ($Name -eq 'Camera' -and $text -notmatch 'PEARL tour camera passed') {
+            throw "The live camera check failed. See $log"
+        }
         if ($Name -eq 'Language' -and ($text -notmatch 'PEARL language switch passed' -or
-            $text -notmatch 'tour mix started \(zh, frame [1-9]' -or $text -notmatch 'tour mix started \(en, frame [1-9]')) {
-            throw "Language switch did not resume both tracks. See $log"
+            $text -notmatch 'tour mix started \(zh, frame [1-9]' -or $text -notmatch 'tour mix started \(en, frame [1-9]' -or $text -notmatch 'tour mix started \(hi-IN, frame [1-9]' -or $text -notmatch 'tour mix started \(bn-BD, frame [1-9]' -or $text -notmatch 'tour mix started \(cmn-Hans, frame [1-9]')) {
+            throw "Language switch did not resume all five tracks. See $log"
         }
     }
     Write-Host "$Name passed ($($Frames.Count) screenshots)"
@@ -125,6 +134,9 @@ function Invoke-PearlCheck([string]$Name, [string[]]$Options, [string[]]$Frames)
 
 $offscreen = @('-RenderOffscreen','-nosound','-ResX=1920','-ResY=1080','-Warmup=60')
 $results = @(
+    if ($Camera) {
+        Invoke-PearlCheck 'Camera' @('-PearlCameraCheck','-ResX=1440','-ResY=810','-Warmup=24') (0..3 | ForEach-Object { 'Camera{0:0000}.png' -f $_ })
+    }
     if (!$SkipProof) {
         $options = $offscreen + @('-PearlProof')
         if ($Configuration -eq 'Development') {
@@ -139,10 +151,16 @@ $results = @(
         Invoke-PearlCheck 'Lesson' $options (0..7 | ForEach-Object { 'Lesson{0:0000}.png' -f $_ })
     }
     if ($Parts) {
-        Invoke-PearlCheck 'Parts' @('-RenderOffscreen','-nosound','-ResX=1280','-ResY=720','-Warmup=40','-PearlPickCheck') (0..5 | ForEach-Object { 'Part{0:0000}.png' -f $_ })
+        Invoke-PearlCheck 'Parts' @('-RenderOffscreen','-nosound','-ResX=1280','-ResY=720','-Warmup=40','-PearlPickCheck') (0..7 | ForEach-Object { 'Part{0:0000}.png' -f $_ })
+        $master = (Get-FileHash -LiteralPath (Join-Path $PSScriptRoot '..\Docs\Toyota-RAV4-XA50.mp4')).Hash
+        foreach ($filename in 'Toyota-RAV4-XA50.mp4','Toyota-RAV4-XA50 (1).mp4') {
+            if ((Get-FileHash -LiteralPath (Join-Path $captures $filename)).Hash -ne $master) {
+                throw "The exported documentary differs from the master. See $captures"
+            }
+        }
     }
     if (!$SkipLanguage) {
-        Invoke-PearlCheck 'Language' @('-PearlLanguageCheck','-ResX=1440','-ResY=810') @('LiveZH.png','LiveEN.png')
+        Invoke-PearlCheck 'Language' @('-PearlLanguageCheck','-ResX=1440','-ResY=810') @('LiveZH.png','LiveEN.png','LiveHI.png','LiveBN.png','LiveCMN.png')
     }
 )
 [pscustomobject]@{

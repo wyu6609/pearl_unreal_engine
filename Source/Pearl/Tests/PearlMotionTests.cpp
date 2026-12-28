@@ -1,4 +1,5 @@
 #include "../PearlMotion.h"
+#include "../PearlHybrid.h"
 #include "Misc/AutomationTest.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
@@ -65,6 +66,52 @@ bool FPearlSplitTest::RunTest(const FString& Parameters)
     TestFalse(TEXT("Cutaway retains rotating shafts"),PearlMotion::IsCutaway(TEXT("MG2"),TEXT("MG2 shaft")));
     return true;
 }
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FPearlDrivenPartsTest, "Pearl.Motion.DrivenParts",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+
+bool FPearlDrivenPartsTest::RunTest(const FString& Parameters)
+{
+    using PearlMotion::Evaluate;
+    FPearlHybrid Power;
+    constexpr double Dt=1./120.;
+    const FVector Center(1.345,.391,0.);
+    // All output rotations derive from the same solver step, including an
+    // unpowered rear rotor and a counter-rotating MG1 in electric mode.
+    Power.Step(Dt,16.,.2,0.);
+    auto RPM=[&](const TCHAR* Id,const TCHAR* Name)
+    {
+        const auto T=Evaluate(Id,Name,Center,Power.Crank,Power.Road,0.);
+        const FVector R=T.TransformVector(FVector::UpVector);
+        return FMath::Atan2(R.X,R.Z)*30./(Dt*UE_DOUBLE_PI);
+    };
+    TestTrue(TEXT("MG1 shaft agrees with solver"), FMath::IsNearlyEqual(
+        RPM(TEXT("MG1"),TEXT("MG1 shaft")),Power.MG1RPM,1.e-5));
+    TestTrue(TEXT("MG2 shaft agrees with solver"), FMath::IsNearlyEqual(
+        RPM(TEXT("MG2"),TEXT("MG2 shaft")),Power.MG2RPM,1.e-5));
+    TestTrue(TEXT("Rear rotor geared even with no rear torque"), Power.RearKw==0. && Power.RearRPM>0. &&
+        FMath::IsNearlyEqual(RPM(TEXT("rear"),TEXT("Rotor shaft")),Power.RearRPM,1.e-5));
+    const double QuarterTurn=UE_DOUBLE_PI*.5;
+    const auto Spider=Evaluate(TEXT("rear"),TEXT("Spider pinion"),Center,0.,QuarterTurn,1.);
+    const FVector Tip=Spider.TransformPosition(FVector(-134.5,0.,39.1))+FVector::UpVector*7.6;
+    TestTrue(TEXT("Exploded spider stays on rotating pin"),Tip.Equals(FVector(-124.2,0.,36.4),1.e-6));
+
+    PearlMotion::FAuxiliary Aux;
+    auto Fan=[&](double Angle)
+    {
+        return Evaluate(TEXT("cooling"),TEXT("Radiator fan blade"),Center,0.,Angle,0.,0.,0.,0.,&Aux);
+    };
+    TestTrue(TEXT("Turning wheels alone do not spin the fan"),Fan(.1).Equals(FTransform::Identity));
+    Aux.Integrate(.1,0.,1.,.5,0.);
+    TestTrue(TEXT("Inverter load drives electric cooling at rest"),!Fan(0.).Equals(FTransform::Identity)
+        && Aux.CoolantPump>0. && Aux.WaterPump==0. && Aux.Blower>0.);
+    const double PriorFan=Aux.RadiatorFan;
+    Aux.Integrate(.1,1.,0.,0.,1.);
+    TestTrue(TEXT("High airflow lowers fan demand independently of water pump"),
+        Aux.RadiatorFan==PriorFan && Aux.WaterPump>0.);
+    return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FPearlChassisTest, "Pearl.Motion.Chassis",
     EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 

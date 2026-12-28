@@ -6,6 +6,13 @@ namespace PearlMotion
 {
     enum class EDrive : uint8 { Electric, Hybrid, Regen };
 
+    // Display angles for the independent electric auxiliaries in radians.
+    struct FAuxiliary
+    {
+        double WaterPump=0., RadiatorFan=0., Blower=0., CoolantPump=0.;
+        void Integrate(double Dt, double EngineLoad, double InverterLoad, double PackLoad, double Airflow);
+    };
+
     // Remove covers in cutaway mode. Leave rotating and reciprocating parts separate
     // at import so their individual pivots remain available to Evaluate.
     bool IsCutaway(const FString& Id, const FString& Name);
@@ -20,5 +27,5 @@ namespace PearlMotion
     // in centimetres before adding the part's separate explosion displacement.
     FTransform Evaluate(const FString& Id, const FString& Name, const FVector& CenterMeters,
         double CrankAngle, double DriveAngle, double Spread, double SteeringAngle = 0., double Brake = 0.,
-        double Accelerator = 0.);
+        double Accelerator = 0., const FAuxiliary* Aux = nullptr);
 }

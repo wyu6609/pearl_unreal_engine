@@ -2,6 +2,7 @@
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
 #include "Components/RectLightComponent.h"
+#include "Components/PointLightComponent.h"
 #include "Components/SkyLightComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/TextureCube.h"
@@ -24,20 +25,21 @@ bool FPearlScene::Studio()
     PP.bOverride_AutoExposureBias=true;
     PP.AutoExposureBias=0.f;
     PP.bOverride_BloomIntensity=true;
-    PP.BloomIntensity=.24f;
+    PP.BloomIntensity=.17f;
     PP.bOverride_VignetteIntensity=true;
-    PP.VignetteIntensity=.38f;
+    PP.VignetteIntensity=.28f;
     PP.bOverride_LensFlareIntensity=true;
     PP.LensFlareIntensity=0.f;
 
     auto* Sky=NewObject<USkyLightComponent>(Owner);
     Sky->SetMobility(EComponentMobility::Movable);
     Sky->SourceType=SLS_SpecifiedCubemap;
-    auto* Environment=LoadObject<UTextureCube>(nullptr,TEXT("/Game/Pearl/Studio.Studio"));
+    auto* Environment=LoadObject<UTextureCube>(nullptr,TEXT("/Game/Pearl/Softboxes4K.Softboxes4K"));
     if(!Environment) return false;
+    Sky->CubemapResolution=1024;
     Sky->SetCubemap(Environment);
-    Sky->SetLowerHemisphereColor(FLinearColor(.18f,.19f,.22f));
-    Sky->SetIntensity(1.05f);
+    Sky->SetLowerHemisphereColor(FLinearColor(.095f,.11f,.13f));
+    Sky->SetIntensity(.95f);
     Sky->RegisterComponent();
 
     auto Softbox = [this](FVector Location, FVector Target, double Width, double Height, double Candelas,
@@ -53,13 +55,33 @@ bool FPearlScene::Studio()
         L->SetSourceWidth(Width);
         L->SetSourceHeight(Height);
         L->SetCastShadows(Shadow);
+        // Fixed centimeter distances keep contact edges fine in the close
+        // inspection camera as well as in the full-vehicle orbit.
+        L->ContactShadowLengthInWS=true;
+        L->ContactShadowLength=Shadow?2.6f:0.f;
         L->RegisterComponent();
     };
-    Softbox({315,-350,635},{0,0,95},520,205,103,{1,.953f,.89f},true);
-    Softbox({-385,285,465},{0,0,120},425,108,124,{.64f,.82f,1},true);
-    Softbox({-210,-500,200},{0,0,85},350,48,24,{.71f,.82f,1},false);
-    Softbox({175,-190,-280},{0,0,100},280,95,17,{.72f,.82f,1},false);
-    Softbox({455,230,260},{100,0,110},225,80,37,{1,.93f,.85f},false);
+    // Broad overhead diffusion, a narrower rear rim and a low bank for
+    // the wheel faces. Keep two shadowed rectangular lights as before.
+    Softbox({355,-318,670},{0,0,95},590,275,121,{1,.961f,.92f},true);
+    Softbox({-417,316,515},{0,0,120},532,85,117,{.76f,.87f,1},true);
+    Softbox({-60,-466,99},{0,0,60},444,54,26,{.81f,.90f,1},false);
+    Softbox({175,-190,-280},{0,0,100},280,95,14,{.79f,.88f,1},false);
+    Softbox({420,295,215},{100,0,110},285,95,42,{1,.95f,.90f},false);
+
+    // The roof blocks the overhead boxes. Keep a soft, short-range fill
+    // inside the cabin so the front seats still read through tinted glass.
+    CabinFill=NewObject<UPointLightComponent>(Owner);
+    CabinFill->SetupAttachment(Owner->GetRootComponent());
+    CabinFill->SetMobility(EComponentMobility::Movable);
+    CabinFill->SetIntensityUnits(ELightUnits::Candelas);
+    CabinFill->SetIntensity(3.2f);
+    CabinFill->SetSpecularScale(0.f);
+    CabinFill->SetSourceRadius(18.f);
+    CabinFill->SetAttenuationRadius(106.f);
+    CabinFill->SetLightColor(FLinearColor(.9f,.95f,1.f));
+    CabinFill->SetCastShadows(true);
+    CabinFill->RegisterComponent();
 
     // A seamless cove. Keep the floor in the scene for underbody inspection.
     FProcMeshSection Cove;
@@ -87,11 +109,12 @@ bool FPearlScene::Studio()
         }
     }
     Floor=NewObject<UProceduralMeshComponent>(Owner);
-    auto* Ground=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Pearl/M_Hardware.M_Hardware"));
+    auto* Ground=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/ConceptCar/Car/Assets/M_StudioGrid.M_StudioGrid"));
     if(!Ground) return false;
-    Floor->SetMaterial(0,Ground);
+    CoveMaterial=UMaterialInstanceDynamic::Create(Ground,Owner);
+    Floor->SetMaterial(0,CoveMaterial);
     Floor->SetCastShadow(false);
-    Floor->SetVisibleInRayTracing(false);
+    Floor->SetVisibleInRayTracing(true);
     Floor->SetCollisionEnabled(ECollisionEnabled::NoCollision);
     Floor->SetProcMeshSection(0,Cove);
     Floor->RegisterComponent();
@@ -102,11 +125,13 @@ bool FPearlScene::Studio()
     {
         auto* Pulse=UMaterialInstanceDynamic::Create(Light,Owner);
         Pulse->SetVectorParameterValue(TEXT("Light"),FLinearColor(.07f,3.4f,4.8f,1));
+        auto* RearPulse=UMaterialInstanceDynamic::Create(Light,Owner);
+        RearPulse->SetVectorParameterValue(TEXT("Light"),FLinearColor(.07f,3.4f,4.8f,1));
         for (int32 I=0;I<22;++I)
         {
             auto* M=NewObject<UStaticMeshComponent>(Owner);
             M->SetStaticMesh(Dot);
-            M->SetMaterial(0,Pulse);
+            M->SetMaterial(0,I<9?Pulse:RearPulse);
             M->SetCastShadow(false);
             M->SetCollisionEnabled(ECollisionEnabled::NoCollision);
             M->SetVisibility(false);
@@ -115,4 +140,23 @@ bool FPearlScene::Studio()
         }
     }
     return Tracers.Num()==22;
+}
+
+void FPearlScene::Backdrop(double Spread,bool ShowGrid)
+{
+    if(!CoveMaterial) return;
+    CoveMaterial->SetScalarParameterValue(TEXT("ShowGrid"),ShowGrid?1.f:0.f);
+    CoveMaterial->SetVectorParameterValue(TEXT("CarShift"),FLinearColor(Shift.X,Shift.Y,0,1));
+    const double Contact=View==0 ? FMath::Clamp(1.-Spread*20.,0.,1.) : 0.;
+    CoveMaterial->SetScalarParameterValue(TEXT("Contact"),float(Contact));
+    const double Focus=View==0 && !Exposed ? 0. : 1.;
+    CoveMaterial->SetScalarParameterValue(TEXT("Inspection"),float(Focus));
+    if (Bounds.IsValid)
+    {
+        const FVector Half=Bounds.GetExtent();
+        const bool Raised=Floor && Floor->GetComponentLocation().Z < -1.;
+        const double Weight=View!=0 && !Raised ? FMath::Square(1.-Spread) : 0.;
+        CoveMaterial->SetVectorParameterValue(TEXT("Footprint"),FLinearColor(
+            FMath::Max(Half.X*.84,8.),FMath::Max(Half.Y*.84,8.),Weight,1.));
+    }
 }

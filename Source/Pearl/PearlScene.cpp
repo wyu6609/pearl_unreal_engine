@@ -3,6 +3,7 @@
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Camera/CameraActor.h"
 #include "Components/StaticMeshComponent.h"
+#include "Components/PointLightComponent.h"
 #include "ProceduralMeshComponent.h"
 
 const TArray<FPearlView>& PearlViews()
@@ -36,9 +37,11 @@ const TArray<FPearlView>& PearlViews()
     return Views;
 }
 
-void FPearlScene::Select(int32 Index, bool Cutaway)
+void FPearlScene::Select(int32 Index, bool Cutaway, bool TraceCrank)
 {
     View=Index;
+    CrankTrace=TraceCrank && Index==7;
+    TraceProgress=0.;
     const auto& V=PearlViews()[Index];
     TArray<FString> List;
     V.Sections.ParseIntoArrayWS(List);
@@ -78,6 +81,19 @@ void FPearlScene::Select(int32 Index, bool Cutaway)
         if (Cutaway && Index==18)
             P.Shown=P.Id==TEXT("cooling") && !P.Cover
                 && (P.Name.StartsWith(TEXT("Water pump ")) || P.Name.StartsWith(TEXT("Thermostat ")));
+        // Documentary close-up. The regular power-split cutaway hides both
+        // the input hub and carrier. Keep the moving crank and driven parts
+        // together in their assembled frame until the narration reaches the gears.
+        if (CrankTrace)
+        {
+            const bool Engine=P.Id==TEXT("engine") && P.Moving &&
+                (P.Name==TEXT("Main journal") || P.Name==TEXT("Crankpin") ||
+                 P.Name==TEXT("Crank web") || P.Name==TEXT("Crank counterweight") ||
+                 P.Name==TEXT("Crank pulley") || P.Name==TEXT("Pulley groove"));
+            const bool Transmission=P.Id==TEXT("powerSplit") &&
+                P.Name!=TEXT("Parking lock gear") && P.Name!=TEXT("Ring thrust washer");
+            P.Shown=Engine || Transmission;
+        }
         if (P.Shown) ++Count;
         // A cutaway can switch thousands of batches at once. Keep their
         // scene proxies and ray-tracing resources alive. UE's procedural mesh
@@ -91,6 +107,21 @@ void FPearlScene::Select(int32 Index, bool Cutaway)
 
 namespace
 {
+    // In vehicle views the rear motor has to lift clear of the cradle before
+    // the end bell can slide out along its shaft. Use a shallower drop and
+    // delay axial travel past the upper arm pivots. Match the framing path.
+    FVector Separation(const FPearlPiece& Part, double Spread, double Axial, bool WithCradle)
+    {
+        FVector Travel = Part.Offset * Spread;
+        if (WithCradle && Part.Id == TEXT("rear"))
+        {
+            // Delay the spiders' radial motion until the barrel clears too.
+            Travel.Z = -48.3 * Spread + (Part.Offset.Z + 58.3) * Axial;
+            Travel.Y = Part.Offset.Y * Axial;
+        }
+        return Travel;
+    }
+
     // Path follows the DC pair and the separate rear three-phase harness in
     // hybridLayout.js. Arc length keeps the pulses at constant visual speed.
     FVector SampleCable(const TArray<FVector>& Points,double T)
@@ -110,6 +141,9 @@ namespace
 
 void FPearlScene::Pose(double Spread,double Crank,double Road,double Clock,PearlMotion::EDrive Mode,double Accelerator,const FPearlLesson* Lesson)
 {
+    const bool WithCradle = View==0 || View==11 || View==14;
+    const double Taper = FMath::Clamp((Spread - .6) / .4, 0., 1.);
+    const double Axial = WithCradle ? Taper * Taper * (3. - 2. * Taper) : Spread;
     const bool Reframe = LastSpread!=Spread;
     if (Reframe)
     {
@@ -118,7 +152,7 @@ void FPearlScene::Pose(double Spread,double Crank,double Road,double Clock,Pearl
         for (const auto& P : Pieces)
         {
             if (!P.Shown) continue;
-            const FBox Box=P.Bounds.ShiftBy(P.Offset*Spread);
+            const FBox Box=P.Bounds.ShiftBy(Separation(P,Spread,Axial,WithCradle));
             VisualBounds.Add(Box);
             Bounds+=Box;
         }
@@ -126,15 +160,21 @@ void FPearlScene::Pose(double Spread,double Crank,double Road,double Clock,Pearl
         // separation and relative elevations stay exactly as authored.
         Shift=-Bounds.GetCenter();
         Shift.Z=-Bounds.Min.Z+(View==0 ? .15 : 6.);
+        if(CabinFill)
+        {
+            CabinFill->SetRelativeLocation(Shift+FVector(31.,0.,139.));
+            CabinFill->SetVisibility(View==0 && !Exposed && Spread<.08);
+        }
         LastSpread=Spread;
     }
     const double Steer=View==15 ? .86*FMath::Sin(Clock*1.9) : 0.;
-    const double Brake=Lesson ? Lesson->Brake : (View==16 || View==19) ? (.5-.5*FMath::Cos(Clock*2.9)) : 0.;
+    const double Brake=Lesson ? Lesson->Brake : 0.;
     for(auto& P : Pieces)
     {
         if(!P.Shown || (!Reframe && !P.Moving)) continue;
-        FTransform T=P.Moving ? PearlMotion::Evaluate(P.Id,P.Name,P.SourceCenter,Crank,View==15?0.:Road,Spread,Steer,Brake,Accelerator) : FTransform::Identity;
-        T.AddToTranslation(Shift + P.Offset*Spread);
+        FTransform T=P.Moving ? PearlMotion::Evaluate(P.Id,P.Name,P.SourceCenter,Crank,View==15?0.:Road,
+            P.Id==TEXT("rear") ? Axial : Spread,Steer,Brake,Accelerator,Lesson?&Lesson->Aux:nullptr) : FTransform::Identity;
+        T.AddToTranslation(Shift + Separation(P,Spread,Axial,WithCradle));
         P.Mesh->SetRelativeTransform(T);
     }
 
@@ -143,35 +183,37 @@ void FPearlScene::Pose(double Spread,double Crank,double Road,double Clock,Pearl
         {-30,-31,30},{-1,-31,30},{92,-31,30},{107,-27,35},{118,-24,60},{132,-25,79}};
     static const TArray<FVector> AC={{132,-29,79},{118,-28,60},{107,-31,35},{92,-35,30},
         {-30,-35,30},{-45,-37,32},{-81,-41,34},{-104,-35,33},{-111,-29,36},{-121,-21,45},{-136,-10,49},{-142,-3,50}};
-    const bool Regen=Mode==PearlMotion::EDrive::Regen;
-    if (LastMode!=Mode && !Tracers.IsEmpty())
+    const bool Regen=Lesson && Lesson->BatteryCharging();
+    const auto CableMode=Regen?PearlMotion::EDrive::Regen:PearlMotion::EDrive::Electric;
+    if (LastMode!=CableMode && !Tracers.IsEmpty())
     {
         if (auto* Pulse=Cast<UMaterialInstanceDynamic>(Tracers[0]->GetMaterial(0)))
             Pulse->SetVectorParameterValue(TEXT("Light"),Regen ? FLinearColor(.03f,4.8f,.62f) : FLinearColor(.07f,3.4f,4.8f));
-        LastMode=Mode;
+        LastMode=CableMode;
     }
     for(int32 J=0;J<Tracers.Num();++J)
     {
         auto* M=Tracers[J];
         const bool Rear=J>=9;
-        const bool Show=Lesson ? Exposed && Lesson->ShowFlow(Spread) && (!Rear || Lesson->RearAssist)
-            : (View==5 || View==19) && Spread<.08 && (!Rear || Mode==PearlMotion::EDrive::Hybrid);
+        const bool Show=Lesson && ((Exposed && View==0) || View==5 || View==19)
+            && (Rear ? Lesson->ShowRearFlow(Spread) : Lesson->ShowFlow(Spread));
         M->SetVisibility(Show);
         if(!Show) continue;
-        const double T=FMath::Frac(Clock*(Rear?.38:.51)+(Rear?(J-9)/13.:J/9.));
-        const FVector Center=SampleCable(Rear?AC:DC, Regen?1.-T:T);
+        const double Phase=Rear ? Lesson->RearPhase+(J-9)/13. : Lesson->FlowPhase+J/9.;
+        const FVector Center=SampleCable(Rear?AC:DC, Phase-FMath::FloorToDouble(Phase));
         const FVector Lift(0,-8.5*Spread,2.25-56.5*Spread);
         M->SetWorldLocation(Shift+Center+Lift);
-        M->SetWorldScale3D(FVector((Lesson?.055:.039)*(1.-Spread/.08)));
+        M->SetWorldScale3D(FVector((View==0?.055:.039)*(1.-Spread/.08)));
     }
 }
 
-void FPearlScene::Frame(double Yaw, double Pitch, double Zoom, double Aspect, bool WithMenu, bool Lesson)
+void FPearlScene::Frame(double Yaw, double Pitch, double Zoom, double Aspect, bool WithMenu, bool Lesson, FVector2D Pan)
 {
     const FVector Eye=FRotator(Pitch,Yaw,0.).Vector();
     const FRotator Look=(-Eye).Rotation();
     const FVector Right=Look.RotateVector(FVector::RightVector),Up=Look.RotateVector(FVector::UpVector);
-    const FVector C=Bounds.GetCenter();
+    const FVector C=CrankTrace ? FMath::Lerp(Bounds.GetCenter(),FVector(158.3,-12.3,51.1),TraceProgress)
+                                : Bounds.GetCenter();
     // Solve the perspective fit for the actual visible pieces rather than
     // reserving empty space for the entire vehicle throughout the flight.
     const double Tx=FMath::Tan(FMath::DegreesToRadians(18.)), Ty=Tx/Aspect;
@@ -187,9 +229,16 @@ void FPearlScene::Frame(double Yaw, double Pitch, double Zoom, double Aspect, bo
         Distance=FMath::Max(Distance,Z+FMath::Max((FMath::Abs(Right|V)+(AbsR|E))/(Tx*XExtent),
             (FMath::Abs(Up|V)+(AbsU|E))/(Ty*YExtent)));
     }
+    if(CrankTrace)
+    {
+        // Keep the carrier the same apparent size during the orbit. The
+        // pulley leaves the frame as the camera tracks along the crank.
+        Distance=FMath::Lerp(116.,99.,TraceProgress)*FMath::Max(1.,Aspect/(16./9.));
+    }
     Distance/=Zoom;
     const FVector Focus=C+Shift-Right*((Panel>0.?Panel:Signals?-.034:WithMenu?.145:0.)*Distance*Tx)+Up*(.015*Distance*Ty);
-    const FVector Origin=Focus+Eye*Distance;
+    // Match the drag in screen space, independent of the selected assembly's size.
+    const FVector Origin=Focus+Eye*Distance-Right*(2.*Pan.X*Distance*Tx)+Up*(2.*Pan.Y*Distance*Ty);
     Camera->SetActorLocationAndRotation(Origin,Look);
     Floor->SetWorldScale3D(FVector(3.4,3.4,3.4));
     Floor->SetWorldLocation(FVector(0,0,FMath::Min(0.,Origin.Z-155.)));

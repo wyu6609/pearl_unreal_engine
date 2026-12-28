@@ -19,11 +19,10 @@ namespace
     constexpr int32 TourBlockBytes = 32 * 1024;
 }
 
-bool FPearlAudio::FTrack::Load(bool Chinese)
+bool FPearlAudio::FTrack::Load(int32 Language)
 {
     if (File.IsValid()) return true;
-    const FString Path = FPaths::ProjectContentDir() /
-        (Chinese ? TEXT("Pearl/Data/Tour.zh.wav") : TEXT("Pearl/Data/Tour.wav"));
+    const FString Path = FPaths::ProjectContentDir()/TEXT("Pearl/Data")/PearlLanguages[Language].AssetStem + TEXT(".wav");
     TArray<uint8> Bytes;
     FWaveModInfo Info;
     if (!FFileHelper::LoadFileToArray(Bytes, *Path) || Bytes.Num() < TourPCMBytes + 44 ||
@@ -44,7 +43,7 @@ bool FPearlAudio::FTrack::Load(bool Chinese)
     return true;
 }
 
-bool FPearlAudio::Start(APlayerController* Owner, bool Chinese, double Seconds)
+bool FPearlAudio::Start(APlayerController* Owner, int32 Language, double Seconds)
 {
     const TCHAR* Args = FCommandLine::Get();
     if (!IsValid(Owner) || !Owner->IsLocalController() || !FMath::IsFinite(Seconds) ||
@@ -55,13 +54,11 @@ bool FPearlAudio::Start(APlayerController* Owner, bool Chinese, double Seconds)
         return false;
     }
 
-    FTrack& Track = Tracks[Chinese ? 1 : 0];
-    if (!Track.Load(Chinese)) return false;
+    if (Language<0 || Language>=PearlLanguageCount) return false;
+    FTrack& Track = Tracks[Language];
+    if (!Track.Load(Language)) return false;
 
-    // Warm the other language once before the first frame. The active tour
-    // can switch immediately even when the original files are on a slow disk.
-    if (!Component.IsValid()) Tracks[Chinese ? 0 : 1].Load(!Chinese);
-
+    // Cache only languages selected during this tour, releasing all of them in Stop().
     const int32 FirstFrame = FMath::Min(TourFrames - 1, FMath::RoundToInt32(Seconds * TourSampleRate));
     const int32 StartByte = Track.DataOffset + FirstFrame * TourFrameBytes;
     const int32 EndByte = Track.DataOffset + TourPCMBytes;
@@ -103,7 +100,7 @@ bool FPearlAudio::Start(APlayerController* Owner, bool Chinese, double Seconds)
     Component = Player;
     if (Previous) Previous->Stop();
     UE_LOG(LogTemp, Display, TEXT("PEARL tour mix started (%s, frame %d, %.2f seconds remaining)"),
-        Chinese ? TEXT("zh") : TEXT("en"), FirstFrame, Wave->Duration);
+        PearlLanguages[Language].Code, FirstFrame, Wave->Duration);
     return true;
 }
 
@@ -125,6 +122,17 @@ void FPearlAudio::Pause(bool bPaused)
     {
         Player->SetPaused(bPaused);
     }
+}
+
+const UAudioComponent* FPearlAudio::Stream() const
+{
+    return Component.Get();
+}
+
+bool FPearlAudio::IsPaused() const
+{
+    const UAudioComponent* Player=Component.Get();
+    return Player && Player->GetPlayState()==EAudioComponentPlayState::Paused;
 }
 
 bool FPearlAudio::IsPlaying() const

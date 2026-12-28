@@ -40,7 +40,7 @@ export function addSteeringDetails(T, parent) {
   const copper = mat(0xb76a36, .74, .28), spring = mat(0x777b71, .78, .29)
   const profile2D = points => points.map(([a,b]) => new T.Vector2(a,b))
   // Radius, axial station. Close each cross section to leave the bore open.
-  function turn(name, material, origin, axis, profile, offset, segments=28) {
+  function turn(name, material, origin, axis, profile, offset, segments=64) {
     const points = profile2D([...profile, profile[0]])
     let geometry = new T.LatheGeometry(points, segments)
     if (segments === 6) {

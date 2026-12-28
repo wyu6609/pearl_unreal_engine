@@ -1,4 +1,5 @@
 #include "PearlMotion.h"
+#include "PearlHybrid.h"
 
 #include <initializer_list>
 
@@ -88,8 +89,9 @@ namespace
                 TEXT("CV joint gaiter"), TEXT("Gaiter band"), TEXT("Shaft clip")})) return M::Axle;
             if (Matches(Name, {TEXT("Outer CV joint"), TEXT("Axle stub"), TEXT("Hub flange"),
                 TEXT("Wheel stud"), TEXT("Axle nut")})) return M::Wheel;
-            if (Id == TEXT("suspension") && Matches(Name, {TEXT("Hub carrier"), TEXT("Ball joint support"),
-                TEXT("Bearing carrier"), TEXT("Wheel bearing")})) return M::Knuckle;
+            if (Matches(Name, {TEXT("Hub carrier"), TEXT("Ball joint support"),
+                TEXT("Bearing carrier"), TEXT("Wheel bearing"), TEXT("Rear axle carrier pin"),
+                TEXT("Carrier pin shoulder"), TEXT("Shock carrier boss"), TEXT("Shock carrier web")})) return M::Knuckle;
         }
         // Pearl's legacy wheel barrel label mentions a shield. The actual
         // splash shield belongs to the fixed side of the brake assembly.
@@ -501,8 +503,21 @@ double PedalVoltage(double Travel, bool Secondary)
     return (Secondary ? 1.60 : .80) + 2.388 * FMath::Clamp(Travel, 0., 1.);
 }
 
+void FAuxiliary::Integrate(double Dt,double EngineLoad,double InverterLoad,double PackLoad,double Airflow)
+{
+    // Visual load proxies. No measured fan maps or coolant temperatures.
+    // Ram air reduces radiator fan demand. Battery air comes from the cabin.
+    const double Engine=FMath::Clamp(EngineLoad,0.,1.);
+    const double Power=FMath::Clamp(InverterLoad,0.,1.);
+    WaterPump+=Dt*6.*FMath::Sqrt(Engine);
+    RadiatorFan+=Dt*8.*FMath::Sqrt(FMath::Max(Engine,Power))*(1.-FMath::Clamp(Airflow,0.,1.));
+    Blower+=Dt*5.*FMath::Sqrt(FMath::Clamp(PackLoad,0.,1.));
+    CoolantPump+=Dt*7.*FMath::Sqrt(Power);
+}
+
 FTransform Evaluate(const FString& Id, const FString& Name, const FVector& CenterMeters,
-    double CrankAngle, double DriveAngle, double Spread, double SteeringAngle, double Brake, double Accelerator)
+    double CrankAngle, double DriveAngle, double Spread, double SteeringAngle, double Brake, double Accelerator,
+    const FAuxiliary* Aux)
 {
     using M = EMotion;
     const M Motion = Classify(Id, Name);
@@ -513,13 +528,13 @@ FTransform Evaluate(const FString& Id, const FString& Name, const FVector& Cente
     // Both axles see the same road speed in this straight-line demonstration.
     // Work back from the wheels through the two independent reduction trains.
     const double Counter = -DriveAngle * (78.0 / 20.0);
-    const double Ring = -Counter * (49.0 / 53.0);
-    const double MG2 = -Counter * (49.0 / 16.0);
+    const double Ring = DriveAngle * FPearlHybrid::RingRatio;
+    const double MG2 = DriveAngle * FPearlHybrid::MG2Ratio;
     // Willis equation for the power split. With the engine stopped the sun
     // runs backwards. Reversing energy flow does not reverse wheel rotation.
     const double MG1 = (108.0 * CrankAngle - 78.0 * Ring) / 30.0;
     const double RearCounter = -DriveAngle * (71.0 / 18.0);
-    const double RearMotor = -RearCounter * (41.0 / 15.0);
+    const double RearMotor = DriveAngle * FPearlHybrid::RearRatio;
     const double RearCounterX = AxleX + FMath::Sqrt(101.0 * 101.0 + 46.0 * 46.0);
     const double RearMotorX = AxleX + FMath::Sqrt(165.0 * 165.0 + 75.0 * 75.0);
     switch (Motion)
@@ -552,7 +567,19 @@ FTransform Evaluate(const FString& Id, const FString& Name, const FVector& Cente
         return SpinAt(Point(AxleX, AxleY), DriveAngle);
     case M::RearCounter: return SpinAt(Point(RearCounterX, AxleY), RearCounter);
     case M::RearRotor: return SpinAt(Point(RearMotorX, AxleY), RearMotor);
-    case M::RearDiff: return SpinAt(Point(AxleX, AxleY), DriveAngle);
+    case M::RearDiff:
+    {
+        FTransform Result = SpinAt(Point(AxleX, AxleY), DriveAngle);
+        // The two spider gears withdraw along the rotating cross pin, not
+        // along a world-fixed vertical. Correct the authored 76 mm offset,
+        // which the scene adds after this transform, for the teeth as well.
+        if (Name == TEXT("Spider pinion") || Name == TEXT("Spider tooth"))
+        {
+            const FVector Travel = Point(0., FMath::Sign(Center.Y - AxleY) * 76.0 * Spread);
+            Result.AddToTranslation(Result.TransformVector(Travel) - Travel);
+        }
+        return Result;
+    }
     case M::Axle: return SpinAt(Point(Center.X < 0.0 ? -AxleX : AxleX, AxleY), DriveAngle);
     case M::Wheel: case M::Knuckle: case M::Column: case M::Intermediate: case M::LowerShaft:
     case M::UpperCross: case M::LowerCross: case M::Pinion: case M::PinionInput: case M::AssistRotor:
@@ -563,11 +590,11 @@ FTransform Evaluate(const FString& Id, const FString& Name, const FVector& Cente
         return BrakeTravel(Motion, Center, Brake);
     case M::Tread: case M::Rocker:
         return AcceleratorTravel(Motion, Accelerator);
-    // Electrically driven auxiliaries use illustrative display speeds.
-    case M::WaterPump: return SpinAt(Point(-1757, 633, -248), DriveAngle * 12.0);
-    case M::RadiatorFan: return SpinAt(Point(-1965, 574), DriveAngle * 8.0, FVector::ForwardVector);
-    case M::Blower: return SpinAt(Point(693.0, 500.0, -546.0), DriveAngle * 7.0, FVector::UpVector);
-    case M::Coolant: return SpinAt(Point(-1835.0, 616.0, -18.0), DriveAngle * 11.0, FVector::ForwardVector);
+    // Inspection without a running powertrain retains its demonstration spin.
+    case M::WaterPump: return SpinAt(Point(-1757, 633, -248), Aux ? Aux->WaterPump : DriveAngle * 12.0);
+    case M::RadiatorFan: return SpinAt(Point(-1965, 574), Aux ? Aux->RadiatorFan : DriveAngle * 8.0, FVector::ForwardVector);
+    case M::Blower: return SpinAt(Point(693.0, 500.0, -546.0), Aux ? Aux->Blower : DriveAngle * 7.0, FVector::UpVector);
+    case M::Coolant: return SpinAt(Point(-1835.0, 616.0, -18.0), Aux ? Aux->CoolantPump : DriveAngle * 11.0, FVector::ForwardVector);
     default: return FTransform::Identity;
     }
 }

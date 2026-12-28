@@ -29,6 +29,8 @@ struct FPearlPartText
 {
     FString Title, TitleZh;
     FString Description, DescriptionZh;
+    FString Impact, ImpactZh;
+    FString TitleHi, TitleBn, DescriptionHi, DescriptionBn, ImpactHi, ImpactBn;
 };
 
 // One original source section inside a merged rendering batch.
@@ -61,6 +63,7 @@ struct FPearlScene
     AActor* Owner = nullptr;
     ACameraActor* Camera = nullptr;
     UProceduralMeshComponent* Floor = nullptr;
+    class UPointLightComponent* CabinFill = nullptr;
     TArray<FPearlPiece> Pieces;
     TArray<FPearlPartText> Catalog;
     bool CompleteCatalog = true;
@@ -71,9 +74,13 @@ struct FPearlScene
     TArray<UStaticMeshComponent*> Tracers;
     bool Load(UWorld* World);
     bool Studio();
-    void Select(int32 Index, bool Cutaway);
+    class UMaterialInstanceDynamic* CoveMaterial = nullptr;
+    void Backdrop(double Spread, bool ShowGrid=true);
+    void Select(int32 Index, bool Cutaway, bool TraceCrank=false);
+    bool CrankTrace=false;
+    double TraceProgress=0.;
     void Pose(double Spread, double Crank, double Road, double Clock, PearlMotion::EDrive Mode, double Accelerator, const FPearlLesson* Lesson=nullptr);
-    void Frame(double Yaw, double Pitch, double Zoom, double Aspect, bool WithMenu, bool Lesson=false);
+    void Frame(double Yaw, double Pitch, double Zoom, double Aspect, bool WithMenu, bool Lesson=false, FVector2D Pan=FVector2D::ZeroVector);
     bool Exposed=false;
     int32 View = 0;
     FVector Shift = FVector::ZeroVector;

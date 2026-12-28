@@ -5,8 +5,10 @@
 #include "GameFramework/PlayerController.h"
 #include "GameFramework/HUD.h"
 #include "PearlScene.h"
+#include "PearlTourCamera.h"
 #include "PearlAudio.h"
 #include "PearlLesson.h"
+#include "Async/Future.h"
 #include "PearlViewer.generated.h"
 
 UCLASS()
@@ -21,8 +23,9 @@ public:
 enum EPearlAction : int32
 {
     ToggleSection = 100, TogglePlayback, ToggleHUD, ToggleTour, ResetCamera, ToggleOrbit,
-    AssembleCar, ExplodeCar, CycleAccelerator, UseEnglish, UseCantonese, ToggleSubtitles,
-    ToggleLesson, ReplayLesson, ClearPart, PanelBackground
+    AssembleCar, ExplodeCar, CycleAccelerator, ToggleSubtitles,
+    ToggleLesson, ReplayLesson, ClearPart, PanelBackground, ToggleLanguages, DownloadMovie, RevealMovie,
+    LanguageBase=200, UseEnglish=LanguageBase+PearlEnglish, UseCantonese=LanguageBase+PearlCantonese
 };
 
 struct FPearlCue { double Begin,End; FString Text; };
@@ -44,7 +47,19 @@ public:
     void CheckLesson();
     void CheckParts(int32 Width,int32 Height);
     void InspectAt(const FVector2D& Pixel);
-    void BeginPointer();
+    void BeginPointer(FKey Key=EKeys::LeftMouseButton,bool PanInstead=false);
+    void UpdateTourCamera(double Dt,bool HasMouse,bool Down,double Wheel,FVector2D Size);
+    void AdvanceTour(double Dt);
+    bool PlaybackHeld() const { return Paused || (Touring && TourCamera.Held()); }
+    FPearlTourCamera TourCamera;
+    bool CameraCheck=false;
+    void CheckTourCamera(double Dt,FVector2D Size);
+    struct FCameraProbe
+    {
+        double Seconds=0.,Clock=0.,Crank=0.,Position=0.;
+        FTransform Initial;
+        const UAudioComponent* Stream=nullptr;
+    } CameraProbe;
     void UpdatePointer(bool HasMouse,bool Down);
     void Select(int32 Index, bool Reveal=false);
     void Act(int32 Action);
@@ -52,9 +67,19 @@ public:
     void Tour(double Time);
     void Capture();
     void StopTour();
+    bool Photo=false;
+    void SetupPhoto();
+    void CapturePhoto();
     FPearlAudio Audio;
-    TArray<FPearlCue> Captions[2];
-    bool Chinese=false, Subtitles=true, SwitchCheck=false;
+    TArray<FPearlCue> Captions[PearlLanguageCount];
+    int32 Language=PearlEnglish, LanguageCursor=PearlEnglish;
+    bool IsChinese() const { return PearlIsChinese(Language); }
+    bool LanguageMenu=false, Subtitles=true, SwitchCheck=false;
+    TFuture<FString> MovieCopy;
+    FString SavedMovie;
+    double MovieNoticeUntil=0.;
+    void DownloadFilm();
+    void PollDownload();
     int32 SwitchStep=0;
     FPearlScene Scene;
     FPearlPick Picked;
@@ -62,7 +87,7 @@ public:
     bool PendingPick=false, PickCheck=false;
     bool PinVisible=false, CardLeft=false, CardTop=false;
     double NextPinCheck=0.;
-    FPearlLesson Lesson;
+    FPearlLesson Lesson, Stand;
     FString CaptureDir;
     bool InLesson=false, LessonCheck=false;
     bool DragThrottle=false, DragBrake=false;
@@ -75,10 +100,11 @@ public:
     bool Ready=false, Paused=false, Cutaway=false, Clean=false, Touring=false;
     bool Orbit=false, Scrubbing=false, AutoOrbit=false;
     bool Film=false, Proof=false;
+    bool DetailProof=false;
     int32 FrameIndex=0, Warmup=100, ProofStep=0;
     bool TourCheck=false, StartTour=false, Demo=false;
     double Yaw=-48, Pitch=16, Zoom=1, Spread=0, From=0, Goal=0, StartDelay=0, Progress=1;
-    double Time=0, TourTime=0, Crank=0, Road=0;
+    double Time=0, TourTime=0;
     PearlMotion::EDrive Drive=PearlMotion::EDrive::Hybrid;
 };
 
@@ -90,8 +116,8 @@ public:
     void DrawHUD() override;
     void DrawPart(APearlController* C,float S,float W,float H);
     UPROPERTY() TObjectPtr<class UFont> Typeface;
-    TArray<FString> NameLines, DetailLines;
+    TArray<FString> NameLines, DetailLines, ImpactLines;
     int32 LastText=INDEX_NONE;
     float LastScale=0.f;
-    bool LastChinese=false;
+    int32 LastLanguage=INDEX_NONE;
 };

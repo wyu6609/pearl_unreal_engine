@@ -1,6 +1,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "PearlLanguages.h"
 
 class APlayerController;
 class UAudioComponent;
@@ -11,19 +12,21 @@ class FPearlAudio
 {
 public:
     // Seek in the shared film timeline. A failed switch leaves playback alone.
-    bool Start(APlayerController* Owner, bool Chinese = false, double Seconds = 0.);
+    bool Start(APlayerController* Owner, int32 Language, double Seconds = 0.);
     void Stop();
     void Pause(bool bPaused);
     bool IsPlaying() const;
+    bool IsPaused() const;
+    const UAudioComponent* Stream() const;
 
 private:
     struct FTrack
     {
         TSharedPtr<const TArray<uint8>, ESPMode::ThreadSafe> File;
         int32 DataOffset = 0;
-        bool Load(bool Chinese);
+        bool Load(int32 Language);
     };
 
     TWeakObjectPtr<UAudioComponent> Component;
-    FTrack Tracks[2];
+    FTrack Tracks[PearlLanguageCount];
 };
