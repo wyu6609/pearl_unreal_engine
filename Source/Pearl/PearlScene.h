@@ -6,6 +6,7 @@
 class ACameraActor;
 class UProceduralMeshComponent;
 class UStaticMeshComponent;
+struct FPearlLesson;
 
 // A view is a set of original Pearl Garage section IDs and a starting orbit.
 struct FPearlView
@@ -42,10 +43,11 @@ struct FPearlScene
     TArray<FPearlPiece> Pieces;
     TArray<UStaticMeshComponent*> Tracers;
     bool Load(UWorld* World);
-    void Studio();
+    bool Studio();
     void Select(int32 Index, bool Cutaway);
-    void Pose(double Spread, double Crank, double Road, double Clock, PearlMotion::EDrive Mode, double Accelerator);
-    void Frame(double Yaw, double Pitch, double Zoom, double Aspect, bool WithMenu);
+    void Pose(double Spread, double Crank, double Road, double Clock, PearlMotion::EDrive Mode, double Accelerator, const FPearlLesson* Lesson=nullptr);
+    void Frame(double Yaw, double Pitch, double Zoom, double Aspect, bool WithMenu, bool Lesson=false);
+    bool Exposed=false;
     int32 View = 0;
     FVector Shift = FVector::ZeroVector;
     FBox Bounds = FBox(ForceInit);

@@ -194,6 +194,5 @@ bool FPearlScene::Load(UWorld* World)
         M->RegisterComponent();
     }
     UE_LOG(LogTemp,Display,TEXT("PEARL loaded %d triangles, %d rigid batches, %d moving"),NI/3,Pieces.Num(),MovingCount);
-    Studio();
-    return true;
+    return Studio();
 }

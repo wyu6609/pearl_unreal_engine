@@ -4,7 +4,9 @@
 #include "Misc/FileHelper.h"
 #include "Camera/CameraActor.h"
 #include "Camera/PlayerCameraManager.h"
+#include "Components/StaticMeshComponent.h"
 #include "Engine/Engine.h"
+#include "Engine/Font.h"
 #include "Engine/GameViewportClient.h"
 #include "Engine/World.h"
 #include "UnrealClient.h"
@@ -71,31 +73,40 @@ void APearlController::BeginPlay()
     if(!IsLocalController()) return;
     Film=FParse::Param(FCommandLine::Get(),TEXT("PearlFilm"));
     Proof=FParse::Param(FCommandLine::Get(),TEXT("PearlProof"));
+    SwitchCheck=FParse::Param(FCommandLine::Get(),TEXT("PearlLanguageCheck"));
+    LessonCheck=FParse::Param(FCommandLine::Get(),TEXT("PearlLessonCheck"));
     FParse::Value(FCommandLine::Get(),TEXT("Warmup="),Warmup);
-    Ready=Scene.Load(GetWorld());
+    Ready=Scene.Load(GetWorld()) && LoadObject<UFont>(nullptr,TEXT("/Engine/EngineFonts/Roboto.Roboto"));
     if(!Ready)
     {
-        UE_LOG(LogTemp,Error,TEXT("PEARL missing or invalid geometry / materials. Run Preview.cmd to provision the UE template assets."));
-        if(Proof || Film) FPlatformMisc::RequestExitWithStatus(false,1);
+        UE_LOG(LogTemp,Error,TEXT("PEARL missing vehicle geometry, studio assets or fonts. Restore the complete installation."));
+        if(Proof || Film || SwitchCheck || LessonCheck) FPlatformMisc::RequestExitWithStatus(false,1);
         return;
     }
-    bShowMouseCursor=!(Film || Proof);
+    bShowMouseCursor=!(Film || Proof || LessonCheck);
     SetInputMode(FInputModeGameAndUI().SetHideCursorDuringCapture(false).SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock));
-    Select(!Film && !Proof && FParse::Param(FCommandLine::Get(),TEXT("Accelerator")) ? AcceleratorView : 0);
     ReadCaptions(false,Captions[0]);
     ReadCaptions(true,Captions[1]);
-    Chinese=FParse::Param(FCommandLine::Get(),TEXT("Cantonese"));
-    SwitchCheck=FParse::Param(FCommandLine::Get(),TEXT("PearlLanguageCheck"));
+    Chinese=!SwitchCheck && FParse::Param(FCommandLine::Get(),TEXT("Cantonese"));
     StartTour=SwitchCheck || FParse::Param(FCommandLine::Get(),TEXT("Documentary"));
     TourCheck=FParse::Param(FCommandLine::Get(),TEXT("TourCheck"));
     Demo=Film && FParse::Param(FCommandLine::Get(),TEXT("PearlDemo"));
     Clean=Demo;
     Touring=Film;
-    if (Proof || Film || SwitchCheck)
+    if (Proof || Film || SwitchCheck || LessonCheck)
     {
-        IFileManager::Get().MakeDirectory(*(FPaths::ProjectSavedDir()/TEXT("Captures")),true);
+        if(!FParse::Value(FCommandLine::Get(),TEXT("PearlCaptureDir="),CaptureDir) || CaptureDir.IsEmpty())
+            CaptureDir=FPaths::ProjectSavedDir()/TEXT("Captures");
+        CaptureDir=FPaths::ConvertRelativePathToFull(CaptureDir);
+        IFileManager::Get().MakeDirectory(*CaptureDir,true);
+#if !UE_BUILD_SHIPPING
         GEngine->bEnableOnScreenDebugMessages=false;
+#endif
     }
+    if(LessonCheck || (!Film && !Proof && !StartTour && FParse::Param(FCommandLine::Get(),TEXT("CityStop"))))
+        StartLesson(LessonCheck);
+    else
+        Select(!Film && !Proof && FParse::Param(FCommandLine::Get(),TEXT("Accelerator")) ? AcceleratorView : 0);
     if(Film)
     {
         // A high quality JPEG sequence avoids a long blocking PNG write on every frame.
@@ -103,7 +114,7 @@ void APearlController::BeginPlay()
             [this](int32 W, int32 H, const TArray<FColor>& Pixels)
             {
                 TArray64<uint8> Data;
-                const FString Path=FPaths::ProjectSavedDir()/TEXT("Captures")/
+                const FString Path=CaptureDir/
                     FString::Printf(TEXT("%s%04d.jpg"),TourCheck?TEXT("Check"):Demo?TEXT("Demo"):TEXT("Film"),FrameIndex-1);
                 if(!FImageUtils::CompressImage(Data,TEXT("jpg"),FImageView(Pixels.GetData(),W,H),96) ||
                     !FFileHelper::SaveArrayToFile(Data,*Path))
@@ -115,9 +126,15 @@ void APearlController::BeginPlay()
 
 void APearlController::Select(int32 Index, bool Reveal)
 {
+    if(InLesson)
+    {
+        InLesson=false;
+        Lesson.Reset();
+        Paused=DragThrottle=DragBrake=false;
+    }
     const auto& V=PearlViews()[Index];
     Drive=Index==19 ? EDrive::Regen : EDrive::Hybrid;
-    Cutaway=Reveal && V.HasCutaway;
+    Cutaway=Reveal && (Index==0 || V.HasCutaway);
     Scene.Select(Index,Cutaway);
     if(PlayerCameraManager) PlayerCameraManager->SetGameCameraCutThisFrame();
     Yaw=V.Yaw; Pitch=V.Elevation; Zoom=1.;
@@ -138,7 +155,20 @@ void APearlController::StopTour()
 
 void APearlController::Act(int32 Action)
 {
-    if(Action==TogglePlayback){ Paused=!Paused; if(Touring) Audio.Pause(Paused); return; }
+    if(Action==ToggleLesson || Action==ReplayLesson)
+    {
+        if(InLesson && Action==ToggleLesson) Select(0);
+        else StartLesson(Action==ReplayLesson);
+        return;
+    }
+    if(Action==ResetCamera && InLesson) { StartLesson(false); return; }
+    if(Action==TogglePlayback)
+    {
+        Paused=!Paused;
+        if(InLesson) Lesson.Paused=Paused;
+        if(Touring) Audio.Pause(Paused);
+        return;
+    }
     if(Action==ToggleHUD){ Clean=!Clean; return; }
     if(Action==UseEnglish || Action==UseCantonese)
     {
@@ -193,8 +223,45 @@ void APearlController::Act(int32 Action)
     if(Action==AssembleCar || Action==ExplodeCar)
     {
         From=Spread; Goal=Action==AssembleCar?0.:1.;
-        Progress=0; StartDelay=0; Paused=false;
+        Progress=0; StartDelay=0;
+        if(!InLesson) Paused=false;
     }
+}
+
+void APearlController::StartLesson(bool Replay)
+{
+    StopTour();
+    // Apply the chassis filter once. Avoid building and immediately discarding
+    // a full set of exterior scene proxies on entry and replay.
+    Select(0,true);
+    InLesson=true;
+    AutoOrbit=Paused=Orbit=Scrubbing=DragThrottle=DragBrake=false;
+    Yaw=-65.; Pitch=32.;
+    Lesson.Reset();
+    if(Replay) Lesson.StartReplay();
+}
+
+void APearlController::FlushPressedKeys()
+{
+    Super::FlushPressedKeys();
+    Orbit=Scrubbing=DragPedal=DragThrottle=DragBrake=false;
+    if(InLesson && !Lesson.Replaying && !Lesson.ReplayFinished()) Lesson.ClearInput();
+}
+
+void APearlController::DriveLesson(double Dt,bool HasMouse)
+{
+    const bool Throttle=IsInputKeyDown(EKeys::W) || IsInputKeyDown(EKeys::Up);
+    const bool Brake=IsInputKeyDown(EKeys::S) || IsInputKeyDown(EKeys::Down);
+    if(Throttle || Brake || DragThrottle || DragBrake || (!Lesson.Replaying && !Lesson.ReplayFinished()))
+    {
+        auto Travel=[this,HasMouse](const FBox2D& Rail)
+        {
+            return HasMouse ? FMath::Clamp((Mouse.X-Rail.Min.X)/Rail.GetSize().X,0.,1.) : 0.;
+        };
+        Lesson.SetPedals(Throttle && !DragThrottle,Brake && !DragBrake,
+            DragThrottle ? Travel(ThrottleRail) : 0.,DragBrake ? Travel(BrakeRail) : 0.);
+    }
+    Lesson.Advance(Dt);
 }
 
 void APearlController::Manual(double Dt)
@@ -204,7 +271,9 @@ void APearlController::Manual(double Dt)
     const bool HasMouse=GetMousePosition(Mouse.X,Mouse.Y);
     auto Tap=[this](FKey K){return WasInputKeyJustPressed(K);};
     if(Tap(EKeys::L)) Act(Chinese?UseEnglish:UseCantonese);
-    if(Tap(EKeys::S)) Act(ToggleSubtitles);
+    if(Tap(EKeys::D)) Act(ToggleLesson);
+    if(InLesson && Tap(EKeys::Enter)) Act(ReplayLesson);
+    if(!InLesson && Tap(EKeys::S)) Act(ToggleSubtitles);
     if(Tap(EKeys::SpaceBar)) Act(TogglePlayback);
     if(Tap(EKeys::H)) Act(ToggleHUD);
     if(Tap(EKeys::T)) Act(ToggleTour);
@@ -214,9 +283,15 @@ void APearlController::Manual(double Dt)
     if(!Touring && Tap(EKeys::P) && (Scene.View==AcceleratorView || Scene.View==PedalBoxView)) Act(CycleAccelerator);
     if(Tap(EKeys::A)) Act(AssembleCar);
     if(Tap(EKeys::E)) Act(ExplodeCar);
-    if(Tap(EKeys::Right) || Tap(EKeys::Down)) Act((Scene.View+1)%PearlViews().Num());
-    if(Tap(EKeys::Left) || Tap(EKeys::Up)) Act((Scene.View+PearlViews().Num()-1)%PearlViews().Num());
-    if(Tap(EKeys::Escape)) { ConsoleCommand(TEXT("quit")); return; }
+    if(Tap(EKeys::Right) || (!InLesson && Tap(EKeys::Down))) Act((Scene.View+1)%PearlViews().Num());
+    if(Tap(EKeys::Left) || (!InLesson && Tap(EKeys::Up))) Act((Scene.View+PearlViews().Num()-1)%PearlViews().Num());
+    if(Tap(EKeys::Escape))
+    {
+        if(InLesson) Act(ToggleLesson);
+        else if(GetWorld()->WorldType==EWorldType::Game) FPlatformMisc::RequestExit(false);
+        else ConsoleCommand(TEXT("quit"));
+        return;
+    }
     if(HasMouse && Tap(EKeys::LeftMouseButton))
     {
         int32 Action=INDEX_NONE;
@@ -224,7 +299,9 @@ void APearlController::Manual(double Dt)
         Scrubbing=!Clean && !Touring && Scrub.IsInside(Mouse);
         DragPedal=!Clean && !Touring && (Scene.View==AcceleratorView || Scene.View==PedalBoxView)
             && PedalRail.IsInside(Mouse);
-        Orbit=Action<0 && !Scrubbing && !DragPedal;
+        DragThrottle=!Clean && InLesson && ThrottleRail.IsInside(Mouse);
+        DragBrake=!Clean && InLesson && BrakeRail.IsInside(Mouse);
+        Orbit=Action<0 && !Scrubbing && !DragPedal && !DragThrottle && !DragBrake;
         if(Action>=0) Act(Action);
         if(Orbit || Scrubbing) StopTour();
         LastMouse=Mouse;
@@ -246,7 +323,8 @@ void APearlController::Manual(double Dt)
         Accelerator=FMath::Clamp((Mouse.X-PedalRail.Min.X)/PedalRail.GetSize().X,0.,1.);
     }
     // A complete tap can arrive in one input frame. Consume its position first.
-    if(!IsInputKeyDown(EKeys::LeftMouseButton)) Orbit=Scrubbing=DragPedal=false;
+    if(InLesson && !Paused) DriveLesson(Dt,HasMouse);
+    if(!IsInputKeyDown(EKeys::LeftMouseButton)) Orbit=Scrubbing=DragPedal=DragThrottle=DragBrake=false;
     if(Tap(EKeys::MouseScrollUp) || Tap(EKeys::MouseScrollDown))
     {
         StopTour();
@@ -382,9 +460,61 @@ void APearlController::Capture()
         if(TourCheck && ++ProofStep<18) return;
         ProofStep=0;
     }
-    const FString File=FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / TEXT("Captures") /
+    const FString File=FPaths::ConvertRelativePathToFull(CaptureDir /
         FString::Printf(TEXT("%s%04d.png"),Film?TEXT("Tour"):TEXT("View"),FrameIndex++));
     FScreenshotRequest::RequestScreenshot(File,false,false);
+}
+
+void APearlController::CheckLesson()
+{
+    if(Warmup>0) { --Warmup; return; }
+    struct FCheckpoint { double Seconds; EPearlStage Stage; int32 Pulses; };
+    static constexpr FCheckpoint Scenes[]={
+        {.5,EPearlStage::Ready,0}, {4.,EPearlStage::Electric,9}, {7.,EPearlStage::Assist,9},
+        {9.,EPearlStage::Assist,22}, {12.,EPearlStage::Coast,0}, {15.,EPearlStage::Recover,9},
+        {18.,EPearlStage::Blend,9}, {21.,EPearlStage::Hold,0}
+    };
+    if(FrameIndex>=int32(UE_ARRAY_COUNT(Scenes)))
+    {
+        Act(ResetCamera);
+        const bool Reset=InLesson && Cutaway && !Lesson.Replaying && Lesson.Time==0. && Spread==0.;
+        Lesson.Accelerator=.3;
+        Lesson.Advance(.1);
+        FlushPressedKeys();
+        const bool Passed=Reset && !Lesson.Driving && Lesson.Accelerator==0. && Lesson.Brake==0.;
+        UE_LOG(LogTemp,Display,TEXT("PEARL city stop %s"),Passed?TEXT("passed"):TEXT("failed"));
+        FPlatformMisc::RequestExitWithStatus(false,Passed ? 0 : 1);
+        return;
+    }
+    const auto& Shot=Scenes[FrameIndex];
+    if(ProofStep==0)
+    {
+        Lesson.Advance(Shot.Seconds-Lesson.Time);
+        Act(TogglePlayback);
+        Lesson.Advance(.25);
+        Act(TogglePlayback);
+        // Exercise the cutoff on the actual meshes before returning to the pose.
+        if(FrameIndex==1) Spread=.08;
+    }
+    if(++ProofStep==2 && FrameIndex==1)
+    {
+        for(auto* Pulse:Scene.Tracers)
+            if(Pulse->IsVisible()) { FPlatformMisc::RequestExitWithStatus(false,1); return; }
+        Spread=0.;
+    }
+    if(ProofStep<18) return;
+    int32 Visible=0;
+    for(auto* Pulse:Scene.Tracers) if(Pulse->IsVisible()) ++Visible;
+    if(!InLesson || !Cutaway || !FMath::IsNearlyEqual(Lesson.Time,Shot.Seconds) ||
+       Lesson.Stage!=Shot.Stage || Visible!=Shot.Pulses)
+    {
+        UE_LOG(LogTemp,Error,TEXT("PEARL lesson checkpoint %d failed, time %.2f stage %d pulses %d"),
+            FrameIndex,Lesson.Time,int32(Lesson.Stage),Visible);
+        FPlatformMisc::RequestExitWithStatus(false,1);
+        return;
+    }
+    ProofStep=0;
+    FScreenshotRequest::RequestScreenshot(CaptureDir/FString::Printf(TEXT("Lesson%04d.png"),FrameIndex++),false,false);
 }
 
 void APearlController::PlayerTick(float DeltaSeconds)
@@ -394,8 +524,17 @@ void APearlController::PlayerTick(float DeltaSeconds)
     int32 W=0,H=0;
     GetViewportSize(W,H);
     if(H<1 || W<1) return;
-    const double Dt=Film?1./FPS:Touring?double(DeltaSeconds):FMath::Min(.067,double(DeltaSeconds));
-    if(Film || Proof) Capture(); else Manual(Dt);
+    const double Dt=Film?1./FPS:(Touring || InLesson)?double(DeltaSeconds):FMath::Min(.067,double(DeltaSeconds));
+    if(LessonCheck) CheckLesson();
+    else if(Film || Proof) Capture();
+    else if(SwitchCheck)
+    {
+        // Keep the live audio test independent of input over the test window.
+        if(StartTour) { StartTour=false; Act(ToggleTour); }
+        TourTime+=Dt;
+        Tour(TourTime);
+    }
+    else Manual(Dt);
     if(SwitchCheck && Touring && TourTime>.9+SwitchStep*1.35)
     {
         if(SwitchStep==0) Act(UseCantonese);
@@ -407,19 +546,33 @@ void APearlController::PlayerTick(float DeltaSeconds)
             UE_LOG(LogTemp,Display,TEXT("PEARL language switch %s"),Passed?TEXT("passed"):TEXT("failed"));
             FPlatformMisc::RequestExitWithStatus(false,Passed?0:1);
         }
+        if(SwitchStep<3 && (Chinese!=(SwitchStep!=1) || !Audio.IsPlaying()))
+        {
+            UE_LOG(LogTemp,Error,TEXT("PEARL language switch failed at step %d"),SwitchStep);
+            FPlatformMisc::RequestExitWithStatus(false,1);
+            return;
+        }
         if(SwitchStep<2)
         {
-            const FString File=FPaths::ProjectSavedDir()/TEXT("Captures")/(Chinese?TEXT("LiveZH.png"):TEXT("LiveEN.png"));
+            const FString File=CaptureDir/(Chinese?TEXT("LiveZH.png"):TEXT("LiveEN.png"));
             FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(File),false,false);
         }
         ++SwitchStep;
     }
-    if(!Paused && (!Film || Warmup==0))
+    if(InLesson)
     {
-        Time+=Dt;
-        Road+=Dt*(Drive==EDrive::Regen ? .32 : .48);
-        if(Drive==EDrive::Hybrid) Crank+=Dt*3.4;
+        Drive=Lesson.Recovering ? EDrive::Regen : Lesson.EngineOn ? EDrive::Hybrid : EDrive::Electric;
+        Scene.Pose(Spread,Lesson.Crank,Lesson.Road,Lesson.Time,Drive,Lesson.Accelerator,&Lesson);
     }
-    Scene.Pose(Spread,Crank,Road,Time,Drive,Accelerator);
-    Scene.Frame(Yaw,Pitch,Zoom,double(W)/H,!Clean && !Film && !Touring);
+    else
+    {
+        if(!Paused && (!Film || Warmup==0))
+        {
+            Time+=Dt;
+            Road+=Dt*(Drive==EDrive::Regen ? .32 : .48);
+            if(Drive==EDrive::Hybrid) Crank+=Dt*3.4;
+        }
+        Scene.Pose(Spread,Crank,Road,Time,Drive,Accelerator);
+    }
+    Scene.Frame(Yaw,Pitch,Zoom,double(W)/H,!Clean && !Film && !Touring,InLesson);
 }

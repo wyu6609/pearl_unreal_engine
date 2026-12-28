@@ -6,6 +6,7 @@
 #include "GameFramework/HUD.h"
 #include "PearlScene.h"
 #include "PearlAudio.h"
+#include "PearlLesson.h"
 #include "PearlViewer.generated.h"
 
 UCLASS()
@@ -20,7 +21,8 @@ public:
 enum EPearlAction : int32
 {
     ToggleSection = 100, TogglePlayback, ToggleHUD, ToggleTour, ResetCamera, ToggleOrbit,
-    AssembleCar, ExplodeCar, CycleAccelerator, UseEnglish, UseCantonese, ToggleSubtitles
+    AssembleCar, ExplodeCar, CycleAccelerator, UseEnglish, UseCantonese, ToggleSubtitles,
+    ToggleLesson, ReplayLesson
 };
 
 struct FPearlCue { double Begin,End; FString Text; };
@@ -35,6 +37,11 @@ public:
     APearlController();
     void BeginPlay() override;
     void PlayerTick(float DeltaSeconds) override;
+    bool ShouldFlushKeysWhenViewportFocusChanges() const override { return true; }
+    void FlushPressedKeys() override;
+    void StartLesson(bool Replay);
+    void DriveLesson(double Dt, bool HasMouse);
+    void CheckLesson();
     void Select(int32 Index, bool Reveal=false);
     void Act(int32 Action);
     void Manual(double Dt);
@@ -46,6 +53,11 @@ public:
     bool Chinese=false, Subtitles=true, SwitchCheck=false;
     int32 SwitchStep=0;
     FPearlScene Scene;
+    FPearlLesson Lesson;
+    FString CaptureDir;
+    bool InLesson=false, LessonCheck=false;
+    bool DragThrottle=false, DragBrake=false;
+    FBox2D ThrottleRail, BrakeRail;
     TArray<FPearlButton> Buttons;
     FBox2D Scrub, PedalRail;
     bool DragPedal=false, CyclePedal=true;

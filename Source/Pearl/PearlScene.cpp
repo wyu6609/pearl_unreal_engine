@@ -1,4 +1,5 @@
 #include "PearlScene.h"
+#include "PearlLesson.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Camera/CameraActor.h"
 #include "Components/StaticMeshComponent.h"
@@ -44,6 +45,7 @@ void FPearlScene::Select(int32 Index, bool Cutaway)
     // On the full car, remove the skin and seats so C reveals the whole
     // drivetrain in situ. Wheels and suspension preserve its orientation.
     const bool RollingChassis=Index==0 && Cutaway;
+    Exposed=RollingChassis;
     if(RollingChassis)
     {
         List.Reset();
@@ -102,7 +104,7 @@ namespace
     }
 }
 
-void FPearlScene::Pose(double Spread,double Crank,double Road,double Clock,PearlMotion::EDrive Mode,double Accelerator)
+void FPearlScene::Pose(double Spread,double Crank,double Road,double Clock,PearlMotion::EDrive Mode,double Accelerator,const FPearlLesson* Lesson)
 {
     const bool Reframe = LastSpread!=Spread;
     if (Reframe)
@@ -123,7 +125,7 @@ void FPearlScene::Pose(double Spread,double Crank,double Road,double Clock,Pearl
         LastSpread=Spread;
     }
     const double Steer=View==15 ? .86*FMath::Sin(Clock*1.9) : 0.;
-    const double Brake=(View==16 || View==19) ? (.5-.5*FMath::Cos(Clock*2.9)) : 0.;
+    const double Brake=Lesson ? Lesson->Brake : (View==16 || View==19) ? (.5-.5*FMath::Cos(Clock*2.9)) : 0.;
     for(auto& P : Pieces)
     {
         if(!P.Shown || (!Reframe && !P.Moving)) continue;
@@ -148,18 +150,19 @@ void FPearlScene::Pose(double Spread,double Crank,double Road,double Clock,Pearl
     {
         auto* M=Tracers[J];
         const bool Rear=J>=9;
-        const bool Show=(View==5 || View==19) && Spread<.08 && (!Rear || Mode==PearlMotion::EDrive::Hybrid);
+        const bool Show=Lesson ? Exposed && Lesson->ShowFlow(Spread) && (!Rear || Lesson->RearAssist)
+            : (View==5 || View==19) && Spread<.08 && (!Rear || Mode==PearlMotion::EDrive::Hybrid);
         M->SetVisibility(Show);
         if(!Show) continue;
         const double T=FMath::Frac(Clock*(Rear?.38:.51)+(Rear?(J-9)/13.:J/9.));
         const FVector Center=SampleCable(Rear?AC:DC, Regen?1.-T:T);
         const FVector Lift(0,-8.5*Spread,2.25-56.5*Spread);
         M->SetWorldLocation(Shift+Center+Lift);
-        M->SetWorldScale3D(FVector(.039*(1.-Spread/.08)));
+        M->SetWorldScale3D(FVector((Lesson?.055:.039)*(1.-Spread/.08)));
     }
 }
 
-void FPearlScene::Frame(double Yaw, double Pitch, double Zoom, double Aspect, bool WithMenu)
+void FPearlScene::Frame(double Yaw, double Pitch, double Zoom, double Aspect, bool WithMenu, bool Lesson)
 {
     const FVector Eye=FRotator(Pitch,Yaw,0.).Vector();
     const FRotator Look=(-Eye).Rotation();
@@ -169,7 +172,8 @@ void FPearlScene::Frame(double Yaw, double Pitch, double Zoom, double Aspect, bo
     // reserving empty space for the entire vehicle throughout the flight.
     const double Tx=FMath::Tan(FMath::DegreesToRadians(18.)), Ty=Tx/Aspect;
     const bool Signals=WithMenu && (View==AcceleratorView || View==PedalBoxView);
-    const double XExtent=Signals?.54:WithMenu?.757:.915, YExtent=WithMenu?.69:.785;
+    const double Panel=Lesson && WithMenu ? 382./FMath::Max(1440.,810.*Aspect) : 0.;
+    const double XExtent=Panel>0.?.95-Panel:Signals?.54:WithMenu?.757:.915, YExtent=WithMenu?.69:.785;
     double Distance=1.;
     const FVector AbsEye=Eye.GetAbs(), AbsR=Right.GetAbs(), AbsU=Up.GetAbs();
     for(const auto& Box : VisualBounds)
@@ -180,7 +184,7 @@ void FPearlScene::Frame(double Yaw, double Pitch, double Zoom, double Aspect, bo
             (FMath::Abs(Up|V)+(AbsU|E))/(Ty*YExtent)));
     }
     Distance/=Zoom;
-    const FVector Focus=C+Shift-Right*((Signals?-.034:WithMenu?.145:0.)*Distance*Tx)+Up*(.015*Distance*Ty);
+    const FVector Focus=C+Shift-Right*((Panel>0.?Panel:Signals?-.034:WithMenu?.145:0.)*Distance*Tx)+Up*(.015*Distance*Ty);
     const FVector Origin=Focus+Eye*Distance;
     Camera->SetActorLocationAndRotation(Origin,Look);
     Floor->SetWorldScale3D(FVector(3.4,3.4,3.4));

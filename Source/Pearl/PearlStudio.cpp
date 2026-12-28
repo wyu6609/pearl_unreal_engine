@@ -10,7 +10,7 @@
 #include "Materials/MaterialInstanceDynamic.h"
 #include "ProceduralMeshComponent.h"
 
-void FPearlScene::Studio()
+bool FPearlScene::Studio()
 {
     Camera=Owner->GetWorld()->SpawnActor<ACameraActor>();
     UCameraComponent* Lens=Camera->GetCameraComponent();
@@ -33,7 +33,9 @@ void FPearlScene::Studio()
     auto* Sky=NewObject<USkyLightComponent>(Owner);
     Sky->SetMobility(EComponentMobility::Movable);
     Sky->SourceType=SLS_SpecifiedCubemap;
-    Sky->SetCubemap(LoadObject<UTextureCube>(nullptr,TEXT("/Game/Pearl/Studio.Studio")));
+    auto* Environment=LoadObject<UTextureCube>(nullptr,TEXT("/Game/Pearl/Studio.Studio"));
+    if(!Environment) return false;
+    Sky->SetCubemap(Environment);
     Sky->SetLowerHemisphereColor(FLinearColor(.18f,.19f,.22f));
     Sky->SetIntensity(1.05f);
     Sky->RegisterComponent();
@@ -85,7 +87,9 @@ void FPearlScene::Studio()
         }
     }
     Floor=NewObject<UProceduralMeshComponent>(Owner);
-    Floor->SetMaterial(0,LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Pearl/M_Hardware.M_Hardware")));
+    auto* Ground=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Pearl/M_Hardware.M_Hardware"));
+    if(!Ground) return false;
+    Floor->SetMaterial(0,Ground);
     Floor->SetCastShadow(false);
     Floor->SetVisibleInRayTracing(false);
     Floor->SetCollisionEnabled(ECollisionEnabled::NoCollision);
@@ -110,4 +114,5 @@ void FPearlScene::Studio()
             Tracers.Add(M);
         }
     }
+    return Tracers.Num()==22;
 }

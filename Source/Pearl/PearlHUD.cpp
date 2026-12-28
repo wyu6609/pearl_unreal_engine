@@ -1,9 +1,57 @@
 #include "PearlViewer.h"
 #include "PearlChinese.h"
 #include "PearlFlow.h"
+#include "PearlLesson.h"
 #include "Engine/Canvas.h"
 #include "CanvasItem.h"
 #include "Engine/Font.h"
+#include "Styling/CoreStyle.h"
+
+namespace
+{
+struct FCityCue
+{
+    const TCHAR* Title;
+    const TCHAR* First;
+    const TCHAR* Second;
+};
+
+// Keep the copy tied to the same outputs as the chassis, including manual
+// transitions that do not follow the order of the replay.
+FCityCue CityCue(const FPearlLesson& Lesson)
+{
+    switch(Lesson.Stage)
+    {
+        case EPearlStage::Electric:
+            return {TEXT("Electric launch"), TEXT("Front motor MG2 turns the wheels."),
+                    TEXT("Press farther to bring in the engine.")};
+        case EPearlStage::Assist:
+            if(Lesson.RearAssist)
+                return {TEXT("Rear assist example"), TEXT("The rear motor adds drive at the"),
+                        TEXT("back wheels when extra grip helps.")};
+            return {TEXT("Engine joins in"), TEXT("The engine and front motor share"),
+                    TEXT("the load. Release to coast.")};
+        case EPearlStage::Coast:
+            return {TEXT("Coasting"), TEXT("The wheels are still turning."),
+                    TEXT("Brake gently to recover energy.")};
+        case EPearlStage::Recover:
+            return {TEXT("Regenerative braking"), TEXT("The wheels turn MG2 to generate"),
+                    TEXT("electricity that charges the battery.")};
+        case EPearlStage::Blend:
+            if(Lesson.Recovering)
+                return {TEXT("Blended braking"), TEXT("MG2 still generates electricity."),
+                        TEXT("Disc brakes add stopping force.")};
+            return {TEXT("Friction braking"), TEXT("Recovery fades at low speed."),
+                    TEXT("Disc brakes bring the car to rest.")};
+        case EPearlStage::Hold:
+            return {TEXT("Stopped"), TEXT("The brakes hold the car still."),
+                    TEXT("Stored energy can help it start again.")};
+        default:
+            return {TEXT("Ready to roll"), TEXT("The engine is off."),
+                    TEXT("Press the accelerator gently to start.")};
+    }
+}
+}
 
 void APearlHUD::DrawHUD()
 {
@@ -19,7 +67,10 @@ void APearlHUD::DrawHUD()
     const FLinearColor Ice(.18f,.82f,.95f), Ink(.005f,.011f,.017f,.88f), Rule(.29f,.44f,.55f,.35f);
     auto Label=[&](float X,float Y,const FString& String,float Size,FLinearColor Color,bool Strong=false,bool Center=false)
     {
-        const FSlateFontInfo Font(Typeface.Get(),FMath::Max(8.f,Size*S),Strong?TEXT("Bold"):TEXT("Regular"));
+        const float Points=FMath::Max(8.f,Size*S);
+        const FName Face(Strong?TEXT("Bold"):TEXT("Regular"));
+        const FSlateFontInfo Font=Typeface?FSlateFontInfo(Typeface.Get(),Points,Face):
+            FCoreStyle::GetDefaultFontStyle(Face,Points);
         FCanvasTextItem Item(FVector2D(FMath::RoundToFloat(X*S),FMath::RoundToFloat(Y*S)),FText::FromString(C->Chinese?PearlChinese(String):String),Font,Color);
         Item.bCentreX=Center;
         Canvas->DrawItem(Item);
@@ -47,7 +98,18 @@ void APearlHUD::DrawHUD()
     };
     if(!C->Ready)
     {
-        Label(42,54,TEXT("Missing vehicle assets. Run Preview.cmd to set up the Concept Car materials."),16,Snow);
+        Box(0,0,W,H,Ink);
+#if WITH_EDITOR
+        Label(42,54,TEXT("Vehicle files unavailable"),18,Snow,true);
+        Label(42,97,TEXT("Extract the complete Windows ZIP again. Developers can run Tools/Build.ps1 to restore materials."),14,Silver);
+#else
+        // A standalone user may never have reached the language selector.
+        Label(W*.5f,H*.5f-85,TEXT("Vehicle files unavailable"),21,Snow,true,true);
+        Label(W*.5f,H*.5f-34,TEXT("Extract the entire ZIP to a new folder, then run Pearl.exe from that folder."),14,Silver,false,true);
+        Label(W*.5f,H*.5f-5,TEXT("If the problem continues, download a fresh copy of the ZIP."),14,Silver,false,true);
+        Label(W*.5f,H*.5f+43,TEXT("无法加载车辆文件。请将整个压缩包解压到新文件夹，然后在该文件夹中运行 Pearl.exe。"),13,Silver,false,true);
+        Label(W*.5f,H*.5f+71,TEXT("如果问题仍然存在，请重新下载压缩包。"),13,Silver,false,true);
+#endif
         return;
     }
     const int32 View=C->Scene.View, Mode=int32(C->Drive);
@@ -78,13 +140,13 @@ void APearlHUD::DrawHUD()
     Label(404,30,TEXT("XA50    /    2022 HYBRID SE"),12,Silver,true);
     if(!C->Film)
     {
-        const float LangX=W-(C->Touring?690:448);
+        const float LangX=W-(C->Touring?690:C->InLesson?448:629);
         Button(LangX,24,96,TEXT("English"),UseEnglish,!C->Chinese);
         Button(LangX+100,24,115,TEXT("简体中文"),UseCantonese,C->Chinese);
         if(C->Touring)
             Button(W-464,24,155,C->Chinese?(C->Subtitles?TEXT("字幕 开    S"):TEXT("字幕 关    S")):
                 (C->Subtitles?TEXT("Subtitles on    S"):TEXT("Subtitles off    S")),ToggleSubtitles,C->Subtitles);
-        else if(C->Chinese) Label(LangX-120,31,TEXT("粤语解说"),12,Ice,true);
+        else if(C->Chinese && !C->InLesson) Label(LangX-120,31,TEXT("粤语解说"),12,Ice,true);
     }
     if(View==5 && C->Spread<.04 && C->Zoom<=1.06 && C->Yaw>=-94 && C->Yaw<-49 && C->Pitch>16 && C->Pitch<54)
     {
@@ -202,8 +264,159 @@ void APearlHUD::DrawHUD()
         }
         return;
     }
-    Button(W-213,24,181,TEXT("Play documentary"),ToggleTour,false);
+    auto Primary=[&](float X,float Y,float Width,const FString& Title,int32 Action)
+    {
+        const bool Hot=Hit(X,Y,Width,34,Action);
+        Box(X,Y,Width,34,Hot?Snow:Ice);
+        Label(X+Width*.5f,Y+8,Title,11,FLinearColor(.004f,.02f,.03f),true,true);
+    };
     Line(32,80,W-32,80,Rule);
+    auto BottomBar=[&](bool IsPaused)
+    {
+        Line(32,H-84,W-32,H-84,Rule);
+        Button(32,H-64,110,IsPaused?TEXT("Play"):TEXT("Pause"),TogglePlayback,IsPaused);
+        Button(146,H-64,115,TEXT("Reset    R"),ResetCamera,false);
+        Button(283,H-64,116,TEXT("Assemble"),AssembleCar,C->Spread<.001f);
+        const float Left=423, Right=W-383, Mid=H-47;
+        C->Scrub=FBox2D(FVector2D(Left*S,(Mid-20)*S),FVector2D(Right*S,(Mid+20)*S));
+        Box(Left,Mid-2,Right-Left,4,FLinearColor(.09f,.145f,.195f,.94f));
+        const float Progress=(Right-Left)*C->Spread;
+        Box(Left,Mid-2,Progress,4,Ice);
+        Box(Left+Progress-3,Mid-9,6,18,Snow);
+        Label(Right+41,H-56,FString::Printf(TEXT("%d%%"),int32(FMath::RoundToInt(C->Spread*100))),12,Ice,true,true);
+        Button(W-313,H-64,115,TEXT("Explode"),ExplodeCar,C->Spread>.999f);
+        Button(W-184,H-64,152,TEXT("Hide controls    H"),ToggleHUD,false);
+        Label(W-369,H-125,TEXT("Drag to orbit     /     Scroll to zoom     /     Space to pause"),10,Silver);
+    };
+    if(C->InLesson)
+    {
+        const FPearlLesson& L=C->Lesson;
+        const FCityCue Cue=CityCue(L);
+        const FLinearColor Green(.30f,1.f,.49f), Amber(1.f,.56f,.20f);
+        const FLinearColor Accent=L.Recovering ? Green : (L.Friction>0. ? Amber : Ice);
+        const float X=54, Y=H*.5f-298, Width=302;
+        Button(W-213,24,181,TEXT("Exit city stop    D"),ToggleLesson,false);
+        Button(W-213,98,181,C->Cutaway?TEXT("Show body    C"):TEXT("Show drivetrain    C"),ToggleSection,C->Cutaway);
+        Box(32,Y,Width+44,596,FLinearColor(.005f,.012f,.021f,.95f));
+        Box(32,Y,Width+44,2,Accent);
+        Label(X,Y+20,TEXT("CITY STOP"),11,Accent,true);
+        Label(X+249,Y+20,L.Paused?TEXT("PAUSED"):L.Replaying?TEXT("REPLAY"):L.ReplayFinished()?TEXT("FINISHED"):TEXT("MANUAL"),10,Silver,true,true);
+        Label(X,Y+46,Cue.Title,20,Snow,true);
+        Label(X,Y+87,Cue.First,12,Silver);
+        Label(X,Y+109,Cue.Second,12,Silver);
+        Line(X,Y+145,X+Width,Y+145,Rule);
+
+        // The flow graphic and 3D cables share a clock and a visibility test.
+        // Keep the component order fixed so reversals are easy to follow.
+        const bool Flowing=C->Cutaway && L.ShowFlow(C->Spread);
+        const FLinearColor Path=Flowing?Accent:Slate;
+        const float Axis=Y+178, PitchX=80;
+        const TCHAR* Nodes[]={TEXT("Battery"),TEXT("Inverter"),TEXT("MG2"),TEXT("Front wheels")};
+        for(int32 I=0; I<4; ++I)
+        {
+            const float Center=X+31+PitchX*I;
+            Label(Center,Axis+17,Nodes[I],10,Flowing?Snow:Silver,true,true);
+            if(I==0)
+            {
+                Box(Center-12,Axis-7,22,14,Path);
+                Box(Center+10,Axis-3,3,6,Path);
+                Box(Center-10,Axis-5,18,10,Ink);
+            }
+            else if(I==1)
+            {
+                Box(Center-10,Axis-8,20,16,Path);
+                for(int32 K=-1; K<=1; ++K) Box(Center+K*5-1,Axis-5,2,10,Ink);
+            }
+            else
+            {
+                // Motor rotor and wheel.
+                for(int32 K=0; K<16; ++K)
+                {
+                    const float A=K*UE_PI/8.f, B=(K+1)*UE_PI/8.f;
+                    Line(Center+9*FMath::Cos(A),Axis+9*FMath::Sin(A),
+                         Center+9*FMath::Cos(B),Axis+9*FMath::Sin(B),Path,I==2?2.f:4.f);
+                }
+                if(I==2) Box(Center-4,Axis-4,8,8,Path);
+                else for(int32 K=0; K<5; ++K)
+                {
+                    const float A=K*2*UE_PI/5.f;
+                    Line(Center,Axis,Center+8*FMath::Cos(A),Axis+8*FMath::Sin(A),Path,2);
+                }
+            }
+            if(I==3) continue;
+            const float Start=Center+19, End=Center+PitchX-19;
+            Line(Start,Axis,End,Axis,Flowing?Path:Rule,1.5f);
+            if(!Flowing) continue;
+            const float Tip=L.Recovering?Start:End, Tail=Tip+(L.Recovering?6:-6);
+            Line(Tail,Axis-5,Tip,Axis,Path,2);
+            Line(Tail,Axis+5,Tip,Axis,Path,2);
+            const float Phase=FMath::Frac(L.Time*1.5);
+            Box(FMath::Lerp(Start,End,L.Recovering?1.f-Phase:Phase)-2.5f,Axis-2.5f,5,5,Snow);
+        }
+        if(!C->Cutaway)
+            Label(X,Y+229,TEXT("Press C to see the drivetrain."),11,Ice,true);
+        else if(C->Spread>=.08)
+            Label(X,Y+229,TEXT("Assemble to follow the energy flow."),11,Ice,true);
+        else
+        {
+            auto Meter=[&](float Left,const TCHAR* Caption,double Value,FLinearColor Color)
+            {
+                Label(Left,Y+223,Caption,10,Silver);
+                Box(Left,Y+246,138,4,Rule);
+                Box(Left,Y+246,138*Value,4,Color);
+            };
+            Meter(X,TEXT("Wheel speed"),L.Speed,Ice);
+            Meter(X+164,TEXT("Friction braking"),L.Friction,Amber);
+        }
+        Line(X,Y+270,X+Width,Y+270,Rule);
+        Label(X,Y+286,TEXT("PEDAL TRAVEL"),10,Silver,true);
+        auto Pedal=[&](float Top,bool Brake,FBox2D& Rail)
+        {
+            const float Value=Brake?L.Brake:L.Accelerator;
+            const float Left=X+49, Length=Width-49, Mid=Top+38;
+            Rail=FBox2D(FVector2D(Left*S,(Mid-18)*S),FVector2D((Left+Length)*S,(Mid+18)*S));
+            const bool Hot=!C->Proof && Rail.IsInside(C->Mouse);
+            const FLinearColor Color=Brake?Amber:Ice;
+            const FLinearColor Pad=Hot || Value>0?Color:Slate;
+            // Wide hanging brake pad and narrow floor-hinged accelerator.
+            const float Face=Top+(Brake?19+Value*7:6+Value*12);
+            if(Brake)
+            {
+                Line(X+11,Top+2,X+18,Face+1,Pad,4);
+                Box(X+1,Face,34,19,Pad);
+                for(int32 I=0; I<5; ++I) Box(X+5+I*6,Face+4,2,11,Ink);
+            }
+            else
+            {
+                Box(X+8,Face,20,Top+42-Face,Pad);
+                for(int32 I=0; I<3; ++I) Box(X+12+I*5,Face+4,2,Top+38-Face,Ink);
+                Box(X+6,Top+44,24,3,Pad);
+            }
+            Box(Left,Top,24,21,FLinearColor(.042f,.074f,.10f));
+            Label(Left+12,Top+2,Brake?TEXT("S"):TEXT("W"),10,Color,true,true);
+            Label(Left+33,Top,Brake?TEXT("Brake"):TEXT("Accelerator"),12,Snow,true);
+            Label(X+Width-20,Top,FString::Printf(TEXT("%d%%"),FMath::RoundToInt(100.f*Value)),11,Color,true,true);
+            Box(Left,Mid-2,Length,4,Rule);
+            Box(Left,Mid-2,Length*Value,4,Color);
+            Box(Left+Length*Value-3,Mid-9,6,18,Hot?Color:Snow);
+        };
+        Pedal(Y+314,false,C->ThrottleRail);
+        Pedal(Y+381,true,C->BrakeRail);
+        Label(X,Y+445,L.Paused?TEXT("Press Space to resume."):
+            TEXT("Hold W or S, or drag a slider. Release to lift."),10,Silver);
+        if(L.Replaying)
+        {
+            Button(X,Y+481,Width,TEXT("Restart replay    Enter"),ReplayLesson,false);
+            Box(X,Y+513,Width*L.Time/FPearlLesson::ReplayDuration,2,Ice);
+        }
+        else Primary(X,Y+481,Width,TEXT("Replay city stop    /    22 s    /    Enter"),ReplayLesson);
+        Label(X,Y+537,TEXT("Illustrative example"),11,Silver,true);
+        Label(X,Y+559,TEXT("Warm engine, room to charge the battery."),10,Silver);
+        BottomBar(L.Paused);
+        return;
+    }
+    Primary(W-395,24,174,TEXT("Try a city stop    D"),ToggleLesson);
+    Button(W-213,24,181,TEXT("Play documentary"),ToggleTour,false);
     Label(36,108,TEXT("COMPONENTS"),10,Slate,true);
     const float Step=FMath::Min(35.f,(H-278.f)/PearlViews().Num());
     for(int32 I=0; I<PearlViews().Num(); ++I)
@@ -281,18 +494,5 @@ void APearlHUD::DrawHUD()
         Label(Inner,Y+391,TEXT("engine power as needed."),12,Snow);
     }
     Button(30,H-126,201,TEXT("Auto orbit    O"),ToggleOrbit,C->AutoOrbit);
-    Line(32,H-84,W-32,H-84,Rule);
-    Button(32,H-64,110,C->Paused?TEXT("Play"):TEXT("Pause"),TogglePlayback,C->Paused);
-    Button(146,H-64,115,TEXT("Reset    R"),ResetCamera,false);
-    Button(283,H-64,116,TEXT("Assemble"),AssembleCar,C->Spread<.001f);
-    const float Left=423, Right=W-383, Mid=H-47;
-    C->Scrub=FBox2D(FVector2D(Left*S,(Mid-20)*S),FVector2D(Right*S,(Mid+20)*S));
-    Box(Left,Mid-2,Right-Left,4,FLinearColor(.09f,.145f,.195f,.94f));
-    const float Progress=(Right-Left)*C->Spread;
-    Box(Left,Mid-2,Progress,4,Ice);
-    Box(Left+Progress-3,Mid-9,6,18,Snow);
-    Label(Right+41,H-56,FString::Printf(TEXT("%d%%"),int32(FMath::RoundToInt(C->Spread*100))),12,Ice,true,true);
-    Button(W-313,H-64,115,TEXT("Explode"),ExplodeCar,C->Spread>.999f);
-    Button(W-184,H-64,152,TEXT("Hide controls    H"),ToggleHUD,false);
-    Label(W-369,H-125,TEXT("Drag to orbit     /     Scroll to zoom     /     Space to pause"),10,Silver);
+    BottomBar(C->Paused);
 }

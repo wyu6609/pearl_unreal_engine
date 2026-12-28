@@ -12,6 +12,10 @@ Explore the **2022 RAV4 Hybrid SE AWD (XA50)** in Unreal Engine 5.9. The Pearl G
 
 ## Launch on Windows
 
+**If you have a Windows ZIP**, extract the entire folder, open **Windows/Pearl.exe** and press **D** to try a city stop. **Windows/Windowed.cmd** forces a 1280 x 720 window even when an older local preference requests fullscreen. See the [Windows quick start](Docs/Windows.md) for controls and the included runtime installer. Both Windows executables use the [Pearl Garage icon](Build/Windows/Application.ico).
+
+**From a source checkout**
+
 Double-click **Preview.cmd**. The launcher builds PearlEditor, copies the installed Concept Car materials into an ignored project folder, prepares pearl paint and tinted glazing, then opens the app. The first run compiles shaders. Use **Play documentary** or **T** for the narrated tour. To start directly in the tour, use `Preview.cmd -Documentary`.
 
 **English is the default.** Click **简体中文** or press **L** for a Simplified Chinese interface, Cantonese narration and Simplified Chinese subtitles. Switching back to English keeps your place, even while paused. Press **S** to toggle subtitles. Launch directly in Cantonese with `Preview.cmd -Documentary -Cantonese`.
@@ -21,6 +25,21 @@ Double-click **Preview.cmd**. The launcher builds PearlEditor, copies the instal
 - In Unreal Editor, use **Play** from Entry after setup. The studio is created at runtime. **Pearl.uproject** preserves the original module and asset paths.
 - For a custom engine location, run `.\Tools\Build.ps1 -EngineRoot 'D:\Epic\UE_5.9' -Launch` in PowerShell.
 
+## Try a city stop
+
+Press **D** from the viewer or run `Preview.cmd -CityStop`. Press **Enter** for a 22-second replay, or take over at any time with the pedal sliders. The cutaway starts fully assembled. The same 120 Hz simulation drives the pedals, crank, wheels, diagram and power-flow markers.
+
+| Action | Look for |
+| --- | --- |
+| Hold **W** or **Up** | The front motor launches the car while the crank stays still. Keep pressing to bring in the engine. The replay includes a separate rear-assist example. |
+| Release, then hold **S** or **Down** | Watch the wheels slow. Green pulses return to the battery. The amber bar rises when friction brakes contribute. Braking takes priority over acceleration. |
+| Drag a pedal slider | Set travel directly. Release it to lift off. |
+| Press **Space**, **R** or **D** | Pause, reset to rest or return to the assembled car. Press **L** for Simplified Chinese. |
+
+This warm-start example assumes available battery capacity. It illustrates energy flow with slowed mechanical motion. The pedal response and braking split are illustrative and have no Toyota calibration data behind them. The electrical markers disappear at rest, when coasting, with the body on or from 8% separation.
+
+![City Stop shows green energy markers returning from the front motor to the battery during braking.](Docs/CityStop.png)
+
 ## Inspect the car
 
 All **24 views** open at **0% separation**, fully assembled with covers in place. Drag the bottom slider to separate the parts. Selecting the same view again resets the camera and assembly.
@@ -28,7 +47,7 @@ All **24 views** open at **0% separation**, fully assembled with covers in place
 | Control | Action |
 | --- | --- |
 | Drag / mouse wheel | Orbit / zoom |
-| Arrow keys | Previous or next view |
+| Arrow keys | Previous or next view. In City Stop, Up and Down operate the pedals. |
 | A / E | Assemble / explode |
 | C | Toggle the cutaway in supported views |
 | P | Cycle or hold the accelerator in views 21 and 22. Drag the pedal travel slider for manual control. |
@@ -36,7 +55,7 @@ All **24 views** open at **0% separation**, fully assembled with covers in place
 | Space | Pause or resume animation and narration |
 | O / R | Toggle auto orbit / reset the view |
 | T / H | Play or stop the documentary / hide or show controls |
-| Esc | Exit the standalone viewer |
+| Esc | Leave City Stop, or quit from the viewer |
 
 | Select | Look for |
 | --- | --- |
@@ -92,6 +111,19 @@ node --test Tools/*.test.mjs
 **Proof** checks assembly reset and writes 35 PNGs. **TourCheck** writes 31 sample frames. Add `-Cantonese` to inspect the Chinese overlays. **Demo** renders a 16-second loop without the interface and writes **Saved/Toyota-RAV4-XA50.gif**. The movie run writes 4,056 JPEGs in **Saved/Captures** at 24 fps and muxes both stereo mixes, captions and chapters into **Saved/Pearl.mp4** at 1920 x 1080. Each mode reuses its own filenames. Use `-SkipBuild` with an up-to-date editor module.
 
 The Unreal tests check the crank over 720 degrees, power-split gear speeds, wheel rotation, steering, cooling and brake motion. See **Saved/MotionReport**. The Node tests use Node 22.15 or newer and read the shipped geometry, blade profiles, audio, subtitles and chapter markers directly.
+
+## Build and check a standalone ZIP
+
+With the Windows development prerequisites above, run these commands from the checkout. Each build receives a new folder under `Saved/Packages`. The archive includes a start guide and the x64 runtime installer. A SHA-256 checksum is written beside each ZIP. The source repository excludes generated builds.
+
+```powershell
+.\Tools\Package.ps1
+# Supply the top-level Pearl.exe from each extracted archive.
+.\Tools\TestPackage.ps1 -Executable 'C:\RAV4 Test\Development\Windows\Pearl.exe' -Configuration Development -Lesson
+.\Tools\TestPackage.ps1 -Executable 'C:\RAV4 Test\Shipping\Windows\Pearl.exe' -Configuration Shipping -Lesson
+```
+
+The test launches the application three times. It checks 35 inspection images, eight city-stop checkpoints and a live language switch with two screenshots. Use an active audio device. The Development run saves a CPU, frame and GPU trace. See the [MVP plan](Docs/MVP.md) and [build verification record](Docs/Validation.md).
 
 ## Regenerate the geometry
 
