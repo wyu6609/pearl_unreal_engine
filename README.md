@@ -6,11 +6,11 @@ Explore the **2022 RAV4 Hybrid SE AWD (XA50)** in Unreal Engine 5.9. The Pearl G
 
 Windows x64 preview · DirectX 12 and Shader Model 6 · No Unreal Editor installation required
 
-**[Watch the original English preview on Google Drive](https://drive.google.com/file/d/1AibS68XgNEFocaxUq6F9ICtFxZce2eHf/view?usp=sharing)** · 2 min 29 s · 1080p
+**[Watch the RAV4 Hybrid 3D animation demo on YouTube](https://youtu.be/c2GshhDHSIA)**
 
 **[Download the updated documentary](Docs/Toyota-RAV4-XA50.mp4)** · 2 min 49 s · 1080p · English and Cantonese · English and Simplified Chinese subtitles
 
-[![Watch the documentary. The RAV4 body and hybrid drivetrain separate and reassemble in this animated preview.](Docs/Toyota-RAV4-XA50.gif)](https://drive.google.com/file/d/1AibS68XgNEFocaxUq6F9ICtFxZce2eHf/view?usp=sharing)
+[![Watch the animation on YouTube. The RAV4 body and hybrid drivetrain separate and reassemble.](Docs/Toyota-RAV4-XA50.gif)](https://youtu.be/c2GshhDHSIA)
 
 [Open the GIF](Docs/Toyota-RAV4-XA50.gif) | [English subtitles](Docs/Toyota-RAV4-XA50.srt) | [简体中文字幕](Docs/Toyota-RAV4-XA50.zh-Hans.srt) | [XA50 measurements and sources](Docs/XA50.md) | [Hybrid system](Docs/Hybrid.md)
 
