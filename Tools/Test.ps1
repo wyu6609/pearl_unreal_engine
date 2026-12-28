@@ -15,7 +15,7 @@ $start = Get-Date
 if ($LASTEXITCODE) { throw "Unreal automation failed with code $LASTEXITCODE." }
 $file = Get-Item -LiteralPath "$report\index.json"
 $result = Get-Content -LiteralPath $file.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
-if ($file.LastWriteTime -lt $start -or $result.failed -or $result.succeeded -lt 3) {
+if ($file.LastWriteTime -lt $start -or $result.failed -or $result.succeeded -lt 4) {
     throw "Incomplete or failing suite. Check $report\index.json."
 }
 Write-Host "$($result.succeeded) Pearl motion tests passed."

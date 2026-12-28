@@ -9,53 +9,79 @@
 #include "Misc/Paths.h"
 #include "Sound/SoundWaveProcedural.h"
 
-void FPearlAudio::Start(APlayerController* Owner)
+namespace
 {
-    Stop();
+    constexpr int32 TourSampleRate = 48000;
+    constexpr int32 TourFrameBytes = 4;
+    constexpr int32 TourSeconds = 169;
+    constexpr int32 TourFrames = TourSampleRate * TourSeconds;
+    constexpr int32 TourPCMBytes = TourFrames * TourFrameBytes;
+    constexpr int32 TourBlockBytes = 32 * 1024;
+}
+
+bool FPearlAudio::FTrack::Load(bool Chinese)
+{
+    if (File.IsValid()) return true;
+    const FString Path = FPaths::ProjectContentDir() /
+        (Chinese ? TEXT("Pearl/Data/Tour.zh.wav") : TEXT("Pearl/Data/Tour.wav"));
+    TArray<uint8> Bytes;
+    FWaveModInfo Info;
+    if (!FFileHelper::LoadFileToArray(Bytes, *Path) || Bytes.Num() < TourPCMBytes + 44 ||
+        !Info.ReadWaveInfo(Bytes.GetData(), Bytes.Num()) ||
+        *Info.pFormatTag != FWaveModInfo::WAVE_INFO_FORMAT_PCM ||
+        *Info.pSamplesPerSec != TourSampleRate || *Info.pChannels != 2 ||
+        *Info.pBitsPerSample != 16 || *Info.pBlockAlign != TourFrameBytes ||
+        Info.SampleDataSize != TourPCMBytes || !Info.SampleDataStart ||
+        Info.SampleDataStart < Bytes.GetData() ||
+        Info.SampleDataStart > Bytes.GetData() + (Bytes.Num() - TourPCMBytes))
+    {
+        UE_LOG(LogTemp, Warning, TEXT("Tour audio unavailable. Expected %d s stereo 48 kHz PCM16 WAV at %s"),
+            TourSeconds, *Path);
+        return false;
+    }
+    DataOffset = int32(Info.SampleDataStart - Bytes.GetData());
+    File = MakeShared<TArray<uint8>, ESPMode::ThreadSafe>(MoveTemp(Bytes));
+    return true;
+}
+
+bool FPearlAudio::Start(APlayerController* Owner, bool Chinese, double Seconds)
+{
     const TCHAR* Args = FCommandLine::Get();
-    if (!IsValid(Owner) || !Owner->IsLocalController() ||
+    if (!IsValid(Owner) || !Owner->IsLocalController() || !FMath::IsFinite(Seconds) ||
+        Seconds < 0. || Seconds >= TourSeconds ||
         FParse::Param(Args, TEXT("PearlFilm")) || FParse::Param(Args, TEXT("PearlProof")) ||
         FParse::Param(Args, TEXT("RenderOffscreen")) || FParse::Param(Args, TEXT("NoSound")))
     {
-        return;
+        return false;
     }
 
-    const FString Path = FPaths::ProjectContentDir() / TEXT("Pearl/Data/Tour.wav");
-    TArray<uint8> File;
-    FWaveModInfo Info;
-    if (!FFileHelper::LoadFileToArray(File, *Path) || File.Num() < 44 ||
-        !Info.ReadWaveInfo(File.GetData(), File.Num()) ||
-        *Info.pFormatTag != FWaveModInfo::WAVE_INFO_FORMAT_PCM ||
-        *Info.pSamplesPerSec != 48000 || *Info.pChannels != 2 ||
-        *Info.pBitsPerSample != 16 || *Info.pBlockAlign != 4 ||
-        !Info.SampleDataSize || Info.SampleDataSize % 4 != 0 ||
-        Info.SampleDataEnd > File.GetData() + File.Num())
-    {
-        UE_LOG(LogTemp, Warning, TEXT("Tour audio unavailable. Expected a stereo 48 kHz PCM16 WAV at %s"), *Path);
-        return;
-    }
+    FTrack& Track = Tracks[Chinese ? 1 : 0];
+    if (!Track.Load(Chinese)) return false;
 
+    // Warm the other language once before the first frame. The active tour
+    // can switch immediately even when the original files are on a slow disk.
+    if (!Component.IsValid()) Tracks[Chinese ? 0 : 1].Load(!Chinese);
+
+    const int32 FirstFrame = FMath::Min(TourFrames - 1, FMath::RoundToInt32(Seconds * TourSampleRate));
+    const int32 StartByte = Track.DataOffset + FirstFrame * TourFrameBytes;
+    const int32 EndByte = Track.DataOffset + TourPCMBytes;
     USoundWaveProcedural* Wave = NewObject<USoundWaveProcedural>();
-    Wave->NumChannels = *Info.pChannels;
-    Wave->SetSampleRate(*Info.pSamplesPerSec);
-    const uint32 Frames = Info.SampleDataSize / *Info.pBlockAlign;
-    Wave->SetNumFrames(Frames);
-    Wave->Duration = float(Frames) / *Info.pSamplesPerSec;
+    Wave->NumChannels = 2;
+    Wave->SetSampleRate(TourSampleRate);
+    Wave->SetNumFrames(TourFrames - FirstFrame);
+    Wave->Duration = float(TourFrames - FirstFrame) / TourSampleRate;
     Wave->bLooping = false;
 
-    // Feed small, frame-aligned blocks. Queueing the entire file at once
-    // makes the procedural FIFO shift megabytes on every mixer callback.
-    // Pin the file for just one callback so repeated Stop/Start cycles release
-    // the full mix immediately, without waiting for UObject garbage collection.
-    const int32 StartByte = int32(Info.SampleDataStart - File.GetData());
-    const int32 EndByte = StartByte + int32(Info.SampleDataSize);
-    Samples = MakeShared<TArray<uint8>, ESPMode::ThreadSafe>(MoveTemp(File));
-    const TWeakPtr<const TArray<uint8>, ESPMode::ThreadSafe> Source = Samples;
+    // Seek in the PCM itself. Procedural playback always starts at FIFO
+    // byte zero. Prime one block and give each stream its own mixer cursor.
+    const int32 Prime = FMath::Min(TourBlockBytes, EndByte - StartByte);
+    Wave->QueueAudio(Track.File->GetData() + StartByte, Prime);
+    const TWeakPtr<const TArray<uint8>, ESPMode::ThreadSafe> Source = Track.File;
     Wave->OnSoundWaveProceduralUnderflow.BindLambda(
-        [Source, Offset = StartByte, EndByte](USoundWaveProcedural* Stream, int32) mutable
+        [Source, Offset = StartByte + Prime, EndByte](USoundWaveProcedural* Stream, int32) mutable
         {
             const auto Data = Source.Pin();
-            const int32 Bytes = FMath::Min(32 * 1024, EndByte - Offset);
+            const int32 Bytes = FMath::Min(TourBlockBytes, EndByte - Offset);
             if (Data && Bytes > 0)
             {
                 Stream->QueueAudio(Data->GetData() + Offset, Bytes);
@@ -63,17 +89,22 @@ void FPearlAudio::Start(APlayerController* Owner)
             }
         });
 
-    if (UAudioComponent* Player = UGameplayStatics::CreateSound2D(Owner, Wave))
+    UAudioComponent* Player = UGameplayStatics::CreateSound2D(Owner, Wave);
+    if (!Player) return false;
+    UAudioComponent* Previous = Component.Get();
+    Player->bStopWhenOwnerDestroyed = true;
+    Player->SetPaused(Previous && Previous->GetPlayState() == EAudioComponentPlayState::Paused);
+    Player->Play();
+    if (!Player->IsActive())
     {
-        Player->bStopWhenOwnerDestroyed = true;
-        Component = Player;
-        Player->Play();
-        UE_LOG(LogTemp, Display, TEXT("PEARL tour mix started (%.2f seconds)"), Wave->Duration);
+        Player->DestroyComponent();
+        return false;
     }
-    else
-    {
-        Samples.Reset();
-    }
+    Component = Player;
+    if (Previous) Previous->Stop();
+    UE_LOG(LogTemp, Display, TEXT("PEARL tour mix started (%s, frame %d, %.2f seconds remaining)"),
+        Chinese ? TEXT("zh") : TEXT("en"), FirstFrame, Wave->Duration);
+    return true;
 }
 
 void FPearlAudio::Stop()
@@ -85,7 +116,7 @@ void FPearlAudio::Stop()
         Player->Stop();
     }
     Component.Reset();
-    Samples.Reset();
+    for (FTrack& Track : Tracks) Track.File.Reset();
 }
 
 void FPearlAudio::Pause(bool bPaused)

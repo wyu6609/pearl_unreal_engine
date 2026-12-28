@@ -5,6 +5,7 @@ param(
     [string]$FFmpeg = 'ffmpeg',
     [switch]$Proof,
     [switch]$TourCheck,
+    [switch]$Cantonese,
     [switch]$Demo,
     [switch]$SkipBuild,
     [int]$Warmup = 150
@@ -30,7 +31,8 @@ if ($Demo) {
     $mode = @('-PearlFilm','-PearlDemo')
     $prefix = 'Demo'
 }
-$count = if ($Proof) { 25 } elseif ($TourCheck) { 26 } elseif ($Demo) { 384 } else { 3576 }
+if ($Cantonese) { $mode += '-Cantonese' }
+$count = if ($Proof) { 35 } elseif ($TourCheck) { 31 } elseif ($Demo) { 384 } else { 4056 }
 $frames = Join-Path $root 'Saved\Captures'
 $start = Get-Date
 & $editor "$root\Pearl.uproject" -game -windowed -ResX=1920 -ResY=1080 -ForceRes -unattended -NoLiveCoding -nop4 -nosplash -nosound -RenderOffscreen -NoScreenMessages '-ExecCmds=r.ScreenPercentage 110' '-ini:EditorPerProjectUserSettings:[/Script/ModelContextProtocol.ModelContextProtocolSettings]:bAutoStartServer=False' @mode "-Warmup=$Warmup" -stdout
@@ -53,6 +55,6 @@ if ($Demo) {
     return
 }
 $output = Join-Path $root 'Saved\Pearl.mp4'
-& $FFmpeg -hide_banner -loglevel error -y -framerate 24 -start_number 0 -i "$frames\Film%04d.jpg" -i "$root\Content\Pearl\Data\Tour.wav" -i "$root\Docs\Toyota-RAV4-XA50.srt" -f ffmetadata -i "$root\Tools\Chapters.ffmeta" -map 0:v:0 -map 1:a:0 -map 2:s:0 -map_chapters 3 -map_metadata 3 -c:s mov_text -metadata:s:s:0 language=eng -disposition:s:0 0 -t 149 -vf 'fade=t=in:st=0:d=0.42,fade=t=out:st=148.42:d=0.58' -c:a aac -b:a 256k -c:v libx264 -crf 19 -maxrate 4850k -bufsize 9700k -pix_fmt yuv420p -preset medium -movflags '+faststart' $output
+& $FFmpeg -hide_banner -loglevel error -y -framerate 24 -start_number 0 -i "$frames\Film%04d.jpg" -i "$root\Content\Pearl\Data\Tour.wav" -i "$root\Docs\Toyota-RAV4-XA50.srt" -f ffmetadata -i "$root\Tools\Chapters.ffmeta" -i "$root\Content\Pearl\Data\Tour.zh.wav" -i "$root\Docs\Toyota-RAV4-XA50.zh-Hans.srt" -map 0:v:0 -map 1:a:0 -map 4:a:0 -map 2:s:0 -map 5:s:0 -map_chapters 3 -map_metadata 3 -c:s mov_text -metadata:s:a:0 language=eng -metadata:s:a:0 'handler_name=English' -metadata:s:a:1 language=yue -metadata:s:a:1 'handler_name=Cantonese' -metadata:s:s:0 language=eng -metadata:s:s:0 'handler_name=English' -metadata:s:s:1 language=zho -metadata:s:s:1 'handler_name=Simplified Chinese' -disposition:a:0 default -disposition:a:1 0 -disposition:s:0 0 -disposition:s:1 0 -t 169 -vf 'fade=t=in:st=0:d=0.42,fade=t=out:st=168.42:d=0.58' -c:a aac -b:a 256k -c:v libx264 -crf 19 -maxrate 3830k -bufsize 7660k -pix_fmt yuv420p -preset medium -movflags '+faststart' $output
 if ($LASTEXITCODE) { throw "FFmpeg exited with code $LASTEXITCODE" }
 Write-Host "Movie saved at $output"

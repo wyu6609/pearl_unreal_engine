@@ -10,12 +10,20 @@ class UAudioComponent;
 class FPearlAudio
 {
 public:
-    void Start(APlayerController* Owner);
+    // Seek in the shared film timeline. A failed switch leaves playback alone.
+    bool Start(APlayerController* Owner, bool Chinese = false, double Seconds = 0.);
     void Stop();
     void Pause(bool bPaused);
     bool IsPlaying() const;
 
 private:
+    struct FTrack
+    {
+        TSharedPtr<const TArray<uint8>, ESPMode::ThreadSafe> File;
+        int32 DataOffset = 0;
+        bool Load(bool Chinese);
+    };
+
     TWeakObjectPtr<UAudioComponent> Component;
-    TSharedPtr<const TArray<uint8>, ESPMode::ThreadSafe> Samples;
+    FTrack Tracks[2];
 };

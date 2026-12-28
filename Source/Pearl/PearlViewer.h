@@ -16,6 +16,15 @@ public:
     APearlGameMode();
 };
 
+// Non-view controls sit outside the contiguous range of component indices.
+enum EPearlAction : int32
+{
+    ToggleSection = 100, TogglePlayback, ToggleHUD, ToggleTour, ResetCamera, ToggleOrbit,
+    AssembleCar, ExplodeCar, CycleAccelerator, UseEnglish, UseCantonese, ToggleSubtitles
+};
+
+struct FPearlCue { double Begin,End; FString Text; };
+
 struct FPearlButton { FBox2D Rect; int32 Action; };
 
 UCLASS()
@@ -33,9 +42,14 @@ public:
     void Capture();
     void StopTour();
     FPearlAudio Audio;
+    TArray<FPearlCue> Captions[2];
+    bool Chinese=false, Subtitles=true, SwitchCheck=false;
+    int32 SwitchStep=0;
     FPearlScene Scene;
     TArray<FPearlButton> Buttons;
-    FBox2D Scrub;
+    FBox2D Scrub, PedalRail;
+    bool DragPedal=false, CyclePedal=true;
+    double Accelerator=0., PedalTime=0.;
     FVector2D Mouse, LastMouse;
     bool Ready=false, Paused=false, Cutaway=false, Clean=false, Touring=false;
     bool Orbit=false, Scrubbing=false, AutoOrbit=false;

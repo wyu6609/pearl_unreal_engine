@@ -18,6 +18,12 @@ struct FPearlView
 };
 const TArray<FPearlView>& PearlViews();
 
+// Keep the documentary's original view indices stable.
+inline constexpr int32 AcceleratorView = 20;
+inline constexpr int32 PedalBoxView = 21;
+inline constexpr int32 FuelView = 22;
+inline constexpr int32 WiperView = 23;
+
 struct FPearlPiece
 {
     UProceduralMeshComponent* Mesh = nullptr;
@@ -38,7 +44,7 @@ struct FPearlScene
     bool Load(UWorld* World);
     void Studio();
     void Select(int32 Index, bool Cutaway);
-    void Pose(double Spread, double Crank, double Road, double Clock, PearlMotion::EDrive Mode);
+    void Pose(double Spread, double Crank, double Road, double Clock, PearlMotion::EDrive Mode, double Accelerator);
     void Frame(double Yaw, double Pitch, double Zoom, double Aspect, bool WithMenu);
     int32 View = 0;
     FVector Shift = FVector::ZeroVector;

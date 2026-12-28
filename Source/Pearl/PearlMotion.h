@@ -11,10 +11,14 @@ namespace PearlMotion
     bool IsCutaway(const FString& Id, const FString& Name);
     bool IsMoving(const FString& Id, const FString& Name);
 
+    // Illustrative dual-channel accelerator sensor output, in volts.
+    double PedalVoltage(double Travel, bool Secondary);
+
     // Angles are radians. DriveAngle is measured at the road wheel,
-    // SteeringAngle at the handwheel. Brake is normalized pedal travel.
+    // SteeringAngle at the handwheel. Brake and Accelerator are normalized travel.
     // CenterMeters is in Pearl Garage coordinates. The output acts on UE vertices
     // in centimetres before adding the part's separate explosion displacement.
     FTransform Evaluate(const FString& Id, const FString& Name, const FVector& CenterMeters,
-        double CrankAngle, double DriveAngle, double Spread, double SteeringAngle = 0., double Brake = 0.);
+        double CrankAngle, double DriveAngle, double Spread, double SteeringAngle = 0., double Brake = 0.,
+        double Accelerator = 0.);
 }

@@ -23,7 +23,7 @@ test('Original Pearl has complete inspection groups and no alternate equipment',
   for (const id of ['engine', 'powerSplit', 'MG1', 'MG2', 'rear', 'inverter', 'battery', 'cables',
     'suspension', 'strut', 'rearShock', 'rearSpring', 'rearAxle', 'rearFrame', 'rearLinks',
     'steering', 'cooling', 'manifold', 'wheels', 'brakes', 'brakeControl', 'lampLeft', 'lampRight', 'moonroof',
-    'wiring', 'roofWiring'])
+    'wiring', 'roofWiring', 'accelerator', 'hybridControl', 'cabin', 'washers', 'fuel'])
     assert(groups.has(id), id)
   assert(![...groups].some(id => /^(trail|sport|tow|rack|inner|outer|tent|roofkit)/.test(id)))
   const cells = new Set(sections.filter(s => s.id === 'battery' && /^Li-ion cell C\d{3}$/.test(s.name)).map(s => s.name))
@@ -143,6 +143,113 @@ test('Steering and engine detail groups have named components for inspection and
   parts('cooling', 'Radiator fan blade', 7)
   for (const name of ['Engine radiator core', 'A/C condenser core', 'Upper radiator hose', 'Lower radiator hose'])
     parts('cooling', name, 1)
+})
+
+test('XA50 heel mount and A65 circuits are separate from the brake and terminate at A29', () => {
+  const check = (name,n=1) => parts('accelerator',name,n)
+  check('Base bolt head',2)
+  check('Heel cover claw',4)
+  check('Sensor nut',3)
+  check('Hall sensor VPA')
+  check('Hall sensor VPA2')
+  const pedal = bounds(check('Tread rubber'),0)
+  const pad = bounds(parts('brakeControl','Brake pedal pad',2),0)
+  assert(pedal.max[2] < pad.min[2] && pedal.min[1] < pad.min[1])
+  const heel = bounds(check('Heel hinge'),0)
+  const pin = bounds(check('Rocker spindle'),0)
+  const tip = bounds(check('Rocker follower'),0)
+  const mounts = [[heel,-650,454],[pin,-828,716],[tip,-734.203846,558.185951]]
+  for (const [box,x,y] of mounts) for (const [axis,mm] of [x,y].entries())
+    assert(Math.abs((box.min[axis]+box.max[axis])*500-mm)<.001)
+  const circuits = [['VCP2',26],['EPA2',25],['VPA2',38],['VCPA',24],['EPA',37],['VPA',36]]
+  for(const [i,[signal,p]] of circuits.entries()){
+    check('A65 pin '+(i+1))
+    const wire = check('A65 '+signal)
+    const loom = parts('hybridControl','Accelerator loom '+signal+' to A29-'+p,1)
+    assert.deepEqual(wire[0].offset,loom[0].offset)
+    assert.deepEqual(wire[0].color,loom[0].color)
+    assert(Math.abs(bounds(wire,0).max[1]-bounds(loom,0).min[1])<.00001)
+    parts('hybridControl','A29 terminal '+p,1)
+  }
+  for (const plug of ['A29','A30','A31']) {
+    // Two latch rails, nose and plug body must move as a single connector.
+    const pieces=parts('hybridControl','Hybrid ECU connector '+plug,4)
+    for(const range of pieces) assert.deepEqual(range.offset,pieces[0].offset)
+  }
+})
+
+test('Steering has one rigid wheel, two crosses and four gear mounts', () => {
+  const rim = parts('shell','Steering wheel',46)
+  for(const range of rim) assert.deepEqual(range.offset,rim[0].offset)
+  const check = (name,n=1)=>parts('steering',name,n)
+  for (const label of ['Upper cross centre','Lower cross centre','Intermediate inner shaft',
+    'Intermediate sliding sleeve','Column bolt clamp','Rack shell heat insulator 45319']) check(label)
+  check('Steering intermediate shaft',0)
+  check('Column seal mounting bolt',3)
+  for (const label of ['Rack lower mounting bolt','Rack upper flange washer','Rack upper locknut']) check(label,4)
+  for (const label of ['Column mounting nut','Rack shell shield screw','Rack boot band 45535D',
+    'Rack end spring clip 45535B','Tie joint cotter pin','Tie joint castle nut 45046A']) check(label,2)
+  for(const boot of check('Steering rack boot fold',2)){
+    const {min,max}=bounds([boot],0)
+    const [a,b]=[Math.abs(min[2]),Math.abs(max[2])].sort((x,y)=>x-y)
+    assert(Math.abs(a-.336)<1e-6 && Math.abs(b-.446)<1e-6)
+  }
+})
+
+test('Engine coolant has a separate pump, thermostat and heater shutoff valve', () => {
+  const check = (name,n=1)=>parts('cooling',name,n)
+  check('Water pump block mounting bolt',4)
+  check('Water pump C23 terminal',6)
+  check('Thermostat mounting bolt',2)
+  check('Flow shutting valve')
+  check('Water bypass hose No. 7')
+  const [core] = check('Cabin heater core')
+  const headers = check('Cabin heater header',2)
+  for (const direction of ['inlet','return']) {
+    const [pipe] = check('Cabin heater ' + direction + ' pipe')
+    assert.deepEqual(pipe.offset, core.offset)
+    const route = bounds([pipe],0)
+    assert(route.min[0] < -1.25)
+    assert(headers.some(header => {
+      const b = bounds([header],0)
+      return b.min.every((value,i) => value <= route.max[i] && b.max[i] >= route.min[i])
+    }))
+  }
+  check('Cabin heater hose clip',2)
+  const rotor = check('Water pump rotor shaft')[0]
+  for(const blade of check('Water pump rotor swept vane',7)) assert.deepEqual(blade.offset,rotor.offset)
+  const {min,max}=bounds([rotor],0)
+  assert(Math.abs(min[0]+max[0]+3.514)<1e-5 && Math.abs(min[1]+max[1]-1.266)<1e-5)
+})
+
+test('Cabin has a two-port rear console, center belt, and roof lamp above the bench', () => {
+  parts('shell', 'Front pillar restraint', 26)
+  parts('shell', 'Center console rear', 27)
+  const ports = parts('cabin', 'Rear USB-C charging port', 2)
+  const [lamp] = parts('cabin', 'Rear dome lamp lens', 1)
+  const [belt] = parts('cabin', 'Rear center shoulder belt', 1)
+  const [guide] = parts('cabin', 'Center belt shoulder guide', 1)
+  assert.deepEqual(belt.offset, guide.offset)
+  const lower = bounds(ports,0), middle = bounds([belt],0), top = bounds([lamp],0)
+  assert(lower.min[2] < 0 && lower.max[2] > 0)
+  assert(lower.max[0] < middle.min[0] && middle.max[1] < top.min[1])
+  assert(top.min[1] > 1.6 && top.max[1] < 1.62)
+  assert(Math.abs(belt.offset[1] - 1.25296) < .001)
+  assert(lamp.offset[1] > belt.offset[1])
+})
+
+test('Both D-4S injector sets line up with the four cylinder centers', () => {
+  const ports = parts('manifold', 'Port injector', 4)
+  const direct = parts('fuel', 'Direct injector', 4)
+  for (const group of [ports,direct]) {
+    const positions = group.map(part => {
+      const b = bounds([part],0)
+      return Math.round((b.max[2]+b.min[2])*500)
+    })
+    assert.deepEqual(positions.sort((a,b) => a-b),[-295,-195,-95,5])
+  }
+  for (const name of ['High pressure fuel pump','High pressure fuel pipe','Direct injection rail',
+    'Direct rail pressure sensor','Low pressure fuel feed','Port rail supply branch']) parts('fuel', name, 1)
 })
 
 test('Brake control has two circuits and four separate corner connections', () => {

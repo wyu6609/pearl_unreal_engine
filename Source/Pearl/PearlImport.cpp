@@ -79,14 +79,27 @@ bool FPearlScene::Load(UWorld* World)
         if (Id == TEXT("shell"))
         {
             static const TSet<FString> Interior = {
-                TEXT("Dashboard and console"),TEXT("Front seat"),TEXT("Rear seat"),TEXT("Analog dials"),
+                TEXT("Dashboard and console"),TEXT("Front seat"),TEXT("Front pillar restraint"),TEXT("Analog dials"),
                 TEXT("Multi-information display"),TEXT("Hybrid system ready"),TEXT("Parking brake"),
                 TEXT("Speedometer needle"),TEXT("Fuel needle"),TEXT("Coolant needle"),TEXT("Hybrid power needle"),
                 TEXT("Infotainment"),TEXT("Navigation key"),TEXT("Interior trim"),TEXT("A-pillar trim"),
                 TEXT("Rear quarter trim"),TEXT("Cargo area trim"),TEXT("Cargo side trim")};
             if (Name==TEXT("Steering wheel")) Id=TEXT("steering");
+            else if (Name==TEXT("Rear seat") || Name==TEXT("Center console rear")) Id=TEXT("rearSeat");
             else if (Interior.Contains(Name)) Id=TEXT("cabin");
         }
+        else if (Id==TEXT("cabin")) Id=(Name.StartsWith(TEXT("Rear dome ")) || Name.StartsWith(TEXT("Dome ")))
+            ? TEXT("roofLamp") : TEXT("rearTrim");
+        else if (Id==TEXT("cooling") && Name.StartsWith(TEXT("Cabin heater "))) Id=TEXT("heater");
+        else if (Id==TEXT("manifold") &&
+            (Name==TEXT("Port injector") || Name==TEXT("Injector seal") || Name==TEXT("Injector plug") ||
+             Name==TEXT("Fuel rail") || Name==TEXT("Rail union"))) Id=TEXT("fuel");
+        else if (Id==TEXT("bay") && Name.StartsWith(TEXT("Washer filler "))) Id=TEXT("washers");
+        else if (Id==TEXT("liftgate") && (Name.StartsWith(TEXT("Wiper ")) || Name==TEXT("Rear wiper arm and blade")))
+            Id=TEXT("washers");
+        if (Id==TEXT("washers") && (Name.StartsWith(TEXT("Front wiper ")) ||
+            Name.StartsWith(TEXT("Driver wiper ")) || Name.StartsWith(TEXT("Passenger wiper "))))
+            Id=TEXT("frontWipers");
         // Keep the pedal and booster separate from the four long pipe runs.
         if (Id == TEXT("brakeControl") && (Name.Contains(TEXT("brake tube")) ||
             Name.Contains(TEXT("flex hose")) || Name.Contains(TEXT("speed lead")) ||

@@ -20,8 +20,36 @@ namespace
         const double X=FMath::Clamp(T,0.,1.);
         return X*X*X*(10.+X*(6.*X-15.));
     }
+    void ReadCaptions(bool Chinese,TArray<FPearlCue>& Out)
+    {
+        const FString File=FPaths::ProjectContentDir()/(Chinese?TEXT("Pearl/Data/Tour.zh.srt"):TEXT("Pearl/Data/Tour.srt"));
+        FString Input;
+        if(!FFileHelper::LoadFileToString(Input,*File))
+        {
+            UE_LOG(LogTemp, Warning, TEXT("PEARL captions unavailable: %s"), *File);
+            return;
+        }
+        Input.ReplaceInline(TEXT("\r"),TEXT(""));
+        TArray<FString> Blocks;
+        Input.ParseIntoArray(Blocks,TEXT("\n\n"),true);
+        auto Timecode=[](const FString& Stamp)
+        {
+            return FCString::Atoi(*Stamp)*3600.+FCString::Atoi(*Stamp.Mid(3))*60.
+                +FCString::Atoi(*Stamp.Mid(6))+FCString::Atoi(*Stamp.Mid(9))*.001;
+        };
+        for(const auto& Block:Blocks)
+        {
+            TArray<FString> Lines;
+            Block.ParseIntoArrayLines(Lines,true);
+            if(Lines.Num()<3 || Lines[1].Len()!=29 || Lines[1].Mid(12,5)!=TEXT(" --> ")) continue;
+            FPearlCue Cue{Timecode(Lines[1]),Timecode(Lines[1].Mid(17)),Lines[2]};
+            for(int32 I=3; I<Lines.Num(); ++I) Cue.Text+=TEXT(" ")+Lines[I];
+            if(Cue.End>Cue.Begin && Cue.End<=169.) Out.Add(MoveTemp(Cue));
+        }
+        UE_LOG(LogTemp,Display,TEXT("PEARL %s captions %d"),Chinese?TEXT("zh"):TEXT("en"),Out.Num());
+    }
     constexpr int32 FPS=24;
-    constexpr int32 Duration=149;
+    constexpr int32 Duration=169;
     constexpr int32 DemoDuration=16;
 }
 
@@ -53,13 +81,17 @@ void APearlController::BeginPlay()
     }
     bShowMouseCursor=!(Film || Proof);
     SetInputMode(FInputModeGameAndUI().SetHideCursorDuringCapture(false).SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock));
-    Select(0);
-    StartTour=FParse::Param(FCommandLine::Get(),TEXT("Documentary"));
+    Select(!Film && !Proof && FParse::Param(FCommandLine::Get(),TEXT("Accelerator")) ? AcceleratorView : 0);
+    ReadCaptions(false,Captions[0]);
+    ReadCaptions(true,Captions[1]);
+    Chinese=FParse::Param(FCommandLine::Get(),TEXT("Cantonese"));
+    SwitchCheck=FParse::Param(FCommandLine::Get(),TEXT("PearlLanguageCheck"));
+    StartTour=SwitchCheck || FParse::Param(FCommandLine::Get(),TEXT("Documentary"));
     TourCheck=FParse::Param(FCommandLine::Get(),TEXT("TourCheck"));
     Demo=Film && FParse::Param(FCommandLine::Get(),TEXT("PearlDemo"));
     Clean=Demo;
     Touring=Film;
-    if (Proof || Film)
+    if (Proof || Film || SwitchCheck)
     {
         IFileManager::Get().MakeDirectory(*(FPaths::ProjectSavedDir()/TEXT("Captures")),true);
         GEngine->bEnableOnScreenDebugMessages=false;
@@ -91,6 +123,8 @@ void APearlController::Select(int32 Index, bool Reveal)
     Yaw=V.Yaw; Pitch=V.Elevation; Zoom=1.;
     // A manual selection always cancels any pending separation, even on reselect.
     Spread=Goal=From=0.;
+    PedalTime=Accelerator=0.;
+    DragPedal=false; CyclePedal=true;
     Progress=1.; StartDelay=0;
 }
 
@@ -104,46 +138,82 @@ void APearlController::StopTour()
 
 void APearlController::Act(int32 Action)
 {
-    if(Action==24){ Paused=!Paused; if(Touring) Audio.Pause(Paused); return; }
-    if(Action==25){ Clean=!Clean; return; }
-    if(Action==26)
+    if(Action==TogglePlayback){ Paused=!Paused; if(Touring) Audio.Pause(Paused); return; }
+    if(Action==ToggleHUD){ Clean=!Clean; return; }
+    if(Action==UseEnglish || Action==UseCantonese)
+    {
+        const bool NextChinese=Action==UseCantonese;
+        if(Chinese!=NextChinese && (!Touring || Audio.Start(this,NextChinese,TourTime)))
+        {
+            Chinese=NextChinese;
+            if(Paused && Touring) Audio.Pause(true);
+        }
+        return;
+    }
+    if(Action==ToggleSubtitles) { Subtitles=!Subtitles; return; }
+    if(Action==ToggleTour)
     {
         Paused=false; AutoOrbit=false;
         if(Touring) { StopTour(); Select(0); }
-        else { Select(0); Touring=true; TourTime=0; Audio.Start(this); }
+        else { Select(0); Touring=true; TourTime=0; Audio.Start(this,Chinese); }
         return;
     }
     StopTour();
     if(PearlViews().IsValidIndex(Action)) Select(Action);
-    if(Action==23 && (Scene.View==0 || PearlViews()[Scene.View].HasCutaway))
+    if(Action==ToggleSection && (Scene.View==0 || PearlViews()[Scene.View].HasCutaway))
     {
         Cutaway=!Cutaway;
         if(Scene.View==0) { StartDelay=0.; Progress=1.; }
         Scene.Select(Scene.View,Cutaway);
+        if(Scene.View==17 || Scene.View==WiperView)
+        {
+            Zoom=1.;
+            Yaw=Cutaway?(Scene.View==17?-64.:-18.):PearlViews()[Scene.View].Yaw;
+            Pitch=Cutaway?(Scene.View==17?12.:25.):PearlViews()[Scene.View].Elevation;
+        }
+        if(Scene.View==18)
+        {
+            Zoom=1.;
+            Yaw=Cutaway?-36.:PearlViews()[18].Yaw;
+            Pitch=Cutaway?19.:PearlViews()[18].Elevation;
+        }
     }
-    if(Action==27) { Select(Scene.View); AutoOrbit=false; }
-    if(Action==28) AutoOrbit=!AutoOrbit;
-    if(Action==29 || Action==30)
+    if(Action==ResetCamera) { Select(Scene.View); AutoOrbit=false; }
+    if(Action==ToggleOrbit) AutoOrbit=!AutoOrbit;
+    if(Action==CycleAccelerator && (Scene.View==AcceleratorView || Scene.View==PedalBoxView))
     {
-        From=Spread; Goal=Action==29?0.:1.;
+        CyclePedal=!CyclePedal;
+        if(CyclePedal)
+        {
+            // Resume at the matching point of the press, even after a manual drag.
+            PedalTime=FMath::Acos(1.-2.*Accelerator)*2./UE_DOUBLE_PI;
+            Paused=false;
+        }
+    }
+    if(Action==AssembleCar || Action==ExplodeCar)
+    {
+        From=Spread; Goal=Action==AssembleCar?0.:1.;
         Progress=0; StartDelay=0; Paused=false;
     }
 }
 
 void APearlController::Manual(double Dt)
 {
-    if(StartTour) { StartTour=false; Act(26); }
+    if(StartTour) { StartTour=false; Act(ToggleTour); }
     LastMouse=Mouse;
     const bool HasMouse=GetMousePosition(Mouse.X,Mouse.Y);
     auto Tap=[this](FKey K){return WasInputKeyJustPressed(K);};
-    if(Tap(EKeys::SpaceBar)) Act(24);
-    if(Tap(EKeys::H)) Act(25);
-    if(Tap(EKeys::T)) Act(26);
-    if(Tap(EKeys::C)) Act(23);
-    if(Tap(EKeys::Home) || Tap(EKeys::R)) Act(27);
-    if(Tap(EKeys::O)) Act(28);
-    if(Tap(EKeys::A)) Act(29);
-    if(Tap(EKeys::E)) Act(30);
+    if(Tap(EKeys::L)) Act(Chinese?UseEnglish:UseCantonese);
+    if(Tap(EKeys::S)) Act(ToggleSubtitles);
+    if(Tap(EKeys::SpaceBar)) Act(TogglePlayback);
+    if(Tap(EKeys::H)) Act(ToggleHUD);
+    if(Tap(EKeys::T)) Act(ToggleTour);
+    if(Tap(EKeys::C)) Act(ToggleSection);
+    if(Tap(EKeys::Home) || Tap(EKeys::R)) Act(ResetCamera);
+    if(Tap(EKeys::O)) Act(ToggleOrbit);
+    if(!Touring && Tap(EKeys::P) && (Scene.View==AcceleratorView || Scene.View==PedalBoxView)) Act(CycleAccelerator);
+    if(Tap(EKeys::A)) Act(AssembleCar);
+    if(Tap(EKeys::E)) Act(ExplodeCar);
     if(Tap(EKeys::Right) || Tap(EKeys::Down)) Act((Scene.View+1)%PearlViews().Num());
     if(Tap(EKeys::Left) || Tap(EKeys::Up)) Act((Scene.View+PearlViews().Num()-1)%PearlViews().Num());
     if(Tap(EKeys::Escape)) { ConsoleCommand(TEXT("quit")); return; }
@@ -152,7 +222,9 @@ void APearlController::Manual(double Dt)
         int32 Action=INDEX_NONE;
         if(!Clean) for(const auto& B : Buttons) if(B.Rect.IsInside(Mouse)) { Action=B.Action; break; }
         Scrubbing=!Clean && !Touring && Scrub.IsInside(Mouse);
-        Orbit=Action<0 && !Scrubbing;
+        DragPedal=!Clean && !Touring && (Scene.View==AcceleratorView || Scene.View==PedalBoxView)
+            && PedalRail.IsInside(Mouse);
+        Orbit=Action<0 && !Scrubbing && !DragPedal;
         if(Action>=0) Act(Action);
         if(Orbit || Scrubbing) StopTour();
         LastMouse=Mouse;
@@ -168,8 +240,13 @@ void APearlController::Manual(double Dt)
         StartDelay=0; Progress=1.;
         Spread=Goal=FMath::Clamp((Mouse.X-Scrub.Min.X)/Scrub.GetSize().X,0.,1.);
     }
+    if(HasMouse && DragPedal)
+    {
+        CyclePedal=false;
+        Accelerator=FMath::Clamp((Mouse.X-PedalRail.Min.X)/PedalRail.GetSize().X,0.,1.);
+    }
     // A complete tap can arrive in one input frame. Consume its position first.
-    if(!IsInputKeyDown(EKeys::LeftMouseButton)) Orbit=Scrubbing=false;
+    if(!IsInputKeyDown(EKeys::LeftMouseButton)) Orbit=Scrubbing=DragPedal=false;
     if(Tap(EKeys::MouseScrollUp) || Tap(EKeys::MouseScrollDown))
     {
         StopTour();
@@ -184,6 +261,12 @@ void APearlController::Manual(double Dt)
     else
     {
         if(AutoOrbit) Yaw+=Dt*9.;
+        if(CyclePedal && (Scene.View==AcceleratorView || Scene.View==PedalBoxView))
+        {
+            PedalTime=FMath::Fmod(PedalTime+Dt,5.);
+            const double Stroke=PedalTime<2.5 ? PedalTime : 4.5-PedalTime;
+            Accelerator=.5-.5*FMath::Cos(FMath::Clamp(Stroke,0.,2.)*UE_DOUBLE_PI*.5);
+        }
         if(StartDelay>0) StartDelay-=Dt;
         else if(Progress<1)
         {
@@ -214,6 +297,11 @@ void APearlController::Tour(double T)
     else if(T<47.1) Shot(5,-57.-(T-44.)*5.,30.,0.,EV);
     else if(T<51.5) Shot(9,-42.-(T-47.1)*10.,39.,.42*(1.-Ramp((T-47.)/4.)),EV);
     else if(T<57.) Shot(5,-71.-(T-51.5)*3.,34.,0.,EV);
+    else if(T<59.75)
+    {
+        Shot(AcceleratorView,-120.-(T-57.)*9.,14.,0.,Hybrid,true,.97);
+        Accelerator=Ramp((T-57.15)/2.);
+    }
     else if(T<64.) Shot(5,-87.+(T-57.)*3.2,34.+7.*Ramp((T-57.)/6.),0.);
     else if(T<70.) Shot(5,-65.-(T-64.)*4.4,41.+28.*Ramp((T-64.)/5.8),0.);
     else if(T<77.) Shot(10,-44.-(T-70.)*7.,24.,.34*(1.-Ramp((T-70.)/6.)));
@@ -228,14 +316,17 @@ void APearlController::Tour(double T)
     else if(T<127.) Shot(3,-62.-(T-123.)*4.,15.,.64*(1.-Ramp((T-123.)/3.2)),Regen);
     else if(T<130.) Shot(19,-70.-(T-127.)*5.,42.,0.,Regen);
     else if(T<143.5) Shot(5,-87.+(T-130.)*2.1,40.-10.*Ramp((T-130.)/12.),0.,Regen);
-    else Shot(0,-72.+(T-143.5)*6.,22.-10.*Ramp((T-143.5)/4.5),1.-Ramp((T-143.5)/4.4),EV,false);
+    else if(T<149.) Shot(0,-72.+(T-143.5)*6.,22.-10.*Ramp((T-143.5)/4.5),1.-Ramp((T-143.5)/4.4),EV,false);
+    else if(T<154.) Shot(3,-54.+(T-149.)*7.,19.,.31*(1.-Ramp((T-149.)/3.5)),Regen,true,.87);
+    else if(T<159.5) Shot(5,-73.+(T-154.)*4.,32.,0.,Regen,true,.84);
+    else Shot(0,-58.+(T-159.5)*2.8,13.+3.*Ramp((T-159.5)/8.),0.,EV,false,.72);
 }
 
 void APearlController::Capture()
 {
     if(Warmup>0) { --Warmup; return; }
-    static constexpr double Shots[]={1.,9.,16.,21.,26.,33.,41.,45.,49.,54.,61.,68.,74.,79.,84.,91.,97.,104.,110.,115.,120.,125.,128.,137.,146.,148.5};
-    const int32 Count=PearlViews().Num()+5;
+    static constexpr double Shots[]={1.,9.,16.,21.,26.,33.,41.,45.,49.,54.,58.5,61.,68.,74.,79.,84.,91.,97.,104.,110.,115.,120.,125.,128.,137.,146.,148.5,151.,157.,162.,167.};
+    const int32 Count=PearlViews().Num()+11;
     if((Film && FrameIndex>=(TourCheck ? int32(UE_ARRAY_COUNT(Shots)) : FPS*(Demo ? DemoDuration : Duration))) || (Proof && FrameIndex>=Count))
     {
         UE_LOG(LogTemp,Display,TEXT("PEARL finished %d captures"),FrameIndex);
@@ -257,10 +348,16 @@ void APearlController::Capture()
                 }
                 if(FrameIndex==1) Spread=1.;
             }
-            else if(Special==0) { Act(0); Act(23); }
-            else if(Special==1) { Act(4); Act(23); }
-            else if(Special==2) { Act(15); Act(23); }
-            else { Act(16); Act(23); }
+            else if(Special==0) { Act(0); Act(ToggleSection); }
+            else if(Special==1) { Act(4); Act(ToggleSection); }
+            else if(Special==2) { Act(15); Act(ToggleSection); }
+            else if(Special==3) { Act(16); Act(ToggleSection); }
+            else if(Special==4) { Act(AcceleratorView); Act(ToggleSection); Accelerator=1.; }
+            else if(Special==5) { Act(AcceleratorView); Spread=1.; Accelerator=.45; }
+            else if(Special==6) { Act(PedalBoxView); Act(ToggleSection); Accelerator=.6; }
+            else if(Special==7) { Act(18); Act(ToggleSection); }
+            else if(Special==8) { Act(17); Act(ToggleSection); }
+            else { Act(WiperView); Act(ToggleSection); }
         }
         if(++ProofStep<14) return;
         ProofStep=0;
@@ -273,7 +370,7 @@ void APearlController::Capture()
             // Match the camera at both cuts. Each eight-second pass starts
             // and ends fully assembled, with a short hold at full separation.
             const bool Inside=TourTime>=DemoDuration*.5;
-            if(Inside!=Cutaway) Act(23);
+            if(Inside!=Cutaway) Act(ToggleSection);
             const double T=TourTime-(Inside ? DemoDuration*.5 : 0.);
             const double Pan=Ramp((T-.55)/6.9);
             Yaw=-37.-28.*(Inside ? 1.-Pan : Pan);
@@ -299,12 +396,30 @@ void APearlController::PlayerTick(float DeltaSeconds)
     if(H<1 || W<1) return;
     const double Dt=Film?1./FPS:Touring?double(DeltaSeconds):FMath::Min(.067,double(DeltaSeconds));
     if(Film || Proof) Capture(); else Manual(Dt);
+    if(SwitchCheck && Touring && TourTime>.9+SwitchStep*1.35)
+    {
+        if(SwitchStep==0) Act(UseCantonese);
+        else if(SwitchStep==1) { Act(TogglePlayback); Act(UseEnglish); Act(TogglePlayback); }
+        else if(SwitchStep==2) Act(UseCantonese);
+        else
+        {
+            const bool Passed=Chinese && Audio.IsPlaying() && !Captions[0].IsEmpty() && !Captions[1].IsEmpty();
+            UE_LOG(LogTemp,Display,TEXT("PEARL language switch %s"),Passed?TEXT("passed"):TEXT("failed"));
+            FPlatformMisc::RequestExitWithStatus(false,Passed?0:1);
+        }
+        if(SwitchStep<2)
+        {
+            const FString File=FPaths::ProjectSavedDir()/TEXT("Captures")/(Chinese?TEXT("LiveZH.png"):TEXT("LiveEN.png"));
+            FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(File),false,false);
+        }
+        ++SwitchStep;
+    }
     if(!Paused && (!Film || Warmup==0))
     {
         Time+=Dt;
         Road+=Dt*(Drive==EDrive::Regen ? .32 : .48);
         if(Drive==EDrive::Hybrid) Crank+=Dt*3.4;
     }
-    Scene.Pose(Spread,Crank,Road,Time,Drive);
+    Scene.Pose(Spread,Crank,Road,Time,Drive,Accelerator);
     Scene.Frame(Yaw,Pitch,Zoom,double(W)/H,!Clean && !Film && !Touring);
 }

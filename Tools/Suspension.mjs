@@ -3,9 +3,11 @@
 const shafts = new Set(['Splined output shaft', 'Inner tripod housing', 'Retaining ring',
   'Half-shaft', 'Vibration damper', 'CV joint gaiter', 'Gaiter band', 'Shaft clip',
   'Outer CV joint', 'Axle stub'])
-const steering = new Set(['Steering rack', 'Electric steering assist', 'Assist reduction housing',
-  'Cooling fin', 'Inner tie rod', 'Steering rack boot fold', 'Tie rod end',
-  'Outer tie-rod joint', 'Steering intermediate shaft', 'Pinion coupling', 'Steering arm'])
+// Drop each complete source range before slicing the buffers. SteeringDetails
+// rebuilds the castings, bellows, rod ends and column at the original pivots.
+const replacedSteering = new Set(['Steering rack', 'Electric steering assist', 'Assist reduction housing',
+  'Cooling fin', 'Steering rack boot fold', 'Tie rod end',
+  'Outer tie-rod joint', 'Steering intermediate shaft', 'Pinion coupling'])
 const replaced = new Set(['Rear SE coil spring', 'Rubber spring isolator', 'Rear spring seat',
   'Gas damper', 'Damper collar', 'Damper piston rod', 'Dust cover', 'Upper shock mount',
   'Damper bushing', 'Shock retaining nut', 'Lower shock mount'])
@@ -18,7 +20,8 @@ export function prepareSuspension(T, stock) {
     return mesh.userData.ranges.flatMap(r => {
       const rear = r.bounds.min.x > 0
       let id = mesh.name, name = r.name
-      if (steering.has(name)) id = 'steering'
+      if (replacedSteering.has(name)) return []
+      if (name === 'Inner tie rod' || name === 'Steering arm') id = 'steering'
       else if (rear) {
         if (replaced.has(name)) return []
         // Keep the original eyes of the spring link. Its tube is replaced by a pan.

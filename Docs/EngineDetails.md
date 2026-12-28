@@ -2,9 +2,17 @@
 
 ## 2022 Hybrid SE engine connections
 
-In the assembled view, the four exhaust runners leave the cylinder head on the firewall side and meet a shielded collector. The tapered outlet joins the existing downpipe. On the grille side, the intake couplers bridge the head ports and the original intake moulding. The model shows one fuel rail with four port injectors.
+In the assembled view, the four exhaust runners leave the cylinder head on the firewall side and meet a shielded collector. The tapered outlet joins the existing downpipe. On the grille side, the intake couplers bridge the head ports and the original intake moulding. The [D-4S assembly](FuelDetails.md) has a port rail and a direct injection rail. Each supplies four injectors.
 
-The front cooling stack separates into an A/C condenser, an engine radiator, a shroud and one large electric fan. The shorter heat exchanger behind the lower part of this stack belongs to the independent inverter circuit. Follow the two large hoses to the cylinder head and block to distinguish the engine loop.
+### Follow the two coolant circuits
+
+The front stack separates into an A/C condenser, an engine radiator, a shroud and one large electric fan. Trace the lower radiator hose to the two-bolt thermostat inlet and electric water pump beneath the intake. The pump discharges into the cylinder block. The upper hose connects the cylinder head outlet to the radiator. A separate hose assembly carries the heater shutoff valve.
+
+The shorter heat exchanger behind the lower part of the stack belongs to the inverter. Its pump and hoses stay separate from the engine circuit. [EngineCoolant.md](EngineCoolant.md) identifies the fittings, six-contact pump connector, bypass hoses and limits of the reconstruction.
+
+### From pedal to engine
+
+The floor-hinged accelerator turns a bent rod at a dual Hall sensor. Both signals reach the hybrid vehicle control ECU. It can request engine power and motor torque independently, so the engine may remain stopped during light acceleration. [Accelerator.md](Accelerator.md) maps the six wires between the pedal and controller and explains how the drive request reaches the wheels.
 
 ### Japan-built Hybrid SE
 
@@ -14,7 +22,7 @@ The [Japan production manifold catalog](https://www.toyotapartsdeal.com/parts-li
 
 ### What the model approximates
 
-The added parts are original inspection geometry for the non-plug-in hybrid. The exporter uses the Pearl Garage head, intake and downpipe locations as anchors. The runner bends, catalyst and shield profiles, fan blade shape and count, pipe routing and separation distances are illustrative. The fuel rail omits the high-pressure direct-injection circuit. The cooling view omits internal galleries, control valves and refrigerant plumbing. These dimensions do not specify service clearances.
+The added parts are original inspection geometry for the non-plug-in hybrid. The exporter uses the Pearl Garage head, intake and downpipe locations as anchors. The runner bends, catalyst and shield profiles, fan blade shape and count, pipe routing and separation distances are illustrative. The high-pressure pump and its roller illustrate the mechanical connection. The cooling view shows the thermostat, heater shutoff valve and cabin core. Internal block galleries and the complete refrigerant circuit remain outside this assembly. Pump rotation illustrates operation without calculating flow or temperature. These dimensions do not specify service clearances.
 
 ### References
 

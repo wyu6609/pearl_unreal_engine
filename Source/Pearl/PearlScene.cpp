@@ -8,10 +8,10 @@ const TArray<FPearlView>& PearlViews()
 {
     static const TArray<FPearlView> Views {
         {TEXT("Full vehicle"),TEXT("Blizzard Pearl   /   Original Pearl preset"),TEXT("*"),-48,16,false},
-        {TEXT("Body & doors"),TEXT("Outer panels, liftgate and glazing"),TEXT("shell frontLeft frontRight rearLeft rearRight liftgate roofSkin roofRailLeft roofRailRight moonroof leftTrim rightTrim frontBumper rearBumper lampLeft lampRight rearLampLeft rearLampRight"),-58,21,false},
-        {TEXT("Chassis"),TEXT("Structural members and suspension"),TEXT("chassis suspension strut brakes hitch sparePan rearLinks rearFrame rearAxle rearShock rearSpring steering brakeControl brakeLines"),-46,29,false},
+        {TEXT("Body & doors"),TEXT("Outer panels, liftgate and glazing"),TEXT("shell roofLamp washers frontWipers frontLeft frontRight rearLeft rearRight liftgate roofSkin roofRailLeft roofRailRight moonroof leftTrim rightTrim frontBumper rearBumper lampLeft lampRight rearLampLeft rearLampRight"),-58,21,false},
+        {TEXT("Chassis"),TEXT("Structural members and suspension"),TEXT("chassis suspension strut brakes hitch sparePan rearLinks rearFrame rearAxle rearShock rearSpring steering brakeControl brakeLines accelerator hybridControl"),-46,29,false},
         {TEXT("Wheels & brakes"),TEXT("18-inch wheels, discs, calipers, struts and rear shocks"),TEXT("wheels brakes strut rearShock rearSpring"),-62,22,true},
-        {TEXT("Engine"),TEXT("A25A-FXS   /   2.5 L inline four"),TEXT("engine bay engineHardware engineWiring cooling manifold"),-137,31,true},
+        {TEXT("Engine"),TEXT("A25A-FXS   /   2.5 L inline four"),TEXT("engine bay engineHardware engineWiring cooling heater manifold fuel"),-137,31,true},
         {TEXT("Hybrid system"),TEXT("Traction battery, power control and e-AWD"),TEXT("engine transaxle powerSplit MG1 MG2 inverter battery cables rear"),-63,32,true},
         {TEXT("Transaxle"),TEXT("Front eCVT   /   MG1 and MG2"),TEXT("transaxle powerSplit MG1 MG2"),65,25,true},
         {TEXT("Power split"),TEXT("Sun, planet carrier and output ring"),TEXT("powerSplit"),-76,12,true},
@@ -19,14 +19,18 @@ const TArray<FPearlView>& PearlViews()
         {TEXT("Inverter"),TEXT("Power control unit   /   DC and AC conversion"),TEXT("inverter"),-46,37,true},
         {TEXT("Rear drive"),TEXT("Independent rear electric motor and reduction gears"),TEXT("rear"),-61,22,true},
         {TEXT("Underbody"),TEXT("Fuel tank, exhaust, heat shields and suspension"),TEXT("underCover floor exhaust manifold suspension strut chassis rear rearFrame rearAxle rearLinks rearShock rearSpring steering brakeLines brakeControl"),-52,-32,false},
-        {TEXT("Electrical"),TEXT("Body loom, engine harness and distribution"),TEXT("wiring roofWiring distribution engineWiring engineHardware forwardCamera backupCamera leftRadar rightRadar frontRadar"),-56,26,false},
+        {TEXT("Electrical"),TEXT("Body loom, engine harness and distribution"),TEXT("wiring roofWiring roofLamp distribution accelerator hybridControl engineWiring engineHardware forwardCamera backupCamera leftRadar rightRadar frontRadar"),-56,26,false},
         {TEXT("Front suspension"),TEXT("MacPherson struts, lower arms and stabilizer"),TEXT("suspension strut"),-31,16,false},
         {TEXT("Rear suspension"),TEXT("Multi-link rear axle with separate springs and shocks"),TEXT("rearLinks rearFrame rearAxle rearShock rearSpring rear"),-139,16,false},
-        {TEXT("Steering"),TEXT("Electric assist   /   Rack and pinion"),TEXT("steering"),-137,19,true},
+        {TEXT("Steering"),TEXT("Electric assist   /   Rack and pinion"),TEXT("steering"),-157,22,true},
         {TEXT("Brake controls"),TEXT("Pedal, stroke sensor, booster and hydraulic actuator"),TEXT("brakeControl"),-148,22,true},
-        {TEXT("Cabin & cargo"),TEXT("Dashboard, seating and spare wheel storage"),TEXT("cabin cargoDeck spareTrim spareWheel spareScrew spareJack spareHolder spareBag"),-124,27,false},
-        {TEXT("Cooling"),TEXT("Engine radiator, condenser and cooling fan"),TEXT("cooling"),-160,13,false},
+        {TEXT("Cabin & cargo"),TEXT("Dashboard, seating and spare wheel storage"),TEXT("cabin rearSeat rearTrim heater cargoDeck spareTrim spareWheel spareScrew spareJack spareHolder spareBag accelerator hybridControl"),-124,27,true},
+        {TEXT("Cooling"),TEXT("Engine coolant   /   Pump, bypass plumbing and radiator"),TEXT("cooling heater"),-122,22,true},
         {TEXT("Energy recovery"),TEXT("Regenerative braking   /   Front motor to battery"),TEXT("MG2 inverter battery cables brakeControl brakeLines brakes rear"),-72,34,true},
+        {TEXT("Accelerator"),TEXT("Floor hinge, bent rod and dual Hall sensor"),TEXT("accelerator"),-129,16,true},
+        {TEXT("Pedals & ECU"),TEXT("Pedal box   /   Six wires connect A65 to the hybrid controller at A29"),TEXT("accelerator hybridControl"),-156,13,true},
+        {TEXT("Fuel injection"),TEXT("D-4S   /   Port injectors, high-pressure pump and direct injectors"),TEXT("fuel"),-33,20,false},
+        {TEXT("Wipers & washers"),TEXT("Front and rear wipers, reservoir and washer lines"),TEXT("washers frontWipers"),-48,27,true},
     };
     return Views;
 }
@@ -46,18 +50,32 @@ void FPearlScene::Select(int32 Index, bool Cutaway)
         PearlViews()[5].Sections.ParseIntoArrayWS(List);
         List.Append({TEXT("wheels"),TEXT("suspension"),TEXT("strut"),TEXT("brakes"),TEXT("exhaust"),
             TEXT("rearLinks"),TEXT("rearFrame"),TEXT("rearAxle"),TEXT("rearShock"),TEXT("rearSpring"),
-            TEXT("steering"),TEXT("brakeControl"),TEXT("brakeLines"),TEXT("manifold")});
+            TEXT("steering"),TEXT("brakeControl"),TEXT("brakeLines"),TEXT("manifold"),TEXT("fuel"),TEXT("accelerator"),TEXT("hybridControl")});
     }
     int32 Count=0;
     for (auto& P : Pieces)
     {
         const bool InGroup = Index==0 && !RollingChassis ? (P.Id!=TEXT("wiring") && P.Id!=TEXT("roofWiring")) : List.Contains(P.Id);
         const bool CabinWheel=Index==17 && P.Id==TEXT("steering") && P.Name==TEXT("Steering wheel");
+        const bool BrakePedal=(Index==17 || Index==PedalBoxView) && P.Id==TEXT("brakeControl")
+            && (P.Name.StartsWith(TEXT("Brake pedal ")) || P.Name.StartsWith(TEXT("Pedal support"))
+                || P.Name.StartsWith(TEXT("Pedal pivot")) || P.Name==TEXT("Pedal stroke sensor"));
+        const bool FrontHub=Index==15 && P.Id==TEXT("suspension") && P.SourceCenter.X<0.
+            && (P.Name==TEXT("Hub carrier") || P.Name==TEXT("Bearing carrier") || P.Name==TEXT("Hub flange")
+                || P.Name==TEXT("Ball joint support") || P.Name==TEXT("Wheel bearing")
+                || P.Name==TEXT("Axle stub") || P.Name==TEXT("Wheel stud") || P.Name==TEXT("Axle nut"));
         const bool EngineDetail=Cutaway && Index==4;
-        P.Shown=(InGroup || CabinWheel) && !(Cutaway && P.Cover) && (!EngineDetail || P.Id==TEXT("engine"));
+        P.Shown=(InGroup || CabinWheel || BrakePedal || FrontHub) && !(Cutaway && P.Cover) && (!EngineDetail || P.Id==TEXT("engine"));
         // Show one front brake at inspection scale. The other wheels would hide the pads.
         if (Cutaway && Index==3)
             P.Shown=P.Id==TEXT("brakes") && P.SourceCenter.X<0. && P.SourceCenter.Z>0.;
+        if (Cutaway && Index==17)
+            P.Shown=P.Id==TEXT("rearSeat") || P.Id==TEXT("rearTrim");
+        if (Cutaway && Index==WiperView) P.Shown=P.Id==TEXT("frontWipers");
+        // Frame the small pump at inspection scale, without the distant radiator.
+        if (Cutaway && Index==18)
+            P.Shown=P.Id==TEXT("cooling") && !P.Cover
+                && (P.Name.StartsWith(TEXT("Water pump ")) || P.Name.StartsWith(TEXT("Thermostat ")));
         if (P.Shown) ++Count;
         P.Mesh->SetVisibility(P.Shown);
     }
@@ -84,7 +102,7 @@ namespace
     }
 }
 
-void FPearlScene::Pose(double Spread,double Crank,double Road,double Clock,PearlMotion::EDrive Mode)
+void FPearlScene::Pose(double Spread,double Crank,double Road,double Clock,PearlMotion::EDrive Mode,double Accelerator)
 {
     const bool Reframe = LastSpread!=Spread;
     if (Reframe)
@@ -109,7 +127,7 @@ void FPearlScene::Pose(double Spread,double Crank,double Road,double Clock,Pearl
     for(auto& P : Pieces)
     {
         if(!P.Shown || (!Reframe && !P.Moving)) continue;
-        FTransform T=P.Moving ? PearlMotion::Evaluate(P.Id,P.Name,P.SourceCenter,Crank,Road,Spread,Steer,Brake) : FTransform::Identity;
+        FTransform T=P.Moving ? PearlMotion::Evaluate(P.Id,P.Name,P.SourceCenter,Crank,View==15?0.:Road,Spread,Steer,Brake,Accelerator) : FTransform::Identity;
         T.AddToTranslation(Shift + P.Offset*Spread);
         P.Mesh->SetRelativeTransform(T);
     }
@@ -150,7 +168,8 @@ void FPearlScene::Frame(double Yaw, double Pitch, double Zoom, double Aspect, bo
     // Solve the perspective fit for the actual visible pieces rather than
     // reserving empty space for the entire vehicle throughout the flight.
     const double Tx=FMath::Tan(FMath::DegreesToRadians(18.)), Ty=Tx/Aspect;
-    const double XExtent=WithMenu?.757:.915, YExtent=WithMenu?.69:.785;
+    const bool Signals=WithMenu && (View==AcceleratorView || View==PedalBoxView);
+    const double XExtent=Signals?.54:WithMenu?.757:.915, YExtent=WithMenu?.69:.785;
     double Distance=1.;
     const FVector AbsEye=Eye.GetAbs(), AbsR=Right.GetAbs(), AbsU=Up.GetAbs();
     for(const auto& Box : VisualBounds)
@@ -161,7 +180,7 @@ void FPearlScene::Frame(double Yaw, double Pitch, double Zoom, double Aspect, bo
             (FMath::Abs(Up|V)+(AbsU|E))/(Ty*YExtent)));
     }
     Distance/=Zoom;
-    const FVector Focus=C+Shift-Right*(WithMenu?.145*Distance*Tx:0.)+Up*(.015*Distance*Ty);
+    const FVector Focus=C+Shift-Right*((Signals?-.034:WithMenu?.145:0.)*Distance*Tx)+Up*(.015*Distance*Ty);
     const FVector Origin=Focus+Eye*Distance;
     Camera->SetActorLocationAndRotation(Origin,Look);
     Floor->SetWorldScale3D(FVector(3.4,3.4,3.4));

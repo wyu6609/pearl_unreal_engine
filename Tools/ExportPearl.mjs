@@ -6,8 +6,15 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { registerHooks } from 'node:module'
 import { endianness } from 'node:os'
 import { prepareSuspension, addSuspension } from './Suspension.mjs'
+import { addEngineCoolant } from './EngineCoolant.mjs'
 import { addEngineDetails } from './EngineDetails.mjs'
+import { addSteeringColumn } from './SteeringColumn.mjs'
 import { addSteeringDetails } from './SteeringDetails.mjs'
+import { addAccelerator } from './Accelerator.mjs'
+import { addHybridController } from './HybridController.mjs'
+import { addCabinDetails } from './CabinDetails.mjs'
+import { addFuelDetails } from './FuelDetails.mjs'
+import { prepareExterior, addExteriorDetails } from './ExteriorDetails.mjs'
 import { addBrakeDetails } from './BrakeDetails.mjs'
 import { trackCorrection } from './Dimensions.mjs'
 
@@ -20,6 +27,16 @@ assert.equal(git('status', '--porcelain', '--', 'src'), '', 'Pearl Garage source
 const load = path => import(pathToFileURL(resolve(repo, path)))
 // Source modules are also loaded by Vite, which resolves extensionless JS imports.
 registerHooks({
+  // The Garage batches the dash on construction. Remove its solid column
+  // before batching so the hollow shroud can open. Leave the stalks in place.
+  load(url, context, next) {
+    const mod = next(url,context)
+    if (url !== pathToFileURL(resolve(repo,'src/model/dashboard.js')).href) return mod
+    const stub = 'knob(rubber, ...p(0, 0, -0.107), 0.064, 0.169, tilt)'
+    const source = Buffer.from(mod.source).toString('utf8')
+    assert.equal(source.split(stub).length,2,'Garage steering column placeholder changed')
+    return {...mod, source:source.replace(stub,'')}
+  },
   resolve(specifier, context, next) {
     if (specifier.startsWith('.') && context.parentURL && !/\.\w+$/.test(specifier)) {
       const file = new URL(specifier + '.js', context.parentURL)
@@ -77,12 +94,19 @@ const stock = view.root.children.filter(item => {
   assert(ranges.every(r => r.name === 'Roof spoiler'), 'Unexpected parts in the optional spoiler batch')
   return false
 })
-const batches = prepareSuspension(T, stock)
+const batches = prepareSuspension(T, prepareExterior(T, stock))
 const additions = new T.Group()
 addSuspension(T, additions)
 addEngineDetails(T, additions)
+addEngineCoolant(T, additions)
+addSteeringColumn(T, additions)
 addSteeringDetails(T, additions)
 addBrakeDetails(T, additions)
+addAccelerator(T, additions)
+addHybridController(T, additions)
+addCabinDetails(T, additions)
+addFuelDetails(T, additions)
+addExteriorDetails(T, additions)
 additions.updateMatrixWorld(true)
 for (const group of additions.children) {
   group.traverse(mesh => {
@@ -176,8 +200,14 @@ for (const mesh of batches) {
     const { first, end, indexStart, until, name } = range
     assert.equal(start + indexStart, cursor)
     assert(until > indexStart && (until - indexStart) % 3 === 0 && end > first)
-    const delta = new T.Vector3().fromArray(range.offset).add(cargoShift)
+    // The Garage rim is segmented. Keep every spoke and grip on the hub in flight.
+    const move = name === 'Steering wheel' ? [-.22,1.07,.03152] : range.offset
+    const delta = new T.Vector3().fromArray(move).add(cargoShift)
     const correct = trackCorrection(id, name)
+    // Garage groups front pillar belts with the bench and the rear vents
+    // with the dashboard. Split by actual bind-pose extent, before batching.
+    const bounds = id === 'shell' && (name === 'Rear seat' || name === 'Dashboard and console')
+      ? new T.Box3() : null
     const rgb = new T.Color(0, 0, 0)
     for (let i = first; i < end; i++) {
       point.fromBufferAttribute(position, i).applyMatrix4(matrixWorld)
@@ -187,14 +217,18 @@ for (const mesh of batches) {
       if (correct) correct(point, n)
       point.toArray(xyz, (base + i) * 6)
       n.toArray(xyz, (base + i) * 6 + 3)
+      bounds?.expandByPoint(point)
       closed.expandByPoint(point)
       opened.expandByPoint(point.add(delta))
       if (color) rgb.add(vertex.fromBufferAttribute(color, i))
     }
     if (color) rgb.multiplyScalar(1 / (end - first)).multiply(mat.color)
     else rgb.copy(mat.color)
+    let label = name
+    if (bounds && name === 'Rear seat' && bounds.max.x < .32) label = 'Front pillar restraint'
+    if (bounds && name === 'Dashboard and console' && bounds.max.x > .14) label = 'Center console rear'
     sections.push({
-      id, name, start: cursor, count: until - indexStart, offset: trim(delta.toArray()),
+      id, name: label, start: cursor, count: until - indexStart, offset: trim(delta.toArray()),
       ...mat, color: trim(rgb.toArray()),
     })
     for (let i = indexStart; i < until; i++) {
