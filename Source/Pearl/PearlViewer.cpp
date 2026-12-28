@@ -75,15 +75,16 @@ void APearlController::BeginPlay()
     Proof=FParse::Param(FCommandLine::Get(),TEXT("PearlProof"));
     SwitchCheck=FParse::Param(FCommandLine::Get(),TEXT("PearlLanguageCheck"));
     LessonCheck=FParse::Param(FCommandLine::Get(),TEXT("PearlLessonCheck"));
+    PickCheck=FParse::Param(FCommandLine::Get(),TEXT("PearlPickCheck"));
     FParse::Value(FCommandLine::Get(),TEXT("Warmup="),Warmup);
     Ready=Scene.Load(GetWorld()) && LoadObject<UFont>(nullptr,TEXT("/Engine/EngineFonts/Roboto.Roboto"));
     if(!Ready)
     {
         UE_LOG(LogTemp,Error,TEXT("PEARL missing vehicle geometry, studio assets or fonts. Restore the complete installation."));
-        if(Proof || Film || SwitchCheck || LessonCheck) FPlatformMisc::RequestExitWithStatus(false,1);
+        if(Proof || Film || SwitchCheck || LessonCheck || PickCheck) FPlatformMisc::RequestExitWithStatus(false,1);
         return;
     }
-    bShowMouseCursor=!(Film || Proof || LessonCheck);
+    bShowMouseCursor=!(Film || Proof || LessonCheck || PickCheck);
     SetInputMode(FInputModeGameAndUI().SetHideCursorDuringCapture(false).SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock));
     ReadCaptions(false,Captions[0]);
     ReadCaptions(true,Captions[1]);
@@ -93,7 +94,7 @@ void APearlController::BeginPlay()
     Demo=Film && FParse::Param(FCommandLine::Get(),TEXT("PearlDemo"));
     Clean=Demo;
     Touring=Film;
-    if (Proof || Film || SwitchCheck || LessonCheck)
+    if (Proof || Film || SwitchCheck || LessonCheck || PickCheck)
     {
         if(!FParse::Value(FCommandLine::Get(),TEXT("PearlCaptureDir="),CaptureDir) || CaptureDir.IsEmpty())
             CaptureDir=FPaths::ProjectSavedDir()/TEXT("Captures");
@@ -126,6 +127,8 @@ void APearlController::BeginPlay()
 
 void APearlController::Select(int32 Index, bool Reveal)
 {
+    Picked={};
+    PendingPick=false;
     if(InLesson)
     {
         InLesson=false;
@@ -155,6 +158,8 @@ void APearlController::StopTour()
 
 void APearlController::Act(int32 Action)
 {
+    if(Action==PanelBackground) return;
+    if(Action==ClearPart) { Picked={}; PendingPick=false; return; }
     if(Action==ToggleLesson || Action==ReplayLesson)
     {
         if(InLesson && Action==ToggleLesson) Select(0);
@@ -195,6 +200,7 @@ void APearlController::Act(int32 Action)
         Cutaway=!Cutaway;
         if(Scene.View==0) { StartDelay=0.; Progress=1.; }
         Scene.Select(Scene.View,Cutaway);
+        if(Picked.IsValid() && !Scene.Pieces[Picked.Piece].Shown) Picked={};
         if(Scene.View==17 || Scene.View==WiperView)
         {
             Zoom=1.;
@@ -231,8 +237,7 @@ void APearlController::Act(int32 Action)
 void APearlController::StartLesson(bool Replay)
 {
     StopTour();
-    // Apply the chassis filter once. Avoid building and immediately discarding
-    // a full set of exterior scene proxies on entry and replay.
+    // Apply the chassis filter once on entry and replay.
     Select(0,true);
     InLesson=true;
     AutoOrbit=Paused=Orbit=Scrubbing=DragThrottle=DragBrake=false;
@@ -244,6 +249,7 @@ void APearlController::StartLesson(bool Replay)
 void APearlController::FlushPressedKeys()
 {
     Super::FlushPressedKeys();
+    PendingPick=false;
     Orbit=Scrubbing=DragPedal=DragThrottle=DragBrake=false;
     if(InLesson && !Lesson.Replaying && !Lesson.ReplayFinished()) Lesson.ClearInput();
 }
@@ -262,6 +268,62 @@ void APearlController::DriveLesson(double Dt,bool HasMouse)
             DragThrottle ? Travel(ThrottleRail) : 0.,DragBrake ? Travel(BrakeRail) : 0.);
     }
     Lesson.Advance(Dt);
+}
+
+void APearlController::InspectAt(const FVector2D& Pixel)
+{
+    FVector Origin,Ray;
+    Picked=DeprojectScreenPositionToWorld(Pixel.X,Pixel.Y,Origin,Ray) ? Scene.Pick(Origin,Ray) : FPearlPick{};
+    if(!Picked.IsValid()) return;
+    int32 W,H;
+    GetViewportSize(W,H);
+    CardLeft=Pixel.X>W*(InLesson?.63:.57) || (Scene.View==0 && !InLesson && Pixel.Y>H*.5);
+    CardTop=Pixel.Y>H*.5;
+    PinVisible=true;
+    NextPinCheck=0.;
+}
+
+void APearlController::BeginPointer()
+{
+    int32 Action=INDEX_NONE;
+    if(!Clean) for(const auto& B : Buttons) if(B.Rect.IsInside(Mouse)) { Action=B.Action; break; }
+    const bool Free=!Clean && !Touring && (Action<0 || Action==PanelBackground);
+    Scrubbing=Free && Scrub.IsInside(Mouse);
+    DragPedal=Free && (Scene.View==AcceleratorView || Scene.View==PedalBoxView) && PedalRail.IsInside(Mouse);
+    DragThrottle=Free && InLesson && ThrottleRail.IsInside(Mouse);
+    DragBrake=Free && InLesson && BrakeRail.IsInside(Mouse);
+    Orbit=false;
+    PendingPick=Action<0 && !Scrubbing && !DragPedal && !DragThrottle && !DragBrake;
+    PressPos=LastMouse=Mouse;
+    if(Action>=0) Act(Action);
+    if(PendingPick || Scrubbing)
+    {
+        // Clicking the film returns to manual viewing without identifying
+        // geometry from a camera that is about to change.
+        if(Touring || Clean) { Orbit=PendingPick; PendingPick=false; }
+        StopTour();
+    }
+}
+
+void APearlController::UpdatePointer(bool HasMouse,bool Down)
+{
+    if(PendingPick && HasMouse && (Mouse-PressPos).SizeSquared()>25.)
+    {
+        PendingPick=false;
+        Orbit=true;
+        LastMouse=PressPos;
+    }
+    if(HasMouse && Orbit)
+    {
+        AutoOrbit=false;
+        Yaw-=(Mouse.X-LastMouse.X)*.25;
+        Pitch=FMath::Clamp(Pitch+(Mouse.Y-LastMouse.Y)*.23,-84.,86.);
+    }
+    if(!Down)
+    {
+        if(PendingPick && HasMouse && !Clean && !Touring) InspectAt(Mouse);
+        PendingPick=Orbit=false;
+    }
 }
 
 void APearlController::Manual(double Dt)
@@ -287,31 +349,14 @@ void APearlController::Manual(double Dt)
     if(Tap(EKeys::Left) || (!InLesson && Tap(EKeys::Up))) Act((Scene.View+PearlViews().Num()-1)%PearlViews().Num());
     if(Tap(EKeys::Escape))
     {
-        if(InLesson) Act(ToggleLesson);
+        if(Picked.IsValid() && !Clean) Act(ClearPart);
+        else if(InLesson) Act(ToggleLesson);
         else if(GetWorld()->WorldType==EWorldType::Game) FPlatformMisc::RequestExit(false);
         else ConsoleCommand(TEXT("quit"));
         return;
     }
-    if(HasMouse && Tap(EKeys::LeftMouseButton))
-    {
-        int32 Action=INDEX_NONE;
-        if(!Clean) for(const auto& B : Buttons) if(B.Rect.IsInside(Mouse)) { Action=B.Action; break; }
-        Scrubbing=!Clean && !Touring && Scrub.IsInside(Mouse);
-        DragPedal=!Clean && !Touring && (Scene.View==AcceleratorView || Scene.View==PedalBoxView)
-            && PedalRail.IsInside(Mouse);
-        DragThrottle=!Clean && InLesson && ThrottleRail.IsInside(Mouse);
-        DragBrake=!Clean && InLesson && BrakeRail.IsInside(Mouse);
-        Orbit=Action<0 && !Scrubbing && !DragPedal && !DragThrottle && !DragBrake;
-        if(Action>=0) Act(Action);
-        if(Orbit || Scrubbing) StopTour();
-        LastMouse=Mouse;
-    }
-    if(HasMouse && Orbit)
-    {
-        AutoOrbit=false;
-        Yaw-=(Mouse.X-LastMouse.X)*.25;
-        Pitch=FMath::Clamp(Pitch+(Mouse.Y-LastMouse.Y)*.23,-84.,86.);
-    }
+    if(HasMouse && Tap(EKeys::LeftMouseButton)) BeginPointer();
+    UpdatePointer(HasMouse,IsInputKeyDown(EKeys::LeftMouseButton));
     if(HasMouse && Scrubbing)
     {
         StartDelay=0; Progress=1.;
@@ -525,7 +570,8 @@ void APearlController::PlayerTick(float DeltaSeconds)
     GetViewportSize(W,H);
     if(H<1 || W<1) return;
     const double Dt=Film?1./FPS:(Touring || InLesson)?double(DeltaSeconds):FMath::Min(.067,double(DeltaSeconds));
-    if(LessonCheck) CheckLesson();
+    if(PickCheck) CheckParts(W,H);
+    else if(LessonCheck) CheckLesson();
     else if(Film || Proof) Capture();
     else if(SwitchCheck)
     {

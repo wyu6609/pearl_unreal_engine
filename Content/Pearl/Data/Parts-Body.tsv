@@ -1,0 +1,720 @@
+exhaust	Downpipe	Downpipe	排气前管	Carries hot gases from the engine into the exhaust system.	将发动机排出的高温废气导入排气系统。
+exhaust	Catalyst housing	Catalyst housing	催化器外壳	Protects the catalyst core that converts harmful exhaust gases.	保护净化废气的催化器芯体。
+exhaust	Inlet cone	Inlet cone	催化器进气锥管	Spreads exhaust across the catalyst core.	将废气分散到催化器芯体表面。
+exhaust	Outlet cone	Outlet cone	催化器出气锥管	Collects treated exhaust into the downstream pipe.	将净化后的废气汇入下游管道。
+exhaust	Front flex pipe	Front flex pipe	排气前软管	Flexes as the engine moves to reduce stress on the exhaust.	随发动机摆动，减小排气管承受的应力。
+exhaust	Flex coupling braid	Flex coupling braid	软管编织网	Protects the flexible joint while allowing it to bend.	保护柔性接头，同时允许接头弯曲。
+exhaust	Centre resonator	Centre resonator	中段谐振消声器	Reduces droning sounds at specific exhaust frequencies.	减弱特定频率的排气轰鸣声。
+exhaust	Exhaust centre pipe	Exhaust centre pipe	排气中管	Routes exhaust under the floor to the rear muffler.	从车底将废气送往后消声器。
+exhaust	Pipe joint	Pipe joint	排气管接头	Joins adjacent exhaust sections to keep gases inside.	连接相邻管段，减少废气泄漏。
+exhaust	Rear silencer	Rear silencer	后消声器	Dampens exhaust pulses before gases exit the tailpipe.	在废气排出尾管前减弱排气脉动。
+exhaust	Silencer end plate	Silencer end plate	消声器端板	Closes the muffler body around the pipe opening.	封闭消声器端部，仅留管道开口。
+exhaust	Rear outlet	Rear outlet	后段出口	Directs exhaust from the muffler toward the tailpipe.	将废气从消声器导向尾管。
+exhaust	Hanger pin	Hanger pin	吊挂销	Hooks the exhaust pipe into its flexible mount.	将排气管挂在弹性支座上。
+exhaust	Silencer bead	Silencer bead	消声器加强筋	Stiffens the thin muffler wall to limit vibration.	加强消声器薄壁，减小振动。
+exhaust	Rolled end seam	Rolled end seam	端部卷边	Locks the end plate to the muffler shell.	将消声器端板与外壳卷合固定。
+exhaust	Joint stud	Joint stud	接头螺柱	Lets a nut draw the two exhaust flanges together.	配合螺母压紧两片排气管法兰。
+exhaust	Crimped silencer flange	Crimped silencer flange	消声器压接边	Clamps the muffler shell edges together.	将消声器壳体边缘压合。
+exhaust	Exhaust hanger	Exhaust hanger	排气吊架	Suspends the exhaust and isolates vibration from the body.	吊起排气管，减少传到车身的振动。
+exhaust	Exhaust outlet	Exhaust outlet	排气尾口	Releases exhaust behind the vehicle.	将废气排向车后。
+floor	Silencer heat shield	Silencer heat shield	消声器隔热板	Shields the floor from heat radiated by the muffler.	阻挡消声器向车底辐射的热量。
+floor	Exhaust tunnel insulator	Exhaust tunnel insulator	排气通道隔热层	Limits heat transfer from the exhaust tunnel into the cabin.	减少排气通道传入车厢的热量。
+floor	Flange washer	Floor · Flange washer	法兰垫圈	Spreads clamping force over the thin mounting flange.	将紧固力分散到薄法兰上。
+floor	Moulded fuel tank	Moulded fuel tank	成型燃油箱	Stores gasoline for the hybrid system's engine.	储存供混动系统发动机使用的汽油。
+floor	Tank flange	Tank flange	油箱法兰	Provides a broad joining edge around the tank.	为油箱壳体提供宽阔的接合边。
+floor	Tank support strap	Tank support strap	油箱固定带	Cradles the tank against the underside of the body.	将油箱托紧在车身下方。
+floor	Strap ear	Strap ear	固定带安装耳	Anchors the end of the tank strap to the body.	将油箱固定带末端连接到车身。
+floor	Fuel sender retaining ring	Fuel sender retaining ring	油位传感器锁环	Clamps the sender against the tank seal.	将油位传感器压紧在油箱密封圈上。
+floor	Fuel filler neck	Fuel filler neck	加油管	Guides fuel from the filler opening into the tank.	将汽油从加油口导入油箱。
+floor	Fuel supply line	Fuel supply line	供油管	Carries gasoline from the tank toward the engine.	将汽油从油箱输送到发动机。
+floor	Floor aerodynamic shield	Floor aerodynamic shield	底板导流护板	Smooths airflow beneath the vehicle.	让车底气流更平顺。
+floor	Sill reinforcement	Sill reinforcement	门槛加强件	Stiffens the floor edge along the door openings.	加强车门开口下方的地板边缘。
+floor	Undertray channel	Undertray channel	底护板导流槽	Guides air along the underbody panel.	引导气流沿底护板流动。
+floor	Heat shield bead	Heat shield bead	隔热板加强筋	Stiffens the shield to reduce rattling.	提高隔热板刚度，减少异响。
+floor	Heat shield return	Heat shield return	隔热板折边	Stiffens the outer edge of the heat shield.	提高隔热板边缘刚度。
+floor	Mounting bolt	Floor · Mounting bolt	底板固定螺栓	Secures the underfloor assembly to the body.	将底板下方的部件固定到车身。
+floor	Hex head	Floor · Hex head	底板螺栓六角头	Gives a socket a firm grip on the floor fastener.	供套筒夹持并转动底板紧固件。
+floor	Sender screw	Sender screw	油位传感器螺钉	Secures the sender hardware at the tank opening.	将传感器组件固定在油箱开口处。
+floor	Fuel tank bridge	Fuel tank bridge	油箱连接桥	Joins the raised sections of the shaped tank.	连接异形油箱的两侧凸起部分。
+floor	Tank upper shell	Tank upper shell	油箱上壳	Closes the top of the tank beneath the floor.	封闭地板下方油箱的顶部。
+floor	Tank stiffener	Tank stiffener	油箱加强件	Helps the tank wall hold its shape under load.	帮助油箱壁在受力时保持形状。
+floor	Fuel sender seal	Fuel sender seal	油位传感器密封圈	Seals the sender opening against fuel and vapor leaks.	防止燃油和蒸气从传感器开口泄漏。
+floor	Fuel sender cover	Fuel sender cover	油位传感器盖	Protects the sender connections on top of the tank.	保护油箱顶部的传感器接头。
+floor	Vapour return	Vapour return	燃油蒸气回流管	Routes displaced vapor through the fuel system.	引导燃油系统内被排出的蒸气回流。
+floor	Evaporation line	Evaporation line	蒸发排放管	Carries fuel vapor toward the charcoal canister for storage.	将燃油蒸气导向活性炭罐暂存。
+underCover	Radiator support splash shield	Radiator support splash shield	散热器支架挡水板	Deflects road spray below the radiator support.	阻挡从散热器支架下方溅入的水。
+underCover	Engine lower cover	Engine lower cover	发动机底护板	Shields the engine underside from road spray and grit.	阻挡溅向发动机底部的水和砂石。
+underCover	Undercover clip collar	Undercover clip collar	底护板卡扣套环	Supports the panel around the clip opening.	支撑护板卡扣孔周围的区域。
+underCover	Expanding clip	Expanding clip	膨胀卡扣	Expands behind the panel to hold the cover in place.	在面板背面张开，扣紧护板。
+underCover	Service door screw receptacle	Service door screw receptacle	检修盖螺钉座	Receives the screw that keeps the service door shut.	供检修盖锁紧螺钉旋入。
+underCover	Service door locator	Service door locator	检修盖定位件	Aligns the access door with the opening in the cover.	使检修盖与护板开口对齐。
+underCover	Engine bay side deflector	Engine bay side deflector	发动机舱侧导流板	Redirects airflow along the side of the engine bay.	引导气流沿发动机舱侧面流动。
+underCover	Wheelhouse air guide	Wheelhouse air guide	轮罩导流板	Guides airflow around the wheel opening.	引导气流绕过轮拱开口。
+underCover	Moulded air channel	Moulded air channel	成型导流槽	Channels air along the lower cover.	引导空气沿底护板流动。
+underCover	Flange washer	Undercover · Flange washer	护板法兰垫圈	Distributes bolt pressure across the plastic cover.	将螺栓压力分散到塑料护板上。
+underCover	Clip centre pin	Clip centre pin	卡扣中心销	Spreads the clip legs to lock the panel in place.	撑开卡扣脚，锁紧面板。
+underCover	Oil service access door	Oil service access door	机油检修盖	Opens for oil service without removing the whole cover.	打开后可更换机油，无需拆下整块护板。
+underCover	Mounting bolt	Undercover · Mounting bolt	护板固定螺栓	Fastens the lower cover to its support.	将底护板固定在支架上。
+underCover	Hex head	Undercover · Hex head	护板螺栓六角头	Allows a socket to turn the cover bolt.	供套筒转动护板螺栓。
+chassis	Stamped cabin floor and center tunnel	Stamped cabin floor and center tunnel	冲压地板与中央通道	Forms the cabin base and leaves clearance for underfloor components.	构成车厢底部并为车底部件留出空间。
+chassis	Rear floor riser	Rear floor riser	后地板台阶	Joins the cabin floor to the raised rear floor.	连接车厢地板和较高的后地板。
+chassis	Front rail closure	Front rail closure	前纵梁封板	Closes the rail section for greater stiffness.	封闭前纵梁截面以提高刚度。
+chassis	Rear rail closure	Rear rail closure	后纵梁封板	Closes the rear rail to help resist bending.	封闭后纵梁截面以增强抗弯能力。
+chassis	Side roof inner rail	Side roof inner rail	车顶内边梁	Links the pillars along the roof edge.	沿车顶边缘连接各立柱。
+chassis	Hinge pillar	Hinge pillar	铰链柱	Carries door hinge loads into the body.	将车门铰链载荷传到车身。
+chassis	Rear inner quarter pillar	Rear inner quarter pillar	后侧围内立柱	Links the rear quarter structure to the roof.	连接后侧围与车顶。
+chassis	Floor stiffening rib	Floor stiffening rib	地板加强筋	Reduces flex in the stamped floor.	减少冲压地板的弯曲。
+chassis	Inner rocker panel	Inner rocker panel	门槛内板	Forms the inner wall of the sill below the doors.	构成车门下方门槛的内壁。
+chassis	Sill inner reinforcement plate	Sill inner reinforcement plate	门槛内加强板	Reinforces the sill against bending.	增强门槛的抗弯能力。
+chassis	Jacking reinforcement	Jacking reinforcement	举升点加强板	Spreads lifting loads into the sill structure.	将举升载荷分散到门槛结构上。
+chassis	Floor side rail	Floor side rail	地板边梁	Supports the floor along its outer edge.	支撑车厢地板外缘。
+chassis	Toe panel crossmember	Toe panel crossmember	前围下横梁	Braces the floor near the front footwells.	加强前排脚部区域的地板。
+chassis	Crossmember anchor	Crossmember anchor	横梁固定座	Transfers crossmember loads into the body.	将横梁载荷传到车身。
+chassis	Crossmember flange bolt	Crossmember flange bolt	横梁法兰螺栓	Clamps the crossmember at its mounting flange.	在安装法兰处紧固横梁。
+chassis	Seat front crossmember	Seat front crossmember	座椅前横梁	Supports the front mounting points of the seat rails.	支撑座椅导轨前安装点。
+chassis	Seat rear crossmember	Seat rear crossmember	座椅后横梁	Supports the rear mounting points of the seat rails.	支撑座椅导轨后安装点。
+chassis	Rear bench crossmember	Rear bench crossmember	后排座椅横梁	Supports the bench across the rear floor.	横跨后地板支撑后排座椅。
+chassis	Battery support crossmember	Battery support crossmember	电池支撑横梁	Distributes hybrid battery weight across the floor.	将混动电池重量分散到地板上。
+chassis	Rear floor crossmember	Rear floor crossmember	后地板横梁	Braces the floor between the rear rails.	在后纵梁之间加固地板。
+chassis	Rear end crossmember	Rear end crossmember	车尾横梁	Ties the rear ends of the side rails together.	连接左右纵梁尾端。
+chassis	Front side member	Front side member	前纵梁	Carries loads from the front bumper into the body.	将前保险杠载荷传入车身。
+chassis	Rail stiffening bead	Rail stiffening bead	纵梁加强筋	Stiffens the rail wall without a separate plate.	通过冲压凸筋增加纵梁壁刚度。
+chassis	Front impact beam mounting plate	Front impact beam mounting plate	前防撞梁安装板	Provides the front beam assembly with a flat mounting face.	为前防撞梁组件提供平整安装面。
+chassis	Subframe mounting saddle	Subframe mounting saddle	副车架安装座	Supports the subframe where it meets the body.	在副车架与车身接合处提供支撑。
+chassis	Subframe locator	Subframe locator	副车架定位件	Aligns the subframe with its body mounts.	使副车架与车身安装点对齐。
+chassis	Captive crossmember nut	Captive crossmember nut	横梁固定螺母	Receives a bolt inside the enclosed crossmember.	供螺栓在封闭横梁内部旋紧。
+chassis	Rear side member	Rear side member	后纵梁	Supports the rear floor and rear bumper structure.	支撑后地板和后保险杠结构。
+chassis	Hitch weld nut	Hitch weld nut	拖车架焊接螺母	Provides a threaded anchor for the hitch bolt.	为拖车架螺栓提供螺纹固定点。
+chassis	Rear impact beam mounting plate	Rear impact beam mounting plate	后防撞梁安装板	Anchors the rear bumper beam assembly to the rail.	将后防撞梁组件固定到纵梁。
+chassis	Center pillar reinforcement	Center pillar reinforcement	中柱加强件	Reinforces the pillar between the doors.	加强前后门之间的立柱。
+chassis	Center pillar flange	Center pillar flange	中柱翻边	Joins the center pillar to surrounding sheet metal.	连接中柱与周围钣金件。
+chassis	Sill locating pin	Sill locating pin	门槛定位销	Locates adjoining parts along the sill.	为门槛附近的连接件定位。
+chassis	Floor drain plug	Floor drain plug	地板排水塞	Seals a drain opening in the cabin floor.	封住车厢地板的排水孔。
+sparePan	Rear luggage floor	Rear luggage floor	行李厢地板	Supports cargo above the spare wheel.	在备胎上方承载行李。
+sparePan	Spare wheel well	Spare wheel well	备胎槽	Recesses the spare below the load floor.	将备胎收纳在行李厢地板下。
+sparePan	Spare wheel retaining boss	Spare wheel retaining boss	备胎固定座	Anchors the center hold-down screw.	固定备胎中央压紧螺钉。
+rightTrim	Rocker garnish retainer	Right · Rocker garnish retainer	右门槛饰板固定座	Anchors the outer sill trim.	固定门槛外饰板。
+rightTrim	Rocker retainer clip	Right · Rocker retainer clip	右门槛卡扣	Locks the sill molding into its retainer.	将门槛饰条锁入固定座。
+rightTrim	Underbody push fastener	Right · Underbody push fastener	右底部推入式卡扣	Secures trim below the sill.	固定门槛下方饰板。
+rightTrim	Plastic arch retainer	Right · Plastic arch retainer	右轮眉塑料卡扣	Holds the molding around the wheel arch.	固定轮拱周围的饰条。
+rightTrim	Liner screw	Right · Liner screw	右轮罩衬板螺钉	Fastens the liner inside the wheel arch.	将衬板固定在轮拱内侧。
+rightTrim	Liner washer	Right · Liner washer	右轮罩衬板垫圈	Spreads screw pressure across the liner.	分散螺钉对衬板的压力。
+rightTrim	Rocker lower molding	Right · Rocker lower molding	右下门槛饰板	Shields the sill from grit thrown by the tires.	阻挡轮胎甩向门槛的砂石。
+rightTrim	Rocker clip head	Right · Rocker clip head	右门槛卡扣帽	Bears against the trim to keep it seated.	压住饰板使其保持就位。
+rightTrim	Arch molding clip socket	Right · Arch molding clip socket	右轮眉卡扣座	Receives the wheel arch trim clip.	供轮眉卡扣插入。
+rightTrim	Arch retainer cap	Right · Arch retainer cap	右轮眉卡扣帽	Covers the arch fastener and holds the molding down.	遮盖紧固件并压住轮眉饰条。
+rightTrim	Liner hex head	Right · Liner hex head	右轮罩衬板六角头	Lets a socket turn the liner fastener.	供套筒转动轮罩衬板紧固件。
+rightTrim	Rocker molding end cap	Right · Rocker molding end cap	右门槛饰板端盖	Closes the open end of the sill molding.	封闭门槛饰板的末端。
+rightTrim	Door sill and scuff plate	Right · Door sill and scuff plate	右门槛迎宾踏板	Protects the sill from shoe scuffs.	防止鞋底刮擦门槛。
+rightTrim	Front Wheel arch molding	Right · Front Wheel arch molding	右前轮眉	Protects the painted edge of the front wheel opening.	保护前轮拱边缘的漆面。
+rightTrim	Rear Wheel arch molding	Right · Rear Wheel arch molding	右后轮眉	Protects the painted edge of the rear wheel opening.	保护后轮拱边缘的漆面。
+rightTrim	Front Wheel opening flange	Right · Front Wheel opening flange	右前轮拱翻边	Forms a mounting lip for the front arch trim.	为前轮眉提供安装边。
+rightTrim	Rear Wheel opening flange	Right · Rear Wheel opening flange	右后轮拱翻边	Forms a mounting lip for the rear arch trim.	为后轮眉提供安装边。
+rightTrim	Front Wheelhouse liner	Right · Front Wheelhouse liner	右前轮罩衬板	Intercepts water and grit thrown by the front tire.	阻挡前轮甩出的水和砂石。
+rightTrim	Rear Wheelhouse liner	Right · Rear Wheelhouse liner	右后轮罩衬板	Intercepts water and grit thrown by the rear tire.	阻挡后轮甩出的水和砂石。
+rightTrim	Front Arch molding seal	Right · Front Arch molding seal	右前轮眉密封条	Closes the gap between front arch trim and paint.	封住前轮眉与漆面之间的缝隙。
+rightTrim	Rear Arch molding seal	Right · Rear Arch molding seal	右后轮眉密封条	Closes the gap between rear arch trim and paint.	封住后轮眉与漆面之间的缝隙。
+rightTrim	Rear Mudguard	Right · Rear Mudguard	右后挡泥板	Reduces spray behind the rear tire.	减少后轮向后甩出的泥水。
+leftTrim	Rocker garnish retainer	Left · Rocker garnish retainer	左门槛饰板固定座	Anchors the outer sill trim.	固定门槛外饰板。
+leftTrim	Rocker retainer clip	Left · Rocker retainer clip	左门槛卡扣	Locks the sill molding into its retainer.	将门槛饰条锁入固定座。
+leftTrim	Underbody push fastener	Left · Underbody push fastener	左底部推入式卡扣	Secures trim below the sill.	固定门槛下方饰板。
+leftTrim	Plastic arch retainer	Left · Plastic arch retainer	左轮眉塑料卡扣	Holds the molding around the wheel arch.	固定轮拱周围的饰条。
+leftTrim	Liner screw	Left · Liner screw	左轮罩衬板螺钉	Fastens the liner inside the wheel arch.	将衬板固定在轮拱内侧。
+leftTrim	Liner washer	Left · Liner washer	左轮罩衬板垫圈	Spreads screw pressure across the liner.	分散螺钉对衬板的压力。
+leftTrim	Rocker lower molding	Left · Rocker lower molding	左下门槛饰板	Shields the sill from grit thrown by the tires.	阻挡轮胎甩向门槛的砂石。
+leftTrim	Rocker clip head	Left · Rocker clip head	左门槛卡扣帽	Bears against the trim to keep it seated.	压住饰板使其保持就位。
+leftTrim	Arch molding clip socket	Left · Arch molding clip socket	左轮眉卡扣座	Receives the wheel arch trim clip.	供轮眉卡扣插入。
+leftTrim	Arch retainer cap	Left · Arch retainer cap	左轮眉卡扣帽	Covers the arch fastener and holds the molding down.	遮盖紧固件并压住轮眉饰条。
+leftTrim	Liner hex head	Left · Liner hex head	左轮罩衬板六角头	Lets a socket turn the liner fastener.	供套筒转动轮罩衬板紧固件。
+leftTrim	Rocker molding end cap	Left · Rocker molding end cap	左门槛饰板端盖	Closes the open end of the sill molding.	封闭门槛饰板的末端。
+leftTrim	Door sill and scuff plate	Left · Door sill and scuff plate	左门槛迎宾踏板	Protects the sill from shoe scuffs.	防止鞋底刮擦门槛。
+leftTrim	Front Wheel arch molding	Left · Front Wheel arch molding	左前轮眉	Protects the painted edge of the front wheel opening.	保护前轮拱边缘的漆面。
+leftTrim	Rear Wheel arch molding	Left · Rear Wheel arch molding	左后轮眉	Protects the painted edge of the rear wheel opening.	保护后轮拱边缘的漆面。
+leftTrim	Front Wheel opening flange	Left · Front Wheel opening flange	左前轮拱翻边	Forms a mounting lip for the front arch trim.	为前轮眉提供安装边。
+leftTrim	Rear Wheel opening flange	Left · Rear Wheel opening flange	左后轮拱翻边	Forms a mounting lip for the rear arch trim.	为后轮眉提供安装边。
+leftTrim	Front Wheelhouse liner	Left · Front Wheelhouse liner	左前轮罩衬板	Intercepts water and grit thrown by the front tire.	阻挡前轮甩出的水和砂石。
+leftTrim	Rear Wheelhouse liner	Left · Rear Wheelhouse liner	左后轮罩衬板	Intercepts water and grit thrown by the rear tire.	阻挡后轮甩出的水和砂石。
+leftTrim	Front Arch molding seal	Left · Front Arch molding seal	左前轮眉密封条	Closes the gap between front arch trim and paint.	封住前轮眉与漆面之间的缝隙。
+leftTrim	Rear Arch molding seal	Left · Rear Arch molding seal	左后轮眉密封条	Closes the gap between rear arch trim and paint.	封住后轮眉与漆面之间的缝隙。
+leftTrim	Rear Mudguard	Left · Rear Mudguard	左后挡泥板	Reduces spray behind the rear tire.	减少后轮向后甩出的泥水。
+spareWheel	Compact spare · 17 in	Compact spare · 17 in	紧凑型备胎	Temporarily replaces a damaged road wheel.	临时替换损坏的车轮。
+spareHolder	Moulded jack holder	Moulded jack holder	千斤顶托架	Keeps the folded jack from sliding around.	防止折叠后的千斤顶滑动。
+spareJack	Scissor jack	Scissor jack	剪式千斤顶	A screw opens the linked arms to lift the vehicle.	丝杠撑开铰接臂以举升车辆。
+spareBag	Tool bag · Jack handle and wheel nut wrench	Wheel change tool bag	随车工具袋	Stores the jack handle and lug wrench together.	集中收纳千斤顶摇柄和车轮螺母扳手。
+cargoDeck	Folding cargo deck	Folding cargo deck	折叠行李厢盖板	Folds up to expose the spare and tools.	翻起后可取用备胎和工具。
+spareTrim	Deck board support and guide	Deck board support and guide	盖板支撑导轨	Supports and locates the cargo deck.	支撑行李厢盖板并为其定位。
+spareTrim	Right side deck cover	Right side deck cover	右侧行李厢盖板	Closes the right storage compartment.	盖住右侧储物格。
+spareTrim	Tool bag channel	Tool bag channel	工具袋槽	Holds the tool bag beneath the deck.	将工具袋固定在盖板下方。
+spareTrim	Spare tire cushion	Spare tire cushion	备胎缓冲垫	Reduces rattles where the spare contacts the well.	减少备胎与备胎槽接触产生的异响。
+spareTrim	Left side deck cover	Left side deck cover	左侧行李厢盖板	Closes the left storage compartment.	盖住左侧储物格。
+spareTrim	Storage recess	Storage recess	储物凹槽	Keeps small items below the cargo deck.	将小件物品收纳在行李厢盖板下。
+spareScrew	Spare wheel hold-down	Spare wheel hold-down	备胎固定螺钉	Clamps the spare wheel into its well.	将备胎压紧在备胎槽内。
+roofSkin	Left roof rail · Front seal	Left roof rail · Front seal	左行李架前密封垫	Seals around the rail mount to keep water out.	防止雨水从行李架安装点渗入。
+roofSkin	Left roof rail · Front insert	Left roof rail · Front insert	左行李架前嵌件	Provides an anchor inside the roof for the rail screw.	在车顶内为行李架螺钉提供固定点。
+roofSkin	Left roof rail · Centre front seal	Left roof rail · Centre front seal	左行李架中前密封垫	Seals around the rail mount to keep water out.	防止雨水从行李架安装点渗入。
+roofSkin	Left roof rail · Centre front insert	Left roof rail · Centre front insert	左行李架中前嵌件	Provides an anchor inside the roof for the rail screw.	在车顶内为行李架螺钉提供固定点。
+roofSkin	Left roof rail · Centre rear seal	Left roof rail · Centre rear seal	左行李架中后密封垫	Seals around the rail mount to keep water out.	防止雨水从行李架安装点渗入。
+roofSkin	Left roof rail · Centre rear insert	Left roof rail · Centre rear insert	左行李架中后嵌件	Provides an anchor inside the roof for the rail screw.	在车顶内为行李架螺钉提供固定点。
+roofSkin	Left roof rail · Rear seal	Left roof rail · Rear seal	左行李架后密封垫	Seals around the rail mount to keep water out.	防止雨水从行李架安装点渗入。
+roofSkin	Left roof rail · Rear insert	Left roof rail · Rear insert	左行李架后嵌件	Provides an anchor inside the roof for the rail screw.	在车顶内为行李架螺钉提供固定点。
+roofSkin	Right roof rail · Front seal	Right roof rail · Front seal	右行李架前密封垫	Seals around the rail mount to keep water out.	防止雨水从行李架安装点渗入。
+roofSkin	Right roof rail · Front insert	Right roof rail · Front insert	右行李架前嵌件	Provides an anchor inside the roof for the rail screw.	在车顶内为行李架螺钉提供固定点。
+roofSkin	Right roof rail · Centre front seal	Right roof rail · Centre front seal	右行李架中前密封垫	Seals around the rail mount to keep water out.	防止雨水从行李架安装点渗入。
+roofSkin	Right roof rail · Centre front insert	Right roof rail · Centre front insert	右行李架中前嵌件	Provides an anchor inside the roof for the rail screw.	在车顶内为行李架螺钉提供固定点。
+roofSkin	Right roof rail · Centre rear seal	Right roof rail · Centre rear seal	右行李架中后密封垫	Seals around the rail mount to keep water out.	防止雨水从行李架安装点渗入。
+roofSkin	Right roof rail · Centre rear insert	Right roof rail · Centre rear insert	右行李架中后嵌件	Provides an anchor inside the roof for the rail screw.	在车顶内为行李架螺钉提供固定点。
+roofSkin	Right roof rail · Rear seal	Right roof rail · Rear seal	右行李架后密封垫	Seals around the rail mount to keep water out.	防止雨水从行李架安装点渗入。
+roofSkin	Right roof rail · Rear insert	Right roof rail · Rear insert	右行李架后嵌件	Provides an anchor inside the roof for the rail screw.	在车顶内为行李架螺钉提供固定点。
+roofSkin	Roof panel and headliner	Roof panel and headliner	车顶板与顶棚	The outer panel shields the cabin while the liner covers the roof structure.	外板遮挡风雨，内衬遮盖车顶结构。
+roofRailLeft	Left roof rail · Front washer	Left roof rail · Front washer	左行李架前垫圈	Distributes screw pressure across the roof rail foot.	分散螺钉对行李架底座的压力。
+roofRailLeft	Left roof rail · Front socket screw	Left roof rail · Front socket screw	左行李架前内六角螺钉	Fastens the rail foot to the roof insert.	将行李架底座固定到车顶嵌件。
+roofRailLeft	Left roof rail · Centre front washer	Left roof rail · Centre front washer	左行李架中前垫圈	Distributes screw pressure across the roof rail foot.	分散螺钉对行李架底座的压力。
+roofRailLeft	Left roof rail · Centre front socket screw	Left roof rail · Centre front socket screw	左行李架中前内六角螺钉	Fastens the rail foot to the roof insert.	将行李架底座固定到车顶嵌件。
+roofRailLeft	Left roof rail · Centre rear washer	Left roof rail · Centre rear washer	左行李架中后垫圈	Distributes screw pressure across the roof rail foot.	分散螺钉对行李架底座的压力。
+roofRailLeft	Left roof rail · Centre rear socket screw	Left roof rail · Centre rear socket screw	左行李架中后内六角螺钉	Fastens the rail foot to the roof insert.	将行李架底座固定到车顶嵌件。
+roofRailLeft	Left roof rail · Rear washer	Left roof rail · Rear washer	左行李架后垫圈	Distributes screw pressure across the roof rail foot.	分散螺钉对行李架底座的压力。
+roofRailLeft	Left roof rail · Rear socket screw	Left roof rail · Rear socket screw	左行李架后内六角螺钉	Fastens the rail foot to the roof insert.	将行李架底座固定到车顶嵌件。
+roofRailLeft	Left · Gloss black flush rail	Left · Gloss black flush rail	左侧车顶纵轨	Provides a low-profile base for roof crossbars.	为车顶横杆提供低矮的支撑底座。
+roofRailRight	Right roof rail · Front washer	Right roof rail · Front washer	右行李架前垫圈	Distributes screw pressure across the roof rail foot.	分散螺钉对行李架底座的压力。
+roofRailRight	Right roof rail · Front socket screw	Right roof rail · Front socket screw	右行李架前内六角螺钉	Fastens the rail foot to the roof insert.	将行李架底座固定到车顶嵌件。
+roofRailRight	Right roof rail · Centre front washer	Right roof rail · Centre front washer	右行李架中前垫圈	Distributes screw pressure across the roof rail foot.	分散螺钉对行李架底座的压力。
+roofRailRight	Right roof rail · Centre front socket screw	Right roof rail · Centre front socket screw	右行李架中前内六角螺钉	Fastens the rail foot to the roof insert.	将行李架底座固定到车顶嵌件。
+roofRailRight	Right roof rail · Centre rear washer	Right roof rail · Centre rear washer	右行李架中后垫圈	Distributes screw pressure across the roof rail foot.	分散螺钉对行李架底座的压力。
+roofRailRight	Right roof rail · Centre rear socket screw	Right roof rail · Centre rear socket screw	右行李架中后内六角螺钉	Fastens the rail foot to the roof insert.	将行李架底座固定到车顶嵌件。
+roofRailRight	Right roof rail · Rear washer	Right roof rail · Rear washer	右行李架后垫圈	Distributes screw pressure across the roof rail foot.	分散螺钉对行李架底座的压力。
+roofRailRight	Right roof rail · Rear socket screw	Right roof rail · Rear socket screw	右行李架后内六角螺钉	Fastens the rail foot to the roof insert.	将行李架底座固定到车顶嵌件。
+roofRailRight	Right · Gloss black flush rail	Right · Gloss black flush rail	右侧车顶纵轨	Provides a low-profile base for roof crossbars.	为车顶横杆提供低矮的支撑底座。
+distribution	Instrument panel junction block · Body ECU	Instrument panel junction block · Body ECU	仪表板接线盒与车身电脑	Distributes cabin power and coordinates body functions such as door locking.	分配车内电源并协调车门上锁等车身功能。
+distribution	Cabin fuse panel · Mini blade fuses	Cabin fuse panel · Mini blade fuses	车内保险丝盒	Houses the fuses that protect cabin wiring from excess current.	容纳保护车内线路免受过电流损坏的保险丝。
+distribution	Cabin fuse cover	Cabin fuse cover	车内保险丝盒盖	Shields the fuses from dust and accidental contact.	防止保险丝积尘或被误触。
+distribution	Auxiliary battery · 12 V	Auxiliary battery · 12 V	12 伏辅助蓄电池	Powers control computers before the hybrid system starts.	在混动系统启动前为控制电脑供电。
+distribution	Positive terminal · Fusible link	Positive terminal · Fusible link	正极熔断器	Opens the main battery circuit if current becomes excessive.	在电流过大时切断蓄电池主电路。
+distribution	Battery negative · Body ground	Battery negative · Body ground	蓄电池负极搭铁线	Connects the battery negative terminal to the metal body.	将蓄电池负极连接到金属车身。
+distribution	Right kick panel junction	Right kick panel junction	右侧脚部接线座	Links the dashboard harness to wiring along the right side.	连接仪表板线束与右侧车身线束。
+distribution	Left kick panel junction	Left kick panel junction	左侧脚部接线座	Links the dashboard harness to wiring along the left side.	连接仪表板线束与左侧车身线束。
+wiring	Firewall · Instrument panel harness	Firewall · Instrument panel harness	前围仪表板线束	Links engine bay wiring to the dashboard through the firewall.	穿过前围板，连接发动机舱和仪表板线路。
+wiring	Cross-dash harness	Cross-dash harness	仪表板横向线束	Routes power and signals across the dashboard.	沿仪表板横向传输电力和信号。
+wiring	Combination meter	Combination meter	组合仪表	Displays vehicle speed, energy use and warning indicators.	显示车速、能量使用情况和警示信息。
+wiring	Power switch	Power switch	电源开关	Sends the driver's start or shutdown request to the hybrid controller.	将驾驶员的启动或关闭请求发给混动控制器。
+wiring	Multimedia display	Multimedia display	多媒体显示屏	Displays media controls and the reversing camera image.	显示媒体控制界面和倒车影像。
+wiring	Climate control panel	Climate control panel	空调控制面板	Sends temperature and airflow settings to the climate controller.	将温度和风量设置发送给空调控制器。
+wiring	Blower and HVAC	Blower and HVAC	鼓风机与空调	Moves conditioned air through the cabin vents.	将调节后的空气送入车厢出风口。
+wiring	Console and shift interlock	Console and shift interlock	中控台与换挡锁	Restricts shifts out of Park until release conditions are met.	在满足解锁条件后才允许移出驻车挡。
+wiring	DLC3 · Diagnostic socket	DLC3 · Diagnostic socket	DLC3 诊断接口	Connects a scan tool to the vehicle's control modules.	将诊断仪连接到车辆控制模块。
+wiring	Steering column · Spiral cable	Steering column · Spiral cable	转向柱螺旋电缆	Keeps electrical connections intact as the steering wheel turns.	方向盘转动时保持电路连接。
+wiring	Combination switch · Wipers and lights	Combination switch · Wipers and lights	雨刷与灯光组合开关	Sends wiper and lighting commands from the steering column.	从转向柱发出雨刷和灯光控制指令。
+wiring	Right kick panel junction	Right kick panel junction	右侧脚部接线座	Joins the dashboard wiring to the side harness.	连接仪表板线路和侧面线束。
+wiring	Right front door connector	Right front door connector	右前门接头	Connects the front door wiring to the body harness.	将前门线路连接到车身线束。
+wiring	Right sill and rear body harness	Right sill and rear body harness	右门槛与后车身线束	Carries power and signals along the sill to the rear body.	沿门槛向车身后部传输电力和信号。
+wiring	Right rear door connector	Right rear door connector	右后门接头	Connects rear door wiring to the body harness.	将后门线路连接到车身线束。
+wiring	Right front seat harness	Right front seat harness	右前排座椅线束	Connects seat equipment while allowing seat adjustment.	在座椅移动时保持座椅设备的电气连接。
+wiring	Right fuel level sender	Right fuel level sender	右油位传感器	Converts the fuel level into a signal for the gauge.	将油位转换为燃油表信号。
+wiring	Right rear lamp connector	Right rear lamp connector	右后灯接头	Connects the rear light assembly to the body wiring.	将后灯总成连接到车身线路。
+wiring	Right liftgate feed	Right liftgate feed	右尾门供电线	Carries power from the body to liftgate equipment.	为尾门设备输送电力。
+wiring	Right liftgate entry seal	Right liftgate entry seal	右尾门穿线密封件	Keeps water out where wiring enters the liftgate.	防止雨水从尾门穿线孔进入。
+wiring	Right front door · Latch actuator	Right front door · Latch actuator	右前门 · 门锁执行器	Moves the lock mechanism in response to a central locking signal.	根据中控锁信号驱动车锁机构。
+wiring	Right front door · Hinge boot	Right front door · Hinge boot	右前门铰链护套	Protects wires as they flex with door movement.	保护随车门开合弯曲的线束。
+wiring	Right front door · Speaker	Right front door · Speaker	右前门扬声器	Converts audio signals into sound inside the cabin.	将音频信号转换为车内声音。
+wiring	Right front door · Window lift motor	Right front door · Window lift motor	右前门车窗电机	Drives the regulator to raise or lower the glass.	驱动升降器升降车窗玻璃。
+wiring	Right front door · Window switch	Right front door · Window switch	右前门车窗开关	Sends a request to move the window up or down.	发出升降车窗的指令。
+wiring	Right front door · Mirror adjustment and turn signal	Right mirror adjustment and turn signal	右侧外后视镜调节与转向灯	Powers mirror adjustment and the turn signal in the mirror housing.	为后视镜调节机构和镜壳转向灯供电。
+wiring	Right rear door · Latch actuator	Right rear door · Latch actuator	右后门 · 门锁执行器	Moves the lock mechanism in response to a central locking signal.	根据中控锁信号驱动车锁机构。
+wiring	Right rear door · Hinge boot	Right rear door · Hinge boot	右后门铰链护套	Protects wires as they flex with door movement.	保护随车门开合弯曲的线束。
+wiring	Right rear door · Speaker	Right rear door · Speaker	右后门扬声器	Converts audio signals into sound inside the cabin.	将音频信号转换为车内声音。
+wiring	Right rear door · Window lift motor	Right rear door · Window lift motor	右后门车窗电机	Drives the regulator to raise or lower the glass.	驱动升降器升降车窗玻璃。
+wiring	Right rear door · Window switch	Right rear door · Window switch	右后门车窗开关	Sends a request to move the window up or down.	发出升降车窗的指令。
+wiring	Left kick panel junction	Left kick panel junction	左侧脚部接线座	Joins the dashboard wiring to the side harness.	连接仪表板线路和侧面线束。
+wiring	Left front door connector	Left front door connector	左前门接头	Connects the front door wiring to the body harness.	将前门线路连接到车身线束。
+wiring	Left sill and rear body harness	Left sill and rear body harness	左门槛与后车身线束	Carries power and signals along the sill to the rear body.	沿门槛向车身后部传输电力和信号。
+wiring	Left rear door connector	Left rear door connector	左后门接头	Connects rear door wiring to the body harness.	将后门线路连接到车身线束。
+wiring	Left front seat harness	Left front seat harness	左前排座椅线束	Connects seat equipment while allowing seat adjustment.	在座椅移动时保持座椅设备的电气连接。
+wiring	Left fuel level sender	Left fuel level sender	左油位传感器	Converts the fuel level into a signal for the gauge.	将油位转换为燃油表信号。
+wiring	Left rear lamp connector	Left rear lamp connector	左后灯接头	Connects the rear light assembly to the body wiring.	将后灯总成连接到车身线路。
+wiring	Left liftgate feed	Left liftgate feed	左尾门供电线	Carries power from the body to liftgate equipment.	为尾门设备输送电力。
+wiring	Left liftgate entry seal	Left liftgate entry seal	左尾门穿线密封件	Keeps water out where wiring enters the liftgate.	防止雨水从尾门穿线孔进入。
+wiring	Left front door · Latch actuator	Left front door · Latch actuator	左前门 · 门锁执行器	Moves the lock mechanism in response to a central locking signal.	根据中控锁信号驱动车锁机构。
+wiring	Left front door · Hinge boot	Left front door · Hinge boot	左前门铰链护套	Protects wires as they flex with door movement.	保护随车门开合弯曲的线束。
+wiring	Left front door · Speaker	Left front door · Speaker	左前门扬声器	Converts audio signals into sound inside the cabin.	将音频信号转换为车内声音。
+wiring	Left front door · Window lift motor	Left front door · Window lift motor	左前门车窗电机	Drives the regulator to raise or lower the glass.	驱动升降器升降车窗玻璃。
+wiring	Left front door · Window switch	Left front door · Window switch	左前门车窗开关	Sends a request to move the window up or down.	发出升降车窗的指令。
+wiring	Left front door · Mirror adjustment and turn signal	Left mirror adjustment and turn signal	左侧外后视镜调节与转向灯	Powers mirror adjustment and the turn signal in the mirror housing.	为后视镜调节机构和镜壳转向灯供电。
+wiring	Left rear door · Latch actuator	Left rear door · Latch actuator	左后门 · 门锁执行器	Moves the lock mechanism in response to a central locking signal.	根据中控锁信号驱动车锁机构。
+wiring	Left rear door · Hinge boot	Left rear door · Hinge boot	左后门铰链护套	Protects wires as they flex with door movement.	保护随车门开合弯曲的线束。
+wiring	Left rear door · Speaker	Left rear door · Speaker	左后门扬声器	Converts audio signals into sound inside the cabin.	将音频信号转换为车内声音。
+wiring	Left rear door · Window lift motor	Left rear door · Window lift motor	左后门车窗电机	Drives the regulator to raise or lower the glass.	驱动升降器升降车窗玻璃。
+wiring	Left rear door · Window switch	Left rear door · Window switch	左后门车窗开关	Sends a request to move the window up or down.	发出升降车窗的指令。
+wiring	Liftgate · Right perimeter harness	Liftgate · Right perimeter harness	尾门右边缘线束	Routes wiring around the rear glass to liftgate equipment.	绕过后窗玻璃连接尾门设备。
+wiring	Liftgate · Right roof boot	Liftgate · Right roof boot	尾门右车顶线束护套	Protects the wiring at the moving roof hinge.	保护车顶铰链活动处的线束。
+wiring	Liftgate · Right reverse lamp	Liftgate · Right reverse lamp	尾门右倒车灯	Lights the area behind the car when reversing.	倒车时照亮车后区域。
+wiring	Liftgate · Right plate lamp	Liftgate · Right plate lamp	尾门右牌照灯	Illuminates the rear license plate.	照亮后车牌。
+wiring	Liftgate · Rear wiper motor	Liftgate · Rear wiper motor	后雨刷电机	Drives the wiper across the rear window.	驱动雨刷扫过后窗。
+wiring	Liftgate · High-mounted stop lamp	Liftgate · High-mounted stop lamp	高位制动灯	Signals braking above the rear window.	从后窗上方发出制动信号。
+wiring	Liftgate · Left perimeter harness	Liftgate · Left perimeter harness	尾门左边缘线束	Routes wiring around the rear glass to liftgate equipment.	绕过后窗玻璃连接尾门设备。
+wiring	Liftgate · Left roof boot	Liftgate · Left roof boot	尾门左车顶线束护套	Protects the wiring at the moving roof hinge.	保护车顶铰链活动处的线束。
+wiring	Liftgate · Left reverse lamp	Liftgate · Left reverse lamp	尾门左倒车灯	Lights the area behind the car when reversing.	倒车时照亮车后区域。
+wiring	Liftgate · Left plate lamp	Liftgate · Left plate lamp	尾门左牌照灯	Illuminates the rear license plate.	照亮后车牌。
+wiring	Liftgate · Lock actuator	Liftgate · Lock actuator	尾门锁执行器	Releases the liftgate latch on an electrical command.	接到电信号后释放尾门锁扣。
+wiring	Liftgate · Backup camera	Liftgate · Backup camera	尾门倒车摄像头	Sends a rear view to the dashboard display.	向中控屏传送车后影像。
+wiring	Auxiliary battery · 12 V feed	Auxiliary battery · 12 V feed	辅助蓄电池供电线	Carries low-voltage power to the vehicle's distribution circuits.	向车辆配电电路输送低压电力。
+wiring	Positive terminal · Fusible link	Positive terminal · Fusible link	蓄电池正极熔断器	Disconnects the battery feed during excessive current flow.	在电流过大时切断蓄电池供电线路。
+roofWiring	A-pillar and headliner harness	A-pillar and headliner harness	前柱与顶棚线束	Carries wiring from the dashboard up to the roof.	沿前柱将仪表板线路引至车顶。
+roofWiring	Roof rail · Rear dome lamp	Roof rail · Rear dome lamp	后排顶灯	Lights the rear seating area from above.	从上方照亮后排座椅区域。
+roofWiring	Rearview mirror and front camera	Rearview mirror and front camera	内后视镜与前视摄像头	Routes wiring to equipment at the top of the windshield.	为前挡风玻璃上方的设备引入线路。
+engineHardware	Engine room junction block	Engine room junction block	发动机舱接线盒	Distributes power through underhood fuses and relays.	通过发动机舱保险丝和继电器分配电力。
+engineHardware	Fuse and relay box lid	Fuse and relay box lid	保险丝与继电器盒盖	Shields the electrical contacts from dirt and splash.	阻挡污物和水滴接触电气触点。
+engineHardware	Fuse socket carrier	Fuse socket carrier	保险丝插座支架	Holds the fuse terminals in their slots.	将保险丝端子固定在插槽中。
+engineHardware	Blade fuse 1	Blade fuse 1	插片保险丝 1	Its metal strip melts to open the circuit if current rises too high.	电流过大时，内部金属片熔断并切断电路。
+engineHardware	Blade fuse 2	Blade fuse 2	插片保险丝 2	Its metal strip melts to open the circuit if current rises too high.	电流过大时，内部金属片熔断并切断电路。
+engineHardware	Blade fuse 3	Blade fuse 3	插片保险丝 3	Its metal strip melts to open the circuit if current rises too high.	电流过大时，内部金属片熔断并切断电路。
+engineHardware	Blade fuse 4	Blade fuse 4	插片保险丝 4	Its metal strip melts to open the circuit if current rises too high.	电流过大时，内部金属片熔断并切断电路。
+engineHardware	Blade fuse 5	Blade fuse 5	插片保险丝 5	Its metal strip melts to open the circuit if current rises too high.	电流过大时，内部金属片熔断并切断电路。
+engineHardware	Blade fuse 6	Blade fuse 6	插片保险丝 6	Its metal strip melts to open the circuit if current rises too high.	电流过大时，内部金属片熔断并切断电路。
+engineHardware	Blade fuse 7	Blade fuse 7	插片保险丝 7	Its metal strip melts to open the circuit if current rises too high.	电流过大时，内部金属片熔断并切断电路。
+engineHardware	Blade fuse 8	Blade fuse 8	插片保险丝 8	Its metal strip melts to open the circuit if current rises too high.	电流过大时，内部金属片熔断并切断电路。
+engineHardware	Blade fuse 9	Blade fuse 9	插片保险丝 9	Its metal strip melts to open the circuit if current rises too high.	电流过大时，内部金属片熔断并切断电路。
+engineHardware	Blade fuse 10	Blade fuse 10	插片保险丝 10	Its metal strip melts to open the circuit if current rises too high.	电流过大时，内部金属片熔断并切断电路。
+engineHardware	Blade fuse 11	Blade fuse 11	插片保险丝 11	Its metal strip melts to open the circuit if current rises too high.	电流过大时，内部金属片熔断并切断电路。
+engineHardware	Blade fuse 12	Blade fuse 12	插片保险丝 12	Its metal strip melts to open the circuit if current rises too high.	电流过大时，内部金属片熔断并切断电路。
+engineHardware	Blade fuse 13	Blade fuse 13	插片保险丝 13	Its metal strip melts to open the circuit if current rises too high.	电流过大时，内部金属片熔断并切断电路。
+engineHardware	Blade fuse 14	Blade fuse 14	插片保险丝 14	Its metal strip melts to open the circuit if current rises too high.	电流过大时，内部金属片熔断并切断电路。
+engineHardware	Blade fuse 15	Blade fuse 15	插片保险丝 15	Its metal strip melts to open the circuit if current rises too high.	电流过大时，内部金属片熔断并切断电路。
+engineHardware	Blade fuse 16	Blade fuse 16	插片保险丝 16	Its metal strip melts to open the circuit if current rises too high.	电流过大时，内部金属片熔断并切断电路。
+engineHardware	Blade fuse 17	Blade fuse 17	插片保险丝 17	Its metal strip melts to open the circuit if current rises too high.	电流过大时，内部金属片熔断并切断电路。
+engineHardware	Blade fuse 18	Blade fuse 18	插片保险丝 18	Its metal strip melts to open the circuit if current rises too high.	电流过大时，内部金属片熔断并切断电路。
+engineHardware	Blade fuse 19	Blade fuse 19	插片保险丝 19	Its metal strip melts to open the circuit if current rises too high.	电流过大时，内部金属片熔断并切断电路。
+engineHardware	Blade fuse 20	Blade fuse 20	插片保险丝 20	Its metal strip melts to open the circuit if current rises too high.	电流过大时，内部金属片熔断并切断电路。
+engineHardware	Blade fuse 21	Blade fuse 21	插片保险丝 21	Its metal strip melts to open the circuit if current rises too high.	电流过大时，内部金属片熔断并切断电路。
+engineHardware	Blade fuse 22	Blade fuse 22	插片保险丝 22	Its metal strip melts to open the circuit if current rises too high.	电流过大时，内部金属片熔断并切断电路。
+engineHardware	Blade fuse 23	Blade fuse 23	插片保险丝 23	Its metal strip melts to open the circuit if current rises too high.	电流过大时，内部金属片熔断并切断电路。
+engineHardware	Blade fuse 24	Blade fuse 24	插片保险丝 24	Its metal strip melts to open the circuit if current rises too high.	电流过大时，内部金属片熔断并切断电路。
+engineHardware	Blade fuse 25	Blade fuse 25	插片保险丝 25	Its metal strip melts to open the circuit if current rises too high.	电流过大时，内部金属片熔断并切断电路。
+engineHardware	Blade fuse 26	Blade fuse 26	插片保险丝 26	Its metal strip melts to open the circuit if current rises too high.	电流过大时，内部金属片熔断并切断电路。
+engineHardware	Blade fuse 27	Blade fuse 27	插片保险丝 27	Its metal strip melts to open the circuit if current rises too high.	电流过大时，内部金属片熔断并切断电路。
+engineHardware	Blade fuse 28	Blade fuse 28	插片保险丝 28	Its metal strip melts to open the circuit if current rises too high.	电流过大时，内部金属片熔断并切断电路。
+engineHardware	Blade fuse 29	Blade fuse 29	插片保险丝 29	Its metal strip melts to open the circuit if current rises too high.	电流过大时，内部金属片熔断并切断电路。
+engineHardware	Blade fuse 30	Blade fuse 30	插片保险丝 30	Its metal strip melts to open the circuit if current rises too high.	电流过大时，内部金属片熔断并切断电路。
+engineHardware	Plug-in relay 1	Plug-in relay 1	插接式继电器 1	A small control current switches a higher-current circuit.	用较小的控制电流接通或断开大电流电路。
+engineHardware	Plug-in relay 2	Plug-in relay 2	插接式继电器 2	A small control current switches a higher-current circuit.	用较小的控制电流接通或断开大电流电路。
+engineHardware	Plug-in relay 3	Plug-in relay 3	插接式继电器 3	A small control current switches a higher-current circuit.	用较小的控制电流接通或断开大电流电路。
+engineHardware	Plug-in relay 4	Plug-in relay 4	插接式继电器 4	A small control current switches a higher-current circuit.	用较小的控制电流接通或断开大电流电路。
+engineHardware	Plug-in relay 5	Plug-in relay 5	插接式继电器 5	A small control current switches a higher-current circuit.	用较小的控制电流接通或断开大电流电路。
+engineHardware	Plug-in relay 6	Plug-in relay 6	插接式继电器 6	A small control current switches a higher-current circuit.	用较小的控制电流接通或断开大电流电路。
+engineHardware	Jump terminal cap	Jump terminal cap	搭电端子保护盖	Insulates the positive jump terminal against accidental contact.	遮盖搭电正极端子，防止误触。
+engineHardware	Engine control module	Engine control module	发动机控制模块	Uses sensor readings to control fuel injection and ignition timing.	根据传感器信号控制喷油和点火时机。
+engineHardware	Ignition coil 1	Ignition coil 1	点火线圈 1	Raises voltage to produce a spark across the spark plug gap.	升高电压，让火花塞间隙产生电火花。
+engineHardware	Ignition coil 2	Ignition coil 2	点火线圈 2	Raises voltage to produce a spark across the spark plug gap.	升高电压，让火花塞间隙产生电火花。
+engineHardware	Ignition coil 3	Ignition coil 3	点火线圈 3	Raises voltage to produce a spark across the spark plug gap.	升高电压，让火花塞间隙产生电火花。
+engineHardware	Ignition coil 4	Ignition coil 4	点火线圈 4	Raises voltage to produce a spark across the spark plug gap.	升高电压，让火花塞间隙产生电火花。
+engineHardware	Intake cam position sensor	Intake cam position sensor	进气凸轮轴位置传感器	Reports intake cam angle so the controller can adjust valve timing.	反馈进气凸轮轴角度，供控制器调节配气正时。
+engineHardware	Crankshaft position sensor	Crankshaft position sensor	曲轴位置传感器	Reports engine speed and crank angle for precise spark and injection timing.	反馈转速和曲轴角度，帮助确定点火和喷油时机。
+engineHardware	Coolant temperature sensor	Coolant temperature sensor	冷却液温度传感器	Tracks coolant temperature for engine and cooling control.	监测冷却液温度，供发动机和冷却系统控制使用。
+engineHardware	Mass airflow sensor	Mass airflow sensor	空气流量计	Measures incoming air mass so the engine can meter fuel.	测量进气质量，帮助发动机确定喷油量。
+engineHardware	Auxiliary positive terminal	Auxiliary positive terminal	辅助正极端子	Provides an underhood connection to the low-voltage positive supply.	在发动机舱内提供低压正极连接点。
+engineHardware	ECM bracket 1	ECM bracket 1	发动机电脑1号支架	Holds the engine controller in the engine bay.	将发动机控制模块支撑在发动机舱内。
+engineHardware	ECM bracket 1 screws	ECM bracket 1 screws	发动机电脑1号支架安装螺钉	Secure the controller case to the bracket.	将控制模块外壳固定到支架上。
+engineHardware	ECM bracket 1 foot bolt	ECM bracket 1 foot bolt	发动机电脑1号支架底座螺栓	Fastens the controller bracket to the body.	将控制模块支架固定到车身上。
+engineHardware	ECM bracket 2	ECM bracket 2	发动机电脑2号支架	Holds the engine controller in the engine bay.	将发动机控制模块支撑在发动机舱内。
+engineHardware	ECM bracket 2 screws	ECM bracket 2 screws	发动机电脑2号支架安装螺钉	Secure the controller case to the bracket.	将控制模块外壳固定到支架上。
+engineHardware	ECM bracket 2 foot bolt	ECM bracket 2 foot bolt	发动机电脑2号支架底座螺栓	Fastens the controller bracket to the body.	将控制模块支架固定到车身上。
+engineWiring	ECM lever connector A	ECM lever connector A	发动机电脑锁杆插头 A	A lever seats and locks the wiring plug into the engine controller.	用锁杆将线束插头压入发动机电脑并锁定。
+engineWiring	ECM lever connector B	ECM lever connector B	发动机电脑锁杆插头 B	A lever locks the second harness plug into the controller.	用锁杆将第二组线束插头锁在控制模块上。
+engineWiring	Firewall grommet	Firewall grommet	前围穿线护圈	Seals the firewall opening and protects wires from sharp edges.	密封前围穿线孔并防止边缘磨损线束。
+engineWiring	Auxiliary battery feed	Auxiliary battery feed	辅助蓄电池供电线	Connects the low-voltage supply to the engine bay circuits.	将低压电源连接至发动机舱电路。
+engineWiring	Engine room main harness	Engine room main harness	发动机舱主线束	Groups engine bay power and signal wires into a protected bundle.	将发动机舱电源线和信号线集束保护。
+engineWiring	Right front harness coupling	Right front harness coupling	右前线束接头	Joins the main loom to the front wiring branch.	连接主线束和前部支线束。
+engineWiring	Right apron connector 1	Right apron connector 1	右翼子板内侧接头 1	Links a branch of wiring along the inner fender to the main loom.	将翼子板内侧支线束连接到主线束。
+engineWiring	Right apron connector 2	Right apron connector 2	右翼子板内侧接头 2	Links a branch of wiring along the inner fender to the main loom.	将翼子板内侧支线束连接到主线束。
+engineWiring	Right apron connector 3	Right apron connector 3	右翼子板内侧接头 3	Links a branch of wiring along the inner fender to the main loom.	将翼子板内侧支线束连接到主线束。
+engineWiring	Right apron connector 4	Right apron connector 4	右翼子板内侧接头 4	Links a branch of wiring along the inner fender to the main loom.	将翼子板内侧支线束连接到主线束。
+engineWiring	Right apron ground	Right apron ground	右翼子板内侧搭铁点	Connects the wiring return path to the metal body.	将线路的回流端连接到金属车身。
+engineWiring	Right loom support	Right loom support	右线束支座	Keeps the loom away from moving parts and rough edges.	使线束避开活动部件和粗糙边缘。
+engineWiring	Left front harness coupling	Left front harness coupling	左前线束接头	Joins the main loom to the front wiring branch.	连接主线束和前部支线束。
+engineWiring	Left apron connector 1	Left apron connector 1	左翼子板内侧接头 1	Links a branch of wiring along the inner fender to the main loom.	将翼子板内侧支线束连接到主线束。
+engineWiring	Left apron connector 2	Left apron connector 2	左翼子板内侧接头 2	Links a branch of wiring along the inner fender to the main loom.	将翼子板内侧支线束连接到主线束。
+engineWiring	Left apron connector 3	Left apron connector 3	左翼子板内侧接头 3	Links a branch of wiring along the inner fender to the main loom.	将翼子板内侧支线束连接到主线束。
+engineWiring	Left apron connector 4	Left apron connector 4	左翼子板内侧接头 4	Links a branch of wiring along the inner fender to the main loom.	将翼子板内侧支线束连接到主线束。
+engineWiring	Left apron ground	Left apron ground	左翼子板内侧搭铁点	Connects the wiring return path to the metal body.	将线路的回流端连接到金属车身。
+engineWiring	Left loom support	Left loom support	左线束支座	Keeps the loom away from moving parts and rough edges.	使线束避开活动部件和粗糙边缘。
+engineWiring	Ignition coil harness	Ignition coil harness	点火线圈线束	Routes power and ignition commands to the coils.	为点火线圈输送电力和点火指令。
+engineWiring	Coil connector 1	Coil connector 1	点火线圈接头 1	Links the ignition coil to its power and control wires.	连接点火线圈的供电线和控制线。
+engineWiring	Coil connector 2	Coil connector 2	点火线圈接头 2	Links the ignition coil to its power and control wires.	连接点火线圈的供电线和控制线。
+engineWiring	Coil connector 3	Coil connector 3	点火线圈接头 3	Links the ignition coil to its power and control wires.	连接点火线圈的供电线和控制线。
+engineWiring	Coil connector 4	Coil connector 4	点火线圈接头 4	Links the ignition coil to its power and control wires.	连接点火线圈的供电线和控制线。
+engineWiring	Front lighting and horn harness	Front lighting and horn harness	前灯与喇叭线束	Carries power across the front end to the lamps and horns.	沿车头向灯具和喇叭供电。
+engineWiring	High tone horn	High tone horn	高音喇叭	Produces one of the two tones of the warning horn.	发出双音喇叭中的一个音调。
+engineWiring	High tone horn plug	High tone horn plug	高音喇叭插头	Connects the horn to its power circuit.	将喇叭连接到供电电路。
+engineWiring	Right headlamp connector outer branch	Right headlamp connector outer branch	右前灯外侧支线	Routes wiring to the outer end of the headlamp.	将线路引至前灯外侧。
+engineWiring	Right headlamp connector	Right headlamp connector	右前灯接头	Connects the headlamp assembly to the front harness.	将前灯总成连接至前部线束。
+engineWiring	Low tone horn	Low tone horn	低音喇叭	Produces one of the two tones of the warning horn.	发出双音喇叭中的一个音调。
+engineWiring	Low tone horn plug	Low tone horn plug	低音喇叭插头	Connects the horn to its power circuit.	将喇叭连接到供电电路。
+engineWiring	Left headlamp connector outer branch	Left headlamp connector outer branch	左前灯外侧支线	Routes wiring to the outer end of the headlamp.	将线路引至前灯外侧。
+engineWiring	Left headlamp connector	Left headlamp connector	左前灯接头	Connects the headlamp assembly to the front harness.	将前灯总成连接至前部线束。
+engineWiring	Outside temperature sensor	Outside temperature sensor	车外温度传感器	Measures ambient air temperature for the display and climate system.	测量车外气温，供仪表和空调系统使用。
+engineWiring	Outside temperature sensor plug	Outside temperature sensor plug	车外温度传感器插头	Connects the outside temperature sensor to the harness.	将车外温度传感器接入线束。
+engineWiring	Outside temperature sensor lead	Outside temperature sensor lead	车外温度传感器引线	Carries the outside temperature signal back to the controller.	将车外温度信号传回控制器。
+engineWiring	Intake cam position sensor plug	Intake cam position sensor plug	进气凸轮轴位置传感器插头	Connects the intake cam angle sensor to the harness.	将进气凸轮轴位置传感器接入线束。
+engineWiring	Intake cam position sensor lead	Intake cam position sensor lead	进气凸轮轴位置传感器引线	Carries the intake cam angle signal back to the controller.	将进气凸轮轴角度信号传回控制器。
+engineWiring	Crankshaft position sensor plug	Crankshaft position sensor plug	曲轴位置传感器插头	Connects the crank position sensor to the harness.	将曲轴位置传感器接入线束。
+engineWiring	Crankshaft position sensor lead	Crankshaft position sensor lead	曲轴位置传感器引线	Carries the crank position signal back to the controller.	将曲轴位置信号传回控制器。
+engineWiring	Coolant temperature sensor plug	Coolant temperature sensor plug	冷却液温度传感器插头	Connects the coolant temperature sensor to the harness.	将冷却液温度传感器接入线束。
+engineWiring	Coolant temperature sensor lead	Coolant temperature sensor lead	冷却液温度传感器引线	Carries the coolant temperature signal back to the controller.	将冷却液温度信号传回控制器。
+engineWiring	Mass airflow sensor plug	Mass airflow sensor plug	空气流量计插头	Connects the air mass sensor to the harness.	将空气流量计接入线束。
+engineWiring	Mass airflow sensor lead	Mass airflow sensor lead	空气流量计引线	Carries the air mass signal back to the controller.	将进气质量信号传回控制器。
+engineWiring	Right apron ground bolt	Right apron ground bolt	右搭铁螺栓	Clamps the ground terminal against the metal body.	将搭铁端子压紧在金属车身上。
+engineWiring	Right loom support bolt	Right loom support bolt	右线束支座螺栓	Fastens the wiring support to the inner fender.	将线束支座固定到翼子板内侧。
+engineWiring	Left apron ground bolt	Left apron ground bolt	左搭铁螺栓	Clamps the ground terminal against the metal body.	将搭铁端子压紧在金属车身上。
+engineWiring	Left loom support bolt	Left loom support bolt	左线束支座螺栓	Fastens the wiring support to the inner fender.	将线束支座固定到翼子板内侧。
+engineWiring	High tone horn bracket	High tone horn bracket	高音喇叭支架	Supports the horn behind the front fascia.	在前脸饰板后方支撑喇叭。
+engineWiring	High tone horn bolt	High tone horn bolt	高音喇叭螺栓	Secures the horn at its mounting bracket.	将喇叭固定在安装支架上。
+engineWiring	Low tone horn bracket	Low tone horn bracket	低音喇叭支架	Supports the horn behind the front fascia.	在前脸饰板后方支撑喇叭。
+engineWiring	Low tone horn bolt	Low tone horn bolt	低音喇叭螺栓	Secures the horn at its mounting bracket.	将喇叭固定在安装支架上。
+forwardCamera	Windshield camera mounting shoe	Windshield camera mounting shoe	前视摄像头安装座	Locates the camera against the windshield.	在前挡风玻璃上为摄像头定位。
+forwardCamera	Forward camera · Glare hood	Forward camera · Glare hood	前视摄像头遮光罩	Blocks dashboard reflections from the lens.	阻挡仪表板反光进入镜头。
+forwardCamera	Toyota Safety Sense · Forward camera	Toyota Safety Sense · Forward camera	丰田安全系统前视摄像头	Captures the road ahead to help identify lane markings and vehicles.	拍摄前方道路，帮助识别车道线和车辆。
+forwardCamera	Forward camera · Sensor PCB	Forward camera · Sensor PCB	前视摄像头感光电路板	Converts the focused image into an electronic signal.	将镜头形成的图像转换为电子信号。
+forwardCamera	Forward camera · Optical filter	Forward camera · Optical filter	前视摄像头滤光片	Filters incoming light before it reaches the image sensor.	过滤到达图像传感器前的光线。
+forwardCamera	Forward camera · Lens barrel	Forward camera · Lens barrel	前视摄像头镜筒	Keeps the lens aligned with the image sensor.	保持镜头与图像传感器对齐。
+forwardCamera	Forward camera · Lens retainer	Forward camera · Lens retainer	前视摄像头镜头固定环	Holds the optical elements inside the barrel.	将镜片固定在镜筒内。
+forwardCamera	Forward camera connector	Forward camera connector	前视摄像头接头	Links the camera to vehicle power and signal wiring.	将摄像头连接至供电和信号线路。
+forwardCamera	Forward camera · Lens element	Forward camera · Lens element	前视摄像头镜片	Focuses incoming light onto the image sensor.	将入射光聚焦到图像传感器上。
+backupCamera	Backup camera	Backup camera	倒车摄像头	Shows the area behind the liftgate on the cabin display.	将尾门后方画面显示在车内屏幕上。
+backupCamera	Backup camera · Sensor PCB	Backup camera · Sensor PCB	倒车摄像头感光电路板	Converts the focused image into an electronic signal.	将镜头形成的图像转换为电子信号。
+backupCamera	Backup camera · Optical filter	Backup camera · Optical filter	倒车摄像头滤光片	Filters incoming light before it reaches the image sensor.	过滤到达图像传感器前的光线。
+backupCamera	Backup camera · Lens barrel	Backup camera · Lens barrel	倒车摄像头镜筒	Keeps the lens aligned with the image sensor.	保持镜头与图像传感器对齐。
+backupCamera	Backup camera · Lens retainer	Backup camera · Lens retainer	倒车摄像头镜头固定环	Holds the optical elements inside the barrel.	将镜片固定在镜筒内。
+backupCamera	Backup camera mounting bracket	Backup camera mounting bracket	倒车摄像头支架	Sets the camera's viewing angle on the liftgate.	确定摄像头在尾门上的观察角度。
+backupCamera	Backup camera mounting screws	Backup camera mounting screws	倒车摄像头安装螺钉	Keep the camera fixed to its bracket.	将摄像头固定在支架上。
+backupCamera	Backup camera connector	Backup camera connector	倒车摄像头接头	Links the camera to vehicle power and signal wiring.	将摄像头连接至供电和信号线路。
+backupCamera	Backup camera · Lens element	Backup camera · Lens element	倒车摄像头镜片	Focuses incoming light onto the image sensor.	将入射光聚焦到图像传感器上。
+frontRadar	Millimeter-wave radar	Millimeter-wave radar	前毫米波雷达	Estimates distance and relative speed of vehicles ahead.	估算与前车的距离和相对速度。
+frontRadar	Millimeter-wave radar connector	Millimeter-wave radar connector	前雷达接头	Provides power and a signal path for the radar sensor.	为雷达传感器提供电力和信号通路。
+frontRadar	Millimeter-wave radar bracket	Millimeter-wave radar bracket	前雷达支架	Keeps the sensor pointed in its intended direction.	使传感器保持预定朝向。
+rightRadar	Right · Blind spot radar	Right · Blind spot radar	右侧盲区雷达	Detects vehicles approaching or alongside the rear corner.	探测接近车尾侧方或位于该区域的车辆。
+rightRadar	Right · Blind spot radar connector	Right · Blind spot radar connector	右侧雷达接头	Provides power and a signal path for the radar sensor.	为雷达传感器提供电力和信号通路。
+rightRadar	Right · Blind spot radar bracket	Right · Blind spot radar bracket	右侧雷达支架	Keeps the sensor pointed in its intended direction.	使传感器保持预定朝向。
+leftRadar	Left · Blind spot radar	Left · Blind spot radar	左侧盲区雷达	Detects vehicles approaching or alongside the rear corner.	探测接近车尾侧方或位于该区域的车辆。
+leftRadar	Left · Blind spot radar connector	Left · Blind spot radar connector	左侧雷达接头	Provides power and a signal path for the radar sensor.	为雷达传感器提供电力和信号通路。
+leftRadar	Left · Blind spot radar bracket	Left · Blind spot radar bracket	左侧雷达支架	Keeps the sensor pointed in its intended direction.	使传感器保持预定朝向。
+frontLeft	Driver door · Stamped inner door panel	Left front door · Stamped inner panel	左前门 · 冲压内板	Supports the window mechanism, latch and trim.	支撑车窗机构、门锁和内饰板。
+frontLeft	Driver door · Garnish retainer	Left front door · Garnish retainer	左前门 · 饰板固定扣	Anchors the decorative trim to the door.	将装饰件扣在门板上。
+frontLeft	Driver door · Door weatherstrip	Left front door · Weatherstrip	左前门 · 密封条	Compresses against the body to reduce drafts and water entry.	压紧车身以减少漏风和渗水。
+frontLeft	Driver door · Window regulator	Left front door · Window regulator	左前门 · 车窗升降器	Converts motor rotation into up-and-down glass movement.	将电机旋转转化为车窗玻璃的升降运动。
+frontLeft	Driver door · Window lift motor	Left front door · Window lift motor	左前门 · 车窗电机	Powers the window regulator in both directions.	双向驱动车窗升降器。
+frontLeft	Driver door · Door speaker	Left front door · Speaker	左前门 · 扬声器	Turns electrical audio signals into sound.	将音频电信号转换为声音。
+frontLeft	Driver door · Latch actuator and cable	Left front door · Latch actuator and cable	左前门 · 门锁执行器与拉索	Operate the door latch from the lock control and handle.	将门锁和把手的动作传递至锁扣。
+frontLeft	Driver door · Door harness and grommet	Left front door · Harness and grommet	左前门 · 线束与护圈	Carry power and signals through a protected door opening.	穿过带护圈的门板开口输送电力和信号。
+frontLeft	Driver door · Check strap	Left front door · Check strap	左前门 · 限位器	Limits opening travel and helps hold the door partway open.	限制开门角度并帮助车门停在半开位置。
+frontLeft	Driver door · Side impact beam	Left front door · Side impact beam	左前门 · 防撞梁	Spreads side impact loads across the door structure.	将侧面碰撞载荷分散到车门结构。
+frontLeft	Driver door · Speaker fastener	Left front door · Speaker fastener	左前门 · 扬声器紧固件	Secures the speaker frame to the door.	将扬声器框架固定在门板上。
+frontLeft	Driver door · Door hinge leaf	Left front door · Hinge leaf	左前门 · 铰链叶片	Connects the door to its hinge pivot.	将车门连接到铰链转轴。
+frontLeft	Driver door · Hinge pin	Left front door · Hinge pin	左前门 · 铰链销	Forms the pivot that the door swings around.	作为车门开合的转轴。
+frontLeft	Driver door · Hinge bolt	Left front door · Hinge bolt	左前门 · 铰链螺栓	Secures the hinge to its mounting surface.	将铰链固定到安装面。
+frontLeft	Driver door · Fixed door glass	Left front door · Fixed glass	左前门 · 固定玻璃	Closes the stationary portion of the window opening.	封闭车窗开口的固定部分。
+frontLeft	Driver door · Sliding window glass	Left front door · Sliding window glass	左前门 · 升降玻璃	Moves in the guide channels to open or close the window.	沿导槽升降以开关车窗。
+frontLeft	Driver door · Body hinge bracket	Left front door · Body hinge bracket	左前门 · 车身铰链座	Anchors the hinge to the door pillar.	将铰链固定在门柱上。
+frontLeft	Driver door · Outer door skin	Left front door · Outer skin	左前门 · 外板	Forms the painted outer surface of the door.	构成车门外侧的喷漆表面。
+frontLeft	Driver door · Lower door molding	Left front door · Lower molding	左前门 · 下饰板	Protects the lower door edge from road debris.	保护车门下缘免受砂石冲击。
+frontLeft	Driver door · Body side molding	Left front door · Body side molding	左前门 · 侧防擦条	Helps shield the door surface from minor contact.	减少轻微碰擦对门板的损伤。
+frontLeft	Driver door · Lock striker	Left front door · Lock striker	左前门 · 锁扣环	Gives the latch a fixed point to grip on the body.	为门锁提供车身上的固定咬合点。
+frontLeft	Driver door · Edge latch plate	Left front door · Edge latch plate	左前门 · 锁体面板	Supports the latch where it meets the striker.	在锁体与锁扣环接触处支撑锁体。
+frontLeft	Driver door · Exterior handle	Left front door · Exterior handle	左前门 · 外把手	Releases the latch from outside when the door is unlocked.	解锁后可从车外拉开门锁。
+frontLeft	Driver door · Door mirror	Left front door · Mirror	左前门 · 外后视镜	Shows traffic beside and behind the vehicle.	显示车辆侧后方的交通情况。
+frontLeft	Driver door · Interior trim panel	Left front door · Interior trim panel	左前门 · 内饰板	Covers the door mechanisms on the cabin side.	从车内侧遮盖车门机构。
+frontLeft	Driver door · Upper door frame	Left front door · Upper frame	左前门 · 上窗框	Supports the top window guides and seals.	支撑车窗上部导槽和密封条。
+frontLeft	Driver door · Outer belt molding	Left front door · Outer belt molding	左前门 · 外挡水条	Wipes water from the moving glass at the door edge.	在车窗升降时刮去玻璃表面的水。
+frontLeft	Driver door · Glass run channel	Left front door · Glass run channel	左前门 · 玻璃导槽	Guides the glass and cushions its edges.	引导玻璃升降并缓冲边缘碰撞。
+frontLeft	Driver door · Window division bar	Left front door · Window division bar	左前门 · 车窗分隔条	Separates fixed glass from the movable pane.	分隔固定玻璃与升降玻璃。
+frontLeft	Driver door · Auto Clover rain guard	Left front door · Auto Clover rain guard	左前门 · 晴雨挡	Deflects rain over a partially open window.	在车窗略微打开时引开雨水。
+frontRight	Front passenger door · Stamped inner door panel	Right front door · Stamped inner panel	右前门 · 冲压内板	Supports the window mechanism, latch and trim.	支撑车窗机构、门锁和内饰板。
+frontRight	Front passenger door · Garnish retainer	Right front door · Garnish retainer	右前门 · 饰板固定扣	Anchors the decorative trim to the door.	将装饰件扣在门板上。
+frontRight	Front passenger door · Door weatherstrip	Right front door · Weatherstrip	右前门 · 密封条	Compresses against the body to reduce drafts and water entry.	压紧车身以减少漏风和渗水。
+frontRight	Front passenger door · Window regulator	Right front door · Window regulator	右前门 · 车窗升降器	Converts motor rotation into up-and-down glass movement.	将电机旋转转化为车窗玻璃的升降运动。
+frontRight	Front passenger door · Window lift motor	Right front door · Window lift motor	右前门 · 车窗电机	Powers the window regulator in both directions.	双向驱动车窗升降器。
+frontRight	Front passenger door · Door speaker	Right front door · Speaker	右前门 · 扬声器	Turns electrical audio signals into sound.	将音频电信号转换为声音。
+frontRight	Front passenger door · Latch actuator and cable	Right front door · Latch actuator and cable	右前门 · 门锁执行器与拉索	Operate the door latch from the lock control and handle.	将门锁和把手的动作传递至锁扣。
+frontRight	Front passenger door · Door harness and grommet	Right front door · Harness and grommet	右前门 · 线束与护圈	Carry power and signals through a protected door opening.	穿过带护圈的门板开口输送电力和信号。
+frontRight	Front passenger door · Check strap	Right front door · Check strap	右前门 · 限位器	Limits opening travel and helps hold the door partway open.	限制开门角度并帮助车门停在半开位置。
+frontRight	Front passenger door · Side impact beam	Right front door · Side impact beam	右前门 · 防撞梁	Spreads side impact loads across the door structure.	将侧面碰撞载荷分散到车门结构。
+frontRight	Front passenger door · Speaker fastener	Right front door · Speaker fastener	右前门 · 扬声器紧固件	Secures the speaker frame to the door.	将扬声器框架固定在门板上。
+frontRight	Front passenger door · Door hinge leaf	Right front door · Hinge leaf	右前门 · 铰链叶片	Connects the door to its hinge pivot.	将车门连接到铰链转轴。
+frontRight	Front passenger door · Hinge pin	Right front door · Hinge pin	右前门 · 铰链销	Forms the pivot that the door swings around.	作为车门开合的转轴。
+frontRight	Front passenger door · Hinge bolt	Right front door · Hinge bolt	右前门 · 铰链螺栓	Secures the hinge to its mounting surface.	将铰链固定到安装面。
+frontRight	Front passenger door · Fixed door glass	Right front door · Fixed glass	右前门 · 固定玻璃	Closes the stationary portion of the window opening.	封闭车窗开口的固定部分。
+frontRight	Front passenger door · Sliding window glass	Right front door · Sliding window glass	右前门 · 升降玻璃	Moves in the guide channels to open or close the window.	沿导槽升降以开关车窗。
+frontRight	Front passenger door · Body hinge bracket	Right front door · Body hinge bracket	右前门 · 车身铰链座	Anchors the hinge to the door pillar.	将铰链固定在门柱上。
+frontRight	Front passenger door · Outer door skin	Right front door · Outer skin	右前门 · 外板	Forms the painted outer surface of the door.	构成车门外侧的喷漆表面。
+frontRight	Front passenger door · Lower door molding	Right front door · Lower molding	右前门 · 下饰板	Protects the lower door edge from road debris.	保护车门下缘免受砂石冲击。
+frontRight	Front passenger door · Body side molding	Right front door · Body side molding	右前门 · 侧防擦条	Helps shield the door surface from minor contact.	减少轻微碰擦对门板的损伤。
+frontRight	Front passenger door · Lock striker	Right front door · Lock striker	右前门 · 锁扣环	Gives the latch a fixed point to grip on the body.	为门锁提供车身上的固定咬合点。
+frontRight	Front passenger door · Edge latch plate	Right front door · Edge latch plate	右前门 · 锁体面板	Supports the latch where it meets the striker.	在锁体与锁扣环接触处支撑锁体。
+frontRight	Front passenger door · Exterior handle	Right front door · Exterior handle	右前门 · 外把手	Releases the latch from outside when the door is unlocked.	解锁后可从车外拉开门锁。
+frontRight	Front passenger door · Door mirror	Right front door · Mirror	右前门 · 外后视镜	Shows traffic beside and behind the vehicle.	显示车辆侧后方的交通情况。
+frontRight	Front passenger door · Interior trim panel	Right front door · Interior trim panel	右前门 · 内饰板	Covers the door mechanisms on the cabin side.	从车内侧遮盖车门机构。
+frontRight	Front passenger door · Upper door frame	Right front door · Upper frame	右前门 · 上窗框	Supports the top window guides and seals.	支撑车窗上部导槽和密封条。
+frontRight	Front passenger door · Outer belt molding	Right front door · Outer belt molding	右前门 · 外挡水条	Wipes water from the moving glass at the door edge.	在车窗升降时刮去玻璃表面的水。
+frontRight	Front passenger door · Glass run channel	Right front door · Glass run channel	右前门 · 玻璃导槽	Guides the glass and cushions its edges.	引导玻璃升降并缓冲边缘碰撞。
+frontRight	Front passenger door · Window division bar	Right front door · Window division bar	右前门 · 车窗分隔条	Separates fixed glass from the movable pane.	分隔固定玻璃与升降玻璃。
+frontRight	Front passenger door · Auto Clover rain guard	Right front door · Auto Clover rain guard	右前门 · 晴雨挡	Deflects rain over a partially open window.	在车窗略微打开时引开雨水。
+rearLeft	Left rear door · Stamped inner door panel	Left rear door · Stamped inner panel	左后门 · 冲压内板	Supports the window mechanism, latch and trim.	支撑车窗机构、门锁和内饰板。
+rearLeft	Left rear door · Garnish retainer	Left rear door · Garnish retainer	左后门 · 饰板固定扣	Anchors the decorative trim to the door.	将装饰件扣在门板上。
+rearLeft	Left rear door · Door weatherstrip	Left rear door · Weatherstrip	左后门 · 密封条	Compresses against the body to reduce drafts and water entry.	压紧车身以减少漏风和渗水。
+rearLeft	Left rear door · Window regulator	Left rear door · Window regulator	左后门 · 车窗升降器	Converts motor rotation into up-and-down glass movement.	将电机旋转转化为车窗玻璃的升降运动。
+rearLeft	Left rear door · Window lift motor	Left rear door · Window lift motor	左后门 · 车窗电机	Powers the window regulator in both directions.	双向驱动车窗升降器。
+rearLeft	Left rear door · Door speaker	Left rear door · Speaker	左后门 · 扬声器	Turns electrical audio signals into sound.	将音频电信号转换为声音。
+rearLeft	Left rear door · Latch actuator and cable	Left rear door · Latch actuator and cable	左后门 · 门锁执行器与拉索	Operate the door latch from the lock control and handle.	将门锁和把手的动作传递至锁扣。
+rearLeft	Left rear door · Door harness and grommet	Left rear door · Harness and grommet	左后门 · 线束与护圈	Carry power and signals through a protected door opening.	穿过带护圈的门板开口输送电力和信号。
+rearLeft	Left rear door · Check strap	Left rear door · Check strap	左后门 · 限位器	Limits opening travel and helps hold the door partway open.	限制开门角度并帮助车门停在半开位置。
+rearLeft	Left rear door · Side impact beam	Left rear door · Side impact beam	左后门 · 防撞梁	Spreads side impact loads across the door structure.	将侧面碰撞载荷分散到车门结构。
+rearLeft	Left rear door · Speaker fastener	Left rear door · Speaker fastener	左后门 · 扬声器紧固件	Secures the speaker frame to the door.	将扬声器框架固定在门板上。
+rearLeft	Left rear door · Door hinge leaf	Left rear door · Hinge leaf	左后门 · 铰链叶片	Connects the door to its hinge pivot.	将车门连接到铰链转轴。
+rearLeft	Left rear door · Hinge pin	Left rear door · Hinge pin	左后门 · 铰链销	Forms the pivot that the door swings around.	作为车门开合的转轴。
+rearLeft	Left rear door · Hinge bolt	Left rear door · Hinge bolt	左后门 · 铰链螺栓	Secures the hinge to its mounting surface.	将铰链固定到安装面。
+rearLeft	Left rear door · Sliding window glass	Left rear door · Sliding window glass	左后门 · 升降玻璃	Moves in the guide channels to open or close the window.	沿导槽升降以开关车窗。
+rearLeft	Left rear door · Fixed door glass	Left rear door · Fixed glass	左后门 · 固定玻璃	Closes the stationary portion of the window opening.	封闭车窗开口的固定部分。
+rearLeft	Left rear door · Body hinge bracket	Left rear door · Body hinge bracket	左后门 · 车身铰链座	Anchors the hinge to the door pillar.	将铰链固定在门柱上。
+rearLeft	Left rear door · Outer door skin	Left rear door · Outer skin	左后门 · 外板	Forms the painted outer surface of the door.	构成车门外侧的喷漆表面。
+rearLeft	Left rear door · Lower door molding	Left rear door · Lower molding	左后门 · 下饰板	Protects the lower door edge from road debris.	保护车门下缘免受砂石冲击。
+rearLeft	Left rear door · Body side molding	Left rear door · Body side molding	左后门 · 侧防擦条	Helps shield the door surface from minor contact.	减少轻微碰擦对门板的损伤。
+rearLeft	Left rear door · Lock striker	Left rear door · Lock striker	左后门 · 锁扣环	Gives the latch a fixed point to grip on the body.	为门锁提供车身上的固定咬合点。
+rearLeft	Left rear door · Edge latch plate	Left rear door · Edge latch plate	左后门 · 锁体面板	Supports the latch where it meets the striker.	在锁体与锁扣环接触处支撑锁体。
+rearLeft	Left rear door · Exterior handle	Left rear door · Exterior handle	左后门 · 外把手	Releases the latch from outside when the door is unlocked.	解锁后可从车外拉开门锁。
+rearLeft	Left rear door · Interior trim panel	Left rear door · Interior trim panel	左后门 · 内饰板	Covers the door mechanisms on the cabin side.	从车内侧遮盖车门机构。
+rearLeft	Left rear door · Upper door frame	Left rear door · Upper frame	左后门 · 上窗框	Supports the top window guides and seals.	支撑车窗上部导槽和密封条。
+rearLeft	Left rear door · Outer belt molding	Left rear door · Outer belt molding	左后门 · 外挡水条	Wipes water from the moving glass at the door edge.	在车窗升降时刮去玻璃表面的水。
+rearLeft	Left rear door · AWD emblem	Left rear door · AWD emblem	左后门 · 四驱标识	Identifies the vehicle's all-wheel-drive configuration.	标明车辆采用四轮驱动。
+rearLeft	Left rear door · Glass run channel	Left rear door · Glass run channel	左后门 · 玻璃导槽	Guides the glass and cushions its edges.	引导玻璃升降并缓冲边缘碰撞。
+rearLeft	Left rear door · Window division bar	Left rear door · Window division bar	左后门 · 车窗分隔条	Separates fixed glass from the movable pane.	分隔固定玻璃与升降玻璃。
+rearLeft	Left rear door · Auto Clover rain guard	Left rear door · Auto Clover rain guard	左后门 · 晴雨挡	Deflects rain over a partially open window.	在车窗略微打开时引开雨水。
+rearRight	Right rear door · Stamped inner door panel	Right rear door · Stamped inner panel	右后门 · 冲压内板	Supports the window mechanism, latch and trim.	支撑车窗机构、门锁和内饰板。
+rearRight	Right rear door · Garnish retainer	Right rear door · Garnish retainer	右后门 · 饰板固定扣	Anchors the decorative trim to the door.	将装饰件扣在门板上。
+rearRight	Right rear door · Door weatherstrip	Right rear door · Weatherstrip	右后门 · 密封条	Compresses against the body to reduce drafts and water entry.	压紧车身以减少漏风和渗水。
+rearRight	Right rear door · Window regulator	Right rear door · Window regulator	右后门 · 车窗升降器	Converts motor rotation into up-and-down glass movement.	将电机旋转转化为车窗玻璃的升降运动。
+rearRight	Right rear door · Window lift motor	Right rear door · Window lift motor	右后门 · 车窗电机	Powers the window regulator in both directions.	双向驱动车窗升降器。
+rearRight	Right rear door · Door speaker	Right rear door · Speaker	右后门 · 扬声器	Turns electrical audio signals into sound.	将音频电信号转换为声音。
+rearRight	Right rear door · Latch actuator and cable	Right rear door · Latch actuator and cable	右后门 · 门锁执行器与拉索	Operate the door latch from the lock control and handle.	将门锁和把手的动作传递至锁扣。
+rearRight	Right rear door · Door harness and grommet	Right rear door · Harness and grommet	右后门 · 线束与护圈	Carry power and signals through a protected door opening.	穿过带护圈的门板开口输送电力和信号。
+rearRight	Right rear door · Check strap	Right rear door · Check strap	右后门 · 限位器	Limits opening travel and helps hold the door partway open.	限制开门角度并帮助车门停在半开位置。
+rearRight	Right rear door · Side impact beam	Right rear door · Side impact beam	右后门 · 防撞梁	Spreads side impact loads across the door structure.	将侧面碰撞载荷分散到车门结构。
+rearRight	Right rear door · Speaker fastener	Right rear door · Speaker fastener	右后门 · 扬声器紧固件	Secures the speaker frame to the door.	将扬声器框架固定在门板上。
+rearRight	Right rear door · Door hinge leaf	Right rear door · Hinge leaf	右后门 · 铰链叶片	Connects the door to its hinge pivot.	将车门连接到铰链转轴。
+rearRight	Right rear door · Hinge pin	Right rear door · Hinge pin	右后门 · 铰链销	Forms the pivot that the door swings around.	作为车门开合的转轴。
+rearRight	Right rear door · Hinge bolt	Right rear door · Hinge bolt	右后门 · 铰链螺栓	Secures the hinge to its mounting surface.	将铰链固定到安装面。
+rearRight	Right rear door · Sliding window glass	Right rear door · Sliding window glass	右后门 · 升降玻璃	Moves in the guide channels to open or close the window.	沿导槽升降以开关车窗。
+rearRight	Right rear door · Fixed door glass	Right rear door · Fixed glass	右后门 · 固定玻璃	Closes the stationary portion of the window opening.	封闭车窗开口的固定部分。
+rearRight	Right rear door · Body hinge bracket	Right rear door · Body hinge bracket	右后门 · 车身铰链座	Anchors the hinge to the door pillar.	将铰链固定在门柱上。
+rearRight	Right rear door · Outer door skin	Right rear door · Outer skin	右后门 · 外板	Forms the painted outer surface of the door.	构成车门外侧的喷漆表面。
+rearRight	Right rear door · Lower door molding	Right rear door · Lower molding	右后门 · 下饰板	Protects the lower door edge from road debris.	保护车门下缘免受砂石冲击。
+rearRight	Right rear door · Body side molding	Right rear door · Body side molding	右后门 · 侧防擦条	Helps shield the door surface from minor contact.	减少轻微碰擦对门板的损伤。
+rearRight	Right rear door · Lock striker	Right rear door · Lock striker	右后门 · 锁扣环	Gives the latch a fixed point to grip on the body.	为门锁提供车身上的固定咬合点。
+rearRight	Right rear door · Edge latch plate	Right rear door · Edge latch plate	右后门 · 锁体面板	Supports the latch where it meets the striker.	在锁体与锁扣环接触处支撑锁体。
+rearRight	Right rear door · Exterior handle	Right rear door · Exterior handle	右后门 · 外把手	Releases the latch from outside when the door is unlocked.	解锁后可从车外拉开门锁。
+rearRight	Right rear door · Interior trim panel	Right rear door · Interior trim panel	右后门 · 内饰板	Covers the door mechanisms on the cabin side.	从车内侧遮盖车门机构。
+rearRight	Right rear door · Upper door frame	Right rear door · Upper frame	右后门 · 上窗框	Supports the top window guides and seals.	支撑车窗上部导槽和密封条。
+rearRight	Right rear door · Outer belt molding	Right rear door · Outer belt molding	右后门 · 外挡水条	Wipes water from the moving glass at the door edge.	在车窗升降时刮去玻璃表面的水。
+rearRight	Right rear door · AWD emblem	Right rear door · AWD emblem	右后门 · 四驱标识	Identifies the vehicle's all-wheel-drive configuration.	标明车辆采用四轮驱动。
+rearRight	Right rear door · Glass run channel	Right rear door · Glass run channel	右后门 · 玻璃导槽	Guides the glass and cushions its edges.	引导玻璃升降并缓冲边缘碰撞。
+rearRight	Right rear door · Window division bar	Right rear door · Window division bar	右后门 · 车窗分隔条	Separates fixed glass from the movable pane.	分隔固定玻璃与升降玻璃。
+rearRight	Right rear door · Auto Clover rain guard	Right rear door · Auto Clover rain guard	右后门 · 晴雨挡	Deflects rain over a partially open window.	在车窗略微打开时引开雨水。
+liftgate	Stamped inner panel	Liftgate · Stamped inner panel	尾门 · 冲压内板	Supports the rear glass, latch and wiper mechanism.	支撑后窗玻璃、门锁和雨刷机构。
+liftgate	Window reinforcement	Liftgate · Window reinforcement	尾门 · 窗框加强件	Stiffens the opening around the rear glass.	加强后窗玻璃周围的开口。
+liftgate	Garnish mounting flange	Liftgate · Garnish mounting flange	尾门 · 饰板安装翻边	Provides an edge for fastening the outer garnish.	为外饰板提供固定边。
+liftgate	Liftgate hinge leaf	Liftgate hinge leaf	尾门 · 铰链叶片	Connects the moving liftgate to the hinge pin.	将活动尾门连接到铰链销。
+liftgate	Inner panel reinforcement rib	Liftgate · Inner panel reinforcement rib	尾门 · 内板加强筋	Reduces flex in the inner panel.	减小内板弯曲。
+liftgate	Vertical panel stiffener	Liftgate · Vertical panel stiffener	尾门 · 竖向加强件	Braces the panel between its upper and lower sections.	在面板上下部之间提供支撑。
+liftgate	Pressed aperture flange	Liftgate · Pressed aperture flange	尾门 · 冲压开口翻边	Strengthens the edge of the panel opening.	加固面板开口边缘。
+liftgate	Defogger element	Liftgate · Defogger element	尾门 · 除雾加热丝	Heats the rear glass to clear condensation.	加热后窗玻璃以清除凝露。
+liftgate	Wiper gearbox	Liftgate · Wiper gearbox	尾门 · 雨刷齿轮箱	Reduces motor speed and increases wiper torque.	降低电机转速并增大雨刷扭矩。
+liftgate	Wiper drive spindle	Liftgate · Wiper drive spindle	尾门 · 雨刷驱动轴	Transfers gearbox motion to the rear wiper arm.	将齿轮箱的运动传给后雨刷臂。
+liftgate	Latch reinforcement	Liftgate · Latch reinforcement	尾门 · 门锁加强件	Spreads latch loads across the inner panel.	将门锁载荷分散到内板。
+liftgate	Roof hinge leaf	Liftgate · Roof hinge leaf	尾门 · 车顶铰链叶片	Anchors the liftgate hinge to the roof.	将尾门铰链固定在车顶。
+liftgate	Hinge knuckle	Liftgate · Hinge knuckle	尾门 · 铰链轴套	Surrounds the hinge pin and guides rotation.	包围铰链销并引导转动。
+liftgate	Hinge pin	Liftgate · Hinge pin	尾门 · 铰链销	Forms the pivot for the lifting motion.	作为尾门向上开启的转轴。
+liftgate	Hinge bolt	Liftgate · Hinge bolt	尾门 · 铰链螺栓	Clamps the hinge to its mount.	将铰链压紧在安装座上。
+liftgate	Hinge bolt head	Liftgate · Hinge bolt head	尾门 · 铰链螺栓头	Accepts a tool to turn the hinge bolt.	供工具转动铰链螺栓。
+liftgate	Support piston rod	Liftgate · Support piston rod	尾门 · 支撑杆活塞杆	Slides in the support cylinder as the liftgate moves.	随尾门开合在支撑筒内滑动。
+liftgate	Upper ball socket	Liftgate · Upper ball socket	尾门 · 上球窝	Allows the upper support joint to pivot.	允许支撑杆上端接头转动。
+liftgate	Defogger bus bar	Liftgate · Defogger bus bar	尾门 · 除雾汇流条	Distributes current across the rear window heater lines.	为后窗各加热丝分配电流。
+liftgate	Latch bolt	Liftgate · Latch bolt	尾门 · 门锁螺栓	Secures the latch to the reinforced panel.	将锁体固定到加强板。
+liftgate	Latch bolt head	Liftgate · Latch bolt head	尾门 · 门锁螺栓头	Provides tool access to the latch bolt.	供工具转动门锁螺栓。
+liftgate	Garnish retaining washer	Liftgate · Garnish retaining washer	尾门 · 饰板固定垫圈	Spreads pressure over the garnish mount.	分散饰板安装点的压力。
+liftgate	Roof cap retaining stud	Liftgate · Roof cap retaining stud	尾门 · 顶盖螺柱	Locates the roof cap and receives its retaining nut.	为顶盖定位并供固定螺母旋入。
+liftgate	Roof cap flange nut	Liftgate · Roof cap flange nut	尾门 · 顶盖法兰螺母	Clamps the roof cap against its mounting surface.	将顶盖压紧在安装面上。
+liftgate	Glass bonding bead	Liftgate · Glass bonding bead	尾门 · 玻璃粘接胶条	Bonds and seals the rear glass to its frame.	将后窗玻璃粘在窗框上并密封。
+liftgate	Liftgate opening weatherstrip	Liftgate opening weatherstrip	尾门 · 开口密封条	Compresses around the closed liftgate to block water.	尾门关闭时受压，阻止雨水进入。
+liftgate	Weatherstrip retaining lip	Liftgate · Weatherstrip retaining lip	尾门 · 密封条固定边	Holds the rubber seal around the opening.	沿开口固定橡胶密封条。
+liftgate	Wiper motor	Liftgate · Wiper motor	尾门 · 雨刷电机	Powers the rear wiper through the gearbox.	通过齿轮箱驱动后雨刷。
+liftgate	Wiper electrical connector	Liftgate · Wiper electrical connector	尾门 · 雨刷插头	Connects the rear wiper motor to its wiring.	连接后雨刷电机与线束。
+liftgate	Tailgate camera harness grommet	Tailgate camera harness grommet	尾门 · 摄像头线束护圈	Protects camera wiring where it passes through sheet metal.	保护穿过钣金孔的摄像头线束。
+liftgate	Latch wiring	Liftgate · Latch wiring	尾门 · 门锁线路	Carries lock commands and latch status signals.	传输门锁指令和锁扣状态信号。
+liftgate	Support socket	Liftgate · Support socket	尾门 · 支撑杆球窝	Connects the lift support to a pivoting ball stud.	将支撑杆接到可转动的球头销上。
+liftgate	Liftgate support barrel	Liftgate support barrel	尾门 · 支撑筒	Houses the sliding lift support mechanism.	容纳可伸缩的尾门支撑机构。
+liftgate	Support sleeve	Liftgate · Support sleeve	尾门 · 支撑杆套筒	Guides and protects the sliding support rod.	引导并保护伸缩支撑杆。
+liftgate	Liftgate harness	Liftgate harness	尾门 · 线束	Connects the liftgate lights, lock and wiper.	连接尾门灯具、门锁和雨刷。
+liftgate	Roof harness boot	Liftgate · Roof harness boot	尾门 · 车顶线束护套	Flexes with the hatch to protect the wires.	随尾门开合弯曲以保护线路。
+liftgate	Drain hole plug	Liftgate · Drain hole plug	尾门 · 排水孔塞	Closes the drain opening in the panel.	封闭面板上的排水孔。
+liftgate	Drain plug cap	Liftgate · Drain plug cap	尾门 · 排水塞帽	Covers the exposed face of the drain plug.	遮盖排水塞外露表面。
+liftgate	Garnish retainer	Liftgate · Garnish retainer	尾门 · 外饰板固定件	Locks the exterior garnish onto the panel.	将外饰板扣在面板上。
+liftgate	Trim panel push clip	Liftgate · Trim panel push clip	尾门 · 内饰板卡扣	Holds the interior panel against the liftgate.	将内饰板固定在尾门上。
+liftgate	Push clip head	Liftgate · Push clip head	尾门 · 卡扣帽	Keeps the trim from slipping past the clip.	防止饰板从卡扣上滑脱。
+liftgate	License plate and frame	Liftgate · License plate and frame	尾门 · 牌照与框架	Displays and supports the rear license plate.	固定并展示后车牌。
+liftgate	Liftgate glass and defogger	Liftgate glass and defogger	尾门 · 后窗与除雾器	Provides rear visibility and clears fog with heated traces.	提供后方视野并通过加热丝除雾。
+liftgate	High-mounted stop lamp	Liftgate · High-mounted stop lamp	尾门 · 高位制动灯	Warns following drivers when the vehicle brakes.	制动时提醒后方驾驶员。
+liftgate	Liftgate trim panel	Liftgate trim panel	尾门 · 内饰板	Conceals the liftgate wiring and mechanisms.	遮盖尾门线路和机构。
+liftgate	Hinge cover	Liftgate · Hinge cover	尾门 · 铰链盖	Covers exposed hinge hardware.	遮盖外露的铰链部件。
+liftgate	Lift support ball stud	Liftgate · Lift support ball stud	尾门 · 支撑杆球头销	Provides a pivot for the lift support socket.	为支撑杆球窝提供转动支点。
+liftgate	Liftgate lock	Liftgate lock	尾门 · 门锁	Grips the body striker to keep the hatch closed.	咬合车身锁扣环使尾门保持关闭。
+liftgate	Rubber cushion	Liftgate · Rubber cushion	尾门 · 橡胶缓冲块	Cushions the hatch and reduces rattles when closed.	缓冲关门冲击并减少异响。
+liftgate	Pull handle	Liftgate · Pull handle	尾门 · 拉手	Provides a grip for pulling the hatch down.	供手握住并向下拉动尾门。
+liftgate	Power liftgate switch	Liftgate · Power liftgate switch	尾门 · 电动开关	Sends a command to the power liftgate controller.	向电动尾门控制器发送开合指令。
+liftgate	Liftgate outer skin	Liftgate outer skin	尾门 · 外板	Forms the painted rear surface of the hatch.	构成尾门外侧的喷漆表面。
+liftgate	Lower glass moulding	Liftgate · Lower glass moulding	尾门 · 玻璃下饰条	Covers the joint along the lower edge of the rear glass.	遮盖后窗玻璃下缘的接缝。
+liftgate	Rear wiper arm and blade	Rear wiper arm and blade	尾门 · 后雨刷臂与刮片	Sweep water from the rear glass.	扫去后窗玻璃上的水。
+liftgate	Liftgate roof cap	Liftgate roof cap	尾门 · 顶部盖板	Covers the upper joint above the rear glass.	遮盖后窗玻璃上方的接缝。
+liftgate	Liftgate hem flange	Liftgate hem flange	尾门 · 包边	Folds the outer skin over the inner panel edge.	将外板折包在内板边缘上。
+liftgate	Liftgate outside garnish	Liftgate outside garnish	尾门 · 外饰板	Finishes the outside area around the hatch handle.	修饰尾门把手周围的外表面。
+liftgate	Lamp access cover	Liftgate · Lamp access cover	尾门 · 灯具检修盖	Opens to expose the rear lamp connections.	打开后可接触后灯连接处。
+liftgate	Rear emblem	Rear emblem	尾门 · 后车标	Displays the manufacturer's emblem on the hatch.	在尾门上展示制造商品牌标志。
+liftgate	Liftgate lettering	Liftgate lettering	尾门 · 车型字标	Identifies the vehicle model or trim.	标示车型或配置版本。
+frontBumper	Front bumper reinforcement	Front bumper reinforcement	前防撞梁	Spreads frontal impact loads across the front rails.	将正面碰撞载荷分散到前纵梁。
+frontBumper	Right · Rail flange bolt	Right front · Rail flange bolt	右前纵梁法兰螺栓	Secures the bumper mount to the front rail.	将保险杠安装座固定到前纵梁。
+frontBumper	Right · Crush box and mounting flange	Right front · Crush box and mounting flange	右前吸能盒与安装法兰	Deforms in a collision to absorb impact energy.	碰撞时变形以吸收冲击能量。
+frontBumper	Right · Reinforcement bolt	Right front · Reinforcement bolt	右前防撞梁螺栓	Attaches the front beam to its mounting plate.	将前防撞梁固定到安装板。
+frontBumper	Right · Bumper side retainer	Right front · Side retainer	右前侧固定座	Locks the bumper edge to the fender.	将保险杠边缘扣在翼子板上。
+frontBumper	Right · Lower bumper stay	Right front · Lower bumper stay	右前下支架	Supports the lower edge of the bumper cover.	支撑保险杠外罩下缘。
+frontBumper	Right · Stay bolt	Right front · Stay bolt	右前支架螺栓	Fastens the lower bumper stay to the body.	将保险杠下支架固定在车身上。
+frontBumper	Left · Rail flange bolt	Left front · Rail flange bolt	左前纵梁法兰螺栓	Secures the bumper mount to the front rail.	将保险杠安装座固定到前纵梁。
+frontBumper	Left · Crush box and mounting flange	Left front · Crush box and mounting flange	左前吸能盒与安装法兰	Deforms in a collision to absorb impact energy.	碰撞时变形以吸收冲击能量。
+frontBumper	Left · Reinforcement bolt	Left front · Reinforcement bolt	左前防撞梁螺栓	Attaches the front beam to its mounting plate.	将前防撞梁固定到安装板。
+frontBumper	Left · Bumper side retainer	Left front · Side retainer	左前侧固定座	Locks the bumper edge to the fender.	将保险杠边缘扣在翼子板上。
+frontBumper	Left · Lower bumper stay	Left front · Lower bumper stay	左前下支架	Supports the lower edge of the bumper cover.	支撑保险杠外罩下缘。
+frontBumper	Left · Stay bolt	Left front · Stay bolt	左前支架螺栓	Fastens the lower bumper stay to the body.	将保险杠下支架固定在车身上。
+frontBumper	Lower spoiler clip nut	Front bumper · Lower spoiler clip nut	前下扰流板卡式螺母	Receives the screw through the lower lip.	供下扰流板螺钉旋入。
+frontBumper	Lower spoiler screw	Front bumper · Lower spoiler screw	前下扰流板螺钉	Secures the lower lip to the bumper.	将下扰流板固定到保险杠。
+frontBumper	Upper bumper retainer	Front bumper · Upper bumper retainer	前保险杠上固定座	Anchors the bumper cover along its upper edge.	固定前保险杠外罩上缘。
+frontBumper	Front energy absorber	Front energy absorber	前吸能块	Compresses behind the bumper cover to absorb energy.	在保险杠外罩后方受压吸能。
+frontBumper	Right · Radiator air guide	Right front · Radiator air guide	右散热器导风板	Directs incoming air through the radiator.	将迎面气流导向散热器。
+frontBumper	Right · Air guide clip	Right front · Air guide clip	右导风板卡扣	Holds the guide beside the radiator.	将导风板固定在散热器旁。
+frontBumper	Left · Radiator air guide	Left front · Radiator air guide	左散热器导风板	Directs incoming air through the radiator.	将迎面气流导向散热器。
+frontBumper	Left · Air guide clip	Left front · Air guide clip	左导风板卡扣	Holds the guide beside the radiator.	将导风板固定在散热器旁。
+frontBumper	Upper bumper seal	Front bumper · Upper bumper seal	前保险杠上密封条	Closes the gap above the front bumper.	封闭前保险杠上方的缝隙。
+frontBumper	Upper cover push pin	Front bumper · Upper cover push pin	上盖板推销	Pins the upper cover to its support.	将上盖板固定在支架上。
+frontBumper	Front plate and mounting bracket	Front plate and mounting bracket	前牌照与支架	Holds the front plate against the bumper.	将前车牌固定在保险杠上。
+frontBumper	Lower bumper cover	Front bumper · Lower bumper cover	前保险杠下罩	Protects the lower edge of the front fascia.	保护前脸下缘。
+frontBumper	Upper grille garnish	Front bumper · Upper grille garnish	格栅上饰条	Covers the seam above the grille.	遮盖格栅上方的接缝。
+frontBumper	SE radiator grille	Front bumper · SE radiator grille	SE 散热器格栅	Admits cooling air while screening out larger debris.	让冷却气流通过并阻挡较大杂物。
+frontBumper	Right · Bumper side grille	Right front · Side grille	右侧格栅	Covers the side opening in the front bumper.	覆盖前保险杠侧面开口。
+frontBumper	Lower grille insert	Front bumper · Lower grille insert	下格栅嵌件	Screens the lower cooling air opening.	遮护下方的冷却进风口。
+frontBumper	Lower spoiler and satin trim	Front bumper · Lower spoiler and satin trim	下扰流板与缎面饰条	Shapes airflow beneath the front bumper.	引导前保险杠下方气流。
+frontBumper	Left · Bumper side grille	Left front · Side grille	左侧格栅	Covers the side opening in the front bumper.	覆盖前保险杠侧面开口。
+frontBumper	Front bumper cover	Front bumper cover	前保险杠外罩	Covers the impact absorber and front beam.	遮盖前吸能块与防撞梁。
+frontBumper	Toyota grille emblem	Front bumper · Toyota grille emblem	丰田格栅车标	Displays the Toyota emblem at the center of the grille.	在格栅中央展示丰田车标。
+frontBumper	Heritage grille badge	Front bumper · Heritage grille badge	复古格栅徽标	Adds a decorative heritage accent to the grille.	为格栅增添复古装饰。
+rearBumper	Rear impact reinforcement	Rear impact reinforcement	后防撞梁	Transfers rear impact loads to the rear rails.	将车尾撞击载荷传递到后纵梁。
+rearBumper	Right · Impact beam stay flange	Right rear · Impact beam stay flange	右后防撞梁支架法兰	Provides a bolting face for the rear beam support.	为后防撞梁支架提供螺栓安装面。
+rearBumper	Right · Reinforcement mounting bolt	Right rear · Reinforcement mounting bolt	右后防撞梁安装螺栓	Clamps the rear beam to its mount.	将后防撞梁压紧在支座上。
+rearBumper	Right · Reinforcement stay	Right rear · Reinforcement stay	右后防撞梁支架	Links the rear beam to the body rail.	连接后防撞梁与车身纵梁。
+rearBumper	Right · Reflector nut	Right rear · Reflector nut	右后反光片螺母	Secures the reflector behind the bumper cover.	从保险杠外罩背面固定反光片。
+rearBumper	Left · Impact beam stay flange	Left rear · Impact beam stay flange	左后防撞梁支架法兰	Provides a bolting face for the rear beam support.	为后防撞梁支架提供螺栓安装面。
+rearBumper	Left · Reinforcement mounting bolt	Left rear · Reinforcement mounting bolt	左后防撞梁安装螺栓	Clamps the rear beam to its mount.	将后防撞梁压紧在支座上。
+rearBumper	Left · Reinforcement stay	Left rear · Reinforcement stay	左后防撞梁支架	Links the rear beam to the body rail.	连接后防撞梁与车身纵梁。
+rearBumper	Left · Reflector nut	Left rear · Reflector nut	左后反光片螺母	Secures the reflector behind the bumper cover.	从保险杠外罩背面固定反光片。
+rearBumper	Right · Quarter panel retainer	Right rear · Quarter panel retainer	右后侧围固定座	Attaches the bumper corner to the rear quarter panel.	将保险杠转角固定到后侧围。
+rearBumper	Right · Upper bumper retainer	Right rear · Upper bumper retainer	右后上固定座	Holds the bumper's upper edge below the tailgate.	将保险杠上缘固定在尾门下方。
+rearBumper	Right · Lower bumper support	Right rear · Lower bumper support	右后下支架	Supports the lower bumper cover.	支撑保险杠下部外罩。
+rearBumper	Right · Lower cover push clip	Right rear · Lower cover push clip	右后下护板卡扣	Locks the lower panel onto its support.	将下护板扣紧在支架上。
+rearBumper	Right · Corner cover clip	Right rear · Corner cover clip	右后转角卡扣	Secures the corner trim to the bumper cover.	将转角饰板扣在保险杠外罩上。
+rearBumper	Left · Quarter panel retainer	Left rear · Quarter panel retainer	左后侧围固定座	Attaches the bumper corner to the rear quarter panel.	将保险杠转角固定到后侧围。
+rearBumper	Left · Upper bumper retainer	Left rear · Upper bumper retainer	左后上固定座	Holds the bumper's upper edge below the tailgate.	将保险杠上缘固定在尾门下方。
+rearBumper	Left · Lower bumper support	Left rear · Lower bumper support	左后下支架	Supports the lower bumper cover.	支撑保险杠下部外罩。
+rearBumper	Left · Lower cover push clip	Left rear · Lower cover push clip	左后下护板卡扣	Locks the lower panel onto its support.	将下护板扣紧在支架上。
+rearBumper	Left · Corner cover clip	Left rear · Corner cover clip	左后转角卡扣	Secures the corner trim to the bumper cover.	将转角饰板扣在保险杠外罩上。
+rearBumper	Lower garnish locking tab	Rear bumper · Lower garnish locking tab	后下饰板锁舌	Snaps the lower trim into the bumper cover.	将下饰板扣入保险杠外罩。
+rearBumper	Garnish clip	Rear bumper · Garnish clip	后饰板卡扣	Holds the rear trim against the bumper.	将后饰板固定在保险杠上。
+rearBumper	Rear bumper cover	Rear bumper cover	后保险杠外罩	Covers the rear impact beam and its supports.	遮盖后防撞梁和支架。
+rearBumper	Lower bumper garnish	Rear bumper · Lower bumper garnish	后保险杠下饰板	Finishes the lower edge of the rear bumper.	修饰后保险杠下缘。
+rearBumper	Right · Bumper corner cover	Right rear · Corner cover	右后转角盖板	Covers the joint at the outer bumper corner.	遮盖保险杠外转角处的接缝。
+rearBumper	Left · Bumper corner cover	Left rear · Corner cover	左后转角盖板	Covers the joint at the outer bumper corner.	遮盖保险杠外转角处的接缝。
+rearBumper	Loading sill seal	Cargo sill seal	行李厢门槛密封条	Seals the lower edge of the cargo opening.	密封行李厢开口下缘。
+rearBumper	Right · Reflex reflector	Right rear · Reflex reflector	右后反光片	Reflects headlights back toward approaching traffic.	将车灯光线反射回后方来车方向。
+rearBumper	Left · Reflex reflector	Left rear · Reflex reflector	左后反光片	Reflects headlights back toward approaching traffic.	将车灯光线反射回后方来车方向。
+shell	Multi-information display	Multi-information display	多功能信息屏	Shows trip data, hybrid energy use and vehicle messages.	显示行程、混动能耗及车辆提示。
+shell	Hybrid system ready	Hybrid READY indicator	混动就绪灯	Indicates the car can move even when the engine is silent.	提示即使发动机没有运转，车辆也可行驶。
+shell	Parking brake	Parking brake indicator	驻车制动指示灯	Shows when the parking brake is applied.	显示驻车制动是否已启用。
+shell	Dashboard and console	Dashboard and console	仪表板与中控台	House the instruments, vents and cabin controls.	容纳仪表、出风口和车内控制器。
+shell	Windshield and mirror	Windshield and mirror	前挡风玻璃与内后视镜	Shield occupants from airflow and provide a view to the rear.	遮挡迎面气流并提供后方视野。
+shell	Engine bay structure	Engine bay structure	发动机舱结构	Supports equipment around the engine compartment.	支撑发动机舱周围的设备。
+shell	Rocker trim	Rocker trim	门槛饰板	Shields the painted sill below the doors.	保护车门下方的门槛漆面。
+shell	Rear quarter panel	Rear quarter panel	后侧围板	Forms the outer body above the rear wheel.	构成后轮上方的外车身。
+shell	Front fascia	Front fascia	前脸面板	Surrounds the front grille and bumper openings.	环绕前格栅和保险杠开口。
+shell	Front fender	Front fender	前翼子板	Covers the upper portion of the front wheel opening.	覆盖前轮拱上部。
+shell	Windshield and cowl	Windshield and cowl	前挡风玻璃与前围盖板	Deflect wind and guide water away from the windshield base.	阻挡气流并疏导前挡底部的雨水。
+shell	Pillars and quarter glass	Pillars and quarter glass	立柱与后侧窗	Support the roof and provide rearward side visibility.	支撑车顶并提供侧后方视野。
+shell	Cargo area trim	Cargo area trim	行李厢内饰	Protects cargo and covers the rear body structure.	保护行李并遮盖后部车身结构。
+shell	Cargo side trim	Cargo side trim	行李厢侧饰板	Shields the inner quarter panels from cargo.	防止行李碰擦侧围内板。
+shell	Hood and insulation	Hood and insulation	发动机盖与隔音层	Cover the engine bay and reduce engine noise.	覆盖发动机舱并降低发动机噪声。
+shell	Steering wheel	Steering wheel	方向盘	Transfers steering input to the steering column.	将驾驶员的转向动作传给转向柱。
+shell	Body structure	Body structure	车身骨架	Joins the floor, pillars and roof into a load-bearing shell.	将地板、立柱和车顶连接为承载式车身。
+shell	Center console rear	Center console rear	中央扶手箱后部	Encloses the rear end of the console between the seats.	封闭前排座椅之间中控台的后端。
+shell	Rear seat	Rear seat	后排座椅	Supports rear passengers above the hybrid battery area.	在混动电池区域上方支撑后排乘客。
+shell	Front seat	Front seat	前排座椅	Supports the occupant and sets their seating position.	支撑乘员并确定坐姿。
+shell	Front pillar restraint	Front pillar restraint	前柱约束装置	Houses restraint hardware along the windshield pillar.	容纳前挡风玻璃立柱处的约束系统部件。
+shell	Analog dials	Analog dials	指针式仪表	Provide scales for speed, power and fluid readings.	提供车速、功率、油量和水温刻度。
+shell	Speedometer needle	Speedometer needle	车速表指针	Points to the current road speed.	指示当前车速。
+shell	Hybrid power needle	Hybrid power needle	混动功率表指针	Shows power demand or energy recovery during braking.	显示动力需求或制动能量回收状态。
+shell	Fuel needle	Fuel needle	燃油表指针	Indicates remaining gasoline in the tank.	指示油箱剩余油量。
+shell	Coolant needle	Coolant needle	水温表指针	Shows engine coolant temperature.	指示发动机冷却液温度。
+shell	Infotainment	Infotainment	车载信息娱乐系统	Provides audio, media and connected phone controls.	提供音频、媒体和手机互联控制。
+shell	Navigation key	Navigation key	导航按键	Provides a shortcut to navigation functions.	提供导航功能的快捷入口。
+shell	Rear quarter trim	Rear quarter trim	后侧围饰板	Covers the inner structure beside the rear side window.	遮盖后侧窗旁的内部结构。
+shell	Interior trim	Interior trim	车内饰板	Covers exposed body panels and wiring inside the cabin.	遮盖车厢内外露的车身面板和线路。
+shell	A-pillar trim	A-pillar trim	前柱饰板	Covers the pillar beside the windshield.	遮盖前挡风玻璃旁的立柱。
+shell	Auto Clover rain guard	Auto Clover rain guard	晴雨挡	Deflects rain away from a partly open side window.	在侧窗略微打开时引开雨水。
+moonroof	Moonroof glass and seal	Moonroof glass and seal	天窗玻璃与密封条	Lets light into the cabin and seals the roof opening.	为车厢采光并密封车顶开口。
+lampRight	Clear wraparound lens	Right headlamp · Clear wraparound lens	右前灯 · 透明灯罩	Protects the optics while letting the light beam pass.	保护光学元件并让光束透过。
+lampRight	Moulded headlamp housing	Right headlamp · Moulded headlamp housing	右前灯 · 灯壳	Supports and encloses the lamp optics and electronics.	固定并包覆光学和电子元件。
+lampRight	Headlamp bezel and side shroud	Right headlamp · Headlamp bezel and side shroud	右前灯 · 装饰框与侧罩	Conceal the edges of the optical assembly.	遮盖光学组件边缘。
+lampRight	Perimeter lens seal	Right headlamp · Perimeter lens seal	右前灯 · 灯罩密封圈	Seals the joint between the lens cover and housing.	密封灯罩与灯壳之间的接缝。
+lampRight	Faceted projector reflector	Right headlamp · Faceted projector reflector	右前灯 · 多面反光碗	Redirects light toward the projector lens.	将光线反射至投射透镜。
+lampRight	Upper LED accent guide	Right headlamp · Upper LED accent guide	右前灯 · 上部 LED 导光条	Spreads accent lighting across the top of the lamp.	沿灯具上缘分散装饰光。
+lampRight	Daytime running light guide	Right headlamp · Daytime running light guide	右前灯 · 日行灯导光条	Distributes daylight running light along the lamp outline.	沿灯具轮廓分布日行灯光线。
+lampRight	Beam adjuster and vent caps	Right headlamp · Beam adjuster and vent caps	右前灯 · 调节器与通气帽	Allow beam alignment and protect the housing vents.	用于调节光束方向并保护灯壳通气孔。
+lampRight	Sealed lamp connector and pigtail	Right headlamp · Sealed plug and lead	右前灯 · 密封接头与短线束	Connect power to the lamp through a sealed plug.	通过密封插头为灯具供电。
+lampRight	LED carrier board	Right headlamp · LED carrier board	右前灯 · LED 基板	Supports the LEDs and routes current to them.	承载发光二极管并输送电流。
+lampRight	Bi-LED projector barrel	Right headlamp · Bi-LED projector barrel	右前灯 · 远近光投射镜筒	Aligns the shared high and low beam optics.	使远近光共用的光学元件保持对齐。
+lampRight	Projector retaining ring	Right headlamp · Projector retaining ring	右前灯 · 透镜固定环	Secures the lens inside the projector barrel.	将透镜固定在投射镜筒内。
+lampRight	Amber side reflector	Right headlamp · Amber side reflector	右前灯 · 琥珀色侧反光片	Reflects light toward traffic approaching from the side.	向侧方来车反射光线。
+lampRight	Turn signal prism and reflector	Right headlamp · Turn signal prism and reflector	右前灯 · 转向灯棱镜与反光碗	Spread the flashing signal across a wider viewing angle.	扩大转向灯闪光的可视角度。
+lampRight	Finned LED heat sink	Right headlamp · Finned LED heat sink	右前灯 · LED 散热片	Transfers heat from the LEDs to the surrounding air.	将发光二极管的热量传给周围空气。
+lampRight	Aspherical projector lens	Right headlamp · Aspherical projector lens	右前灯 · 非球面投射透镜	Shapes the projected beam on the road.	控制投射到路面的光束形状。
+lampLeft	Clear wraparound lens	Left headlamp · Clear wraparound lens	左前灯 · 透明灯罩	Protects the optics while letting the light beam pass.	保护光学元件并让光束透过。
+lampLeft	Moulded headlamp housing	Left headlamp · Moulded headlamp housing	左前灯 · 灯壳	Supports and encloses the lamp optics and electronics.	固定并包覆光学和电子元件。
+lampLeft	Headlamp bezel and side shroud	Left headlamp · Headlamp bezel and side shroud	左前灯 · 装饰框与侧罩	Conceal the edges of the optical assembly.	遮盖光学组件边缘。
+lampLeft	Perimeter lens seal	Left headlamp · Perimeter lens seal	左前灯 · 灯罩密封圈	Seals the joint between the lens cover and housing.	密封灯罩与灯壳之间的接缝。
+lampLeft	Faceted projector reflector	Left headlamp · Faceted projector reflector	左前灯 · 多面反光碗	Redirects light toward the projector lens.	将光线反射至投射透镜。
+lampLeft	Upper LED accent guide	Left headlamp · Upper LED accent guide	左前灯 · 上部 LED 导光条	Spreads accent lighting across the top of the lamp.	沿灯具上缘分散装饰光。
+lampLeft	Daytime running light guide	Left headlamp · Daytime running light guide	左前灯 · 日行灯导光条	Distributes daylight running light along the lamp outline.	沿灯具轮廓分布日行灯光线。
+lampLeft	Beam adjuster and vent caps	Left headlamp · Beam adjuster and vent caps	左前灯 · 调节器与通气帽	Allow beam alignment and protect the housing vents.	用于调节光束方向并保护灯壳通气孔。
+lampLeft	Sealed lamp connector and pigtail	Left headlamp · Sealed plug and lead	左前灯 · 密封接头与短线束	Connect power to the lamp through a sealed plug.	通过密封插头为灯具供电。
+lampLeft	LED carrier board	Left headlamp · LED carrier board	左前灯 · LED 基板	Supports the LEDs and routes current to them.	承载发光二极管并输送电流。
+lampLeft	Bi-LED projector barrel	Left headlamp · Bi-LED projector barrel	左前灯 · 远近光投射镜筒	Aligns the shared high and low beam optics.	使远近光共用的光学元件保持对齐。
+lampLeft	Projector retaining ring	Left headlamp · Projector retaining ring	左前灯 · 透镜固定环	Secures the lens inside the projector barrel.	将透镜固定在投射镜筒内。
+lampLeft	Amber side reflector	Left headlamp · Amber side reflector	左前灯 · 琥珀色侧反光片	Reflects light toward traffic approaching from the side.	向侧方来车反射光线。
+lampLeft	Turn signal prism and reflector	Left headlamp · Turn signal prism and reflector	左前灯 · 转向灯棱镜与反光碗	Spread the flashing signal across a wider viewing angle.	扩大转向灯闪光的可视角度。
+lampLeft	Finned LED heat sink	Left headlamp · Finned LED heat sink	左前灯 · LED 散热片	Transfers heat from the LEDs to the surrounding air.	将发光二极管的热量传给周围空气。
+lampLeft	Aspherical projector lens	Left headlamp · Aspherical projector lens	左前灯 · 非球面投射透镜	Shapes the projected beam on the road.	控制投射到路面的光束形状。
+rearLampRight	Right liftgate lamp · Reverse	Right liftgate lamp · Reverse	右尾门倒车灯	Illuminates the area behind the vehicle when reversing.	倒车时照亮车后区域。
+rearLampRight	Right outer lamp · Stop and turn	Right outer lamp · Stop and turn	右外侧制动与转向灯	Signals braking and turns to drivers behind.	向后车显示制动和转向信号。
+rearLampLeft	Left liftgate lamp · Reverse	Left liftgate lamp · Reverse	左尾门倒车灯	Illuminates the area behind the vehicle when reversing.	倒车时照亮车后区域。
+rearLampLeft	Left outer lamp · Stop and turn	Left outer lamp · Stop and turn	左外侧制动与转向灯	Signals braking and turns to drivers behind.	向后车显示制动和转向信号。
+bay	Radiator support	Radiator support	散热器支架	Holds the radiator behind the front grille.	将散热器固定在前格栅后方。
+bay	Intake manifold	Intake manifold	进气歧管	Distributes intake air among the engine cylinders.	将进气分配给发动机各气缸。
+bay	Engine cover	Engine cover	发动机装饰盖	Covers the upper engine components.	遮盖发动机上部部件。
+bay	Coolant reservoir	Coolant reservoir	冷却液储液罐	Accommodates coolant expansion as the system warms.	容纳系统升温后膨胀的冷却液。
+bay	Washer filler cap	Washer filler cap	玻璃水加注盖	Keeps dirt out of the washer fluid reservoir.	防止污物进入玻璃水储液罐。
+bay	Air intake and electrical hardware	Air intake and electrical hardware	进气与电气组件	Group intake ducting and nearby electrical connections.	集中布置进气管道和附近的电气接头。
+bay	Washer filler neck	Washer filler neck	玻璃水加注管	Guides washer fluid into the reservoir.	将玻璃水导入储液罐。
+hitch	CURT Class 3 hitch · 2 in receiver	CURT Class 3 hitch · 2 in receiver	CURT 三级拖车架	Accepts a removable ball mount or a compatible rack.	可插入可拆式拖车球座或兼容的载物架。
+hitch	Right · Frame bolt · M12 × 1.25 × 35 mm	Right hitch mounting bolt	右侧拖车架螺栓	Secures the right hitch bracket to the rear rail.	将右侧拖车架支座固定到后纵梁。
+hitch	Left · Frame bolt · M12 × 1.25 × 35 mm	Left hitch mounting bolt	左侧拖车架螺栓	Secures the left hitch bracket to the rear rail.	将左侧拖车架支座固定到后纵梁。
+hitch	Right · Conical toothed washer · ½ in	Right toothed hitch washer	右侧锥形齿垫圈	Grips the hitch bracket under the right mounting bolt.	在右侧安装螺栓下咬紧拖车架支座。
+hitch	Left · Conical toothed washer · ½ in	Left toothed hitch washer	左侧锥形齿垫圈	Grips the hitch bracket under the left mounting bolt.	在左侧安装螺栓下咬紧拖车架支座。

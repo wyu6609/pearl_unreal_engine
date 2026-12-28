@@ -25,10 +25,31 @@ inline constexpr int32 PedalBoxView = 21;
 inline constexpr int32 FuelView = 22;
 inline constexpr int32 WiperView = 23;
 
+struct FPearlPartText
+{
+    FString Title, TitleZh;
+    FString Description, DescriptionZh;
+};
+
+// One original source section inside a merged rendering batch.
+struct FPearlRange
+{
+    int32 FirstIndex, NumIndices, TextIndex;
+    FBox Bounds = FBox(ForceInit);
+};
+
+struct FPearlPick
+{
+    int32 Piece = INDEX_NONE, Range = INDEX_NONE;
+    FVector LocalPoint = FVector::ZeroVector;
+    bool IsValid() const { return Piece != INDEX_NONE; }
+};
+
 struct FPearlPiece
 {
     UProceduralMeshComponent* Mesh = nullptr;
     FString Id, Name;
+    TArray<FPearlRange> Ranges;
     FVector Offset, SourceCenter;
     FBox Bounds;
     bool Moving = false, Cover = false, Shown = false;
@@ -41,6 +62,12 @@ struct FPearlScene
     ACameraActor* Camera = nullptr;
     UProceduralMeshComponent* Floor = nullptr;
     TArray<FPearlPiece> Pieces;
+    TArray<FPearlPartText> Catalog;
+    bool CompleteCatalog = true;
+    bool LoadParts(TMap<FString,int32>& Keys);
+    FPearlPick Pick(const FVector& Origin, const FVector& Direction, double MaxDistance=100000.) const;
+    FVector Anchor(const FPearlPick& Hit) const;
+    const FPearlPartText& PartText(const FPearlPick& Hit) const;
     TArray<UStaticMeshComponent*> Tracers;
     bool Load(UWorld* World);
     bool Studio();

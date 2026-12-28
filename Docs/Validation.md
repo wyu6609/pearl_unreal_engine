@@ -52,6 +52,14 @@ Both the outer launcher and the game binary in each build matched the original i
 
 The second visible launch directly into City Stop, after the other tests had finished, opened and closed cleanly in 7.21 seconds total, including a four-second observation interval. The two launches do not rule out an intermittent crash.
 
+## Component inspector and Windows preview
+
+The first inspector build exited during a rapid sequence of view changes after image 25. The updated build switches visibility on the procedural mesh section instead of recreating component scene proxies during filtering. Hardware ray tracing stays enabled.
+
+For `v0.1.0-beta.1`, all 25 Node tests and seven Unreal tests passed. The 468,355,198-byte Shipping ZIP was extracted into a new folder with spaces in its name. All 30 files matched the staged files by SHA-256. The extracted build completed all 35 view captures, eight City Stop checkpoints, six part card captures and two live language captures. A second run completed the 35 view captures again. Those runs included the transition that previously failed. They cannot rule out an intermittent crash.
+
+The part test exercises orbit, clicking a surface, clearing it from empty space, switching languages in place, hiding bodywork, separating the engine, changing views, selecting parts in City Stop and the accelerator cutaway, and closing the card. The automated mesh test checks depth ordering, section visibility, triangle misses and motion of the selection anchor.
+
 ## Remaining portability check
 
-The [Windows guide](Windows.md) includes a test for a second machine. Only the development PC was available. An offline launch on a PC without Unreal, Visual Studio, Node or the checkout is still unverified. Keep this item open before distributing a beta.
+The [Windows guide](Windows.md) includes a test for a second machine. Only the development PC was available. An offline launch on a PC without Unreal, Visual Studio, Node or the checkout is still unverified.

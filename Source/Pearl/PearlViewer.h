@@ -22,7 +22,7 @@ enum EPearlAction : int32
 {
     ToggleSection = 100, TogglePlayback, ToggleHUD, ToggleTour, ResetCamera, ToggleOrbit,
     AssembleCar, ExplodeCar, CycleAccelerator, UseEnglish, UseCantonese, ToggleSubtitles,
-    ToggleLesson, ReplayLesson
+    ToggleLesson, ReplayLesson, ClearPart, PanelBackground
 };
 
 struct FPearlCue { double Begin,End; FString Text; };
@@ -42,6 +42,10 @@ public:
     void StartLesson(bool Replay);
     void DriveLesson(double Dt, bool HasMouse);
     void CheckLesson();
+    void CheckParts(int32 Width,int32 Height);
+    void InspectAt(const FVector2D& Pixel);
+    void BeginPointer();
+    void UpdatePointer(bool HasMouse,bool Down);
     void Select(int32 Index, bool Reveal=false);
     void Act(int32 Action);
     void Manual(double Dt);
@@ -53,6 +57,11 @@ public:
     bool Chinese=false, Subtitles=true, SwitchCheck=false;
     int32 SwitchStep=0;
     FPearlScene Scene;
+    FPearlPick Picked;
+    FVector2D PressPos = FVector2D::ZeroVector;
+    bool PendingPick=false, PickCheck=false;
+    bool PinVisible=false, CardLeft=false, CardTop=false;
+    double NextPinCheck=0.;
     FPearlLesson Lesson;
     FString CaptureDir;
     bool InLesson=false, LessonCheck=false;
@@ -79,5 +88,10 @@ class APearlHUD : public AHUD
     GENERATED_BODY()
 public:
     void DrawHUD() override;
+    void DrawPart(APearlController* C,float S,float W,float H);
     UPROPERTY() TObjectPtr<class UFont> Typeface;
+    TArray<FString> NameLines, DetailLines;
+    int32 LastText=INDEX_NONE;
+    float LastScale=0.f;
+    bool LastChinese=false;
 };

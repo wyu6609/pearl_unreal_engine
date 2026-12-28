@@ -21,9 +21,13 @@ The demonstration assumes a warm vehicle with room in the traction battery to ac
 | Space / R | Pause or resume / return to rest with the controls released. |
 | C | Replace the exposed drivetrain with the body or reveal the drivetrain again. |
 | A / E | Assemble / separate the parts. Flow markers disappear at 8% separation. |
-| D or Esc | Return to the assembled car. Esc from the viewer closes the app. |
+| D or Esc | Return to the assembled car. Esc dismisses an open part card first. Esc from the viewer closes the app. |
 
 ## Explore and listen
+
+**Click a part on the car** to see its name and function. For example, choose **Engine**, press **C** to remove the covers, then click a piston. Press **Space** to pause moving parts. Drag the assembly slider to follow the selected part as the engine comes apart. Press **L** to switch the card between English and Simplified Chinese.
+
+Click another surface to replace the card. Click empty space, the close button or press **Esc** to dismiss it. The marker hides when another surface blocks your view. Selecting a different view clears the card.
 
 Drag to orbit and use the mouse wheel to zoom. Select a component to inspect it fully assembled. Use **C** for supported cutaways. Press **T** to play or stop the documentary, **S** during the film for subtitles and **L** for Simplified Chinese menus and captions with Cantonese narration. Press **L** again for English.
 

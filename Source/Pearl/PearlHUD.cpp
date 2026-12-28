@@ -148,7 +148,7 @@ void APearlHUD::DrawHUD()
                 (C->Subtitles?TEXT("Subtitles on    S"):TEXT("Subtitles off    S")),ToggleSubtitles,C->Subtitles);
         else if(C->Chinese && !C->InLesson) Label(LangX-120,31,TEXT("粤语解说"),12,Ice,true);
     }
-    if(View==5 && C->Spread<.04 && C->Zoom<=1.06 && C->Yaw>=-94 && C->Yaw<-49 && C->Pitch>16 && C->Pitch<54)
+    if(View==5 && !C->Picked.IsValid() && C->Spread<.04 && C->Zoom<=1.06 && C->Yaw>=-94 && C->Yaw<-49 && C->Pitch>16 && C->Pitch<54)
     {
         auto Pin=[&](const FVector& Point,float Dx,float Dy,const TCHAR* Text,float Width)
         {
@@ -287,6 +287,15 @@ void APearlHUD::DrawHUD()
         Button(W-313,H-64,115,TEXT("Explode"),ExplodeCar,C->Spread>.999f);
         Button(W-184,H-64,152,TEXT("Hide controls    H"),ToggleHUD,false);
         Label(W-369,H-125,TEXT("Drag to orbit     /     Scroll to zoom     /     Space to pause"),10,Silver);
+        if(C->Picked.IsValid()) DrawPart(C,S,W,H);
+        else Label(C->InLesson?406:266,H-125,C->Chinese?TEXT("点击零件查看名称和功能"):TEXT("Click a part to see what it does"),11,Ice,true);
+
+        // Register background regions last, so the controls inside still win.
+        Hit(0,0,W,82,PanelBackground);
+        Hit(0,H-84,W,84,PanelBackground);
+        if(C->InLesson) Hit(32,H*.5f-298,346,596,PanelBackground);
+        else Hit(30,98,201,H-183,PanelBackground);
+        if(View==AcceleratorView || View==PedalBoxView) Hit(W-314,H*.49f-213,282,423,PanelBackground);
     };
     if(C->InLesson)
     {

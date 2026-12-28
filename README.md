@@ -2,6 +2,10 @@
 
 Explore the **2022 RAV4 Hybrid SE AWD (XA50)** in Unreal Engine 5.9. The Pearl Garage preset opens fully assembled. Pull the body apart, reveal the running chassis and follow the path from the front motor back to the battery.
 
+**[Download the interactive Windows app (ZIP, 468 MB)](https://github.com/wyu6609/pearl_unreal_engine/releases/download/v0.1.0-beta.1/Pearl-RAV4-Hybrid-Windows-x64.zip)** · [Release notes](https://github.com/wyu6609/pearl_unreal_engine/releases/tag/v0.1.0-beta.1) · [SHA-256 checksum](https://github.com/wyu6609/pearl_unreal_engine/releases/download/v0.1.0-beta.1/Pearl-RAV4-Hybrid-Windows-x64.zip.sha256)
+
+Windows x64 preview · DirectX 12 and Shader Model 6 · No Unreal Editor installation required
+
 **[Watch the original English preview on Google Drive](https://drive.google.com/file/d/1AibS68XgNEFocaxUq6F9ICtFxZce2eHf/view?usp=sharing)** · 2 min 29 s · 1080p
 
 **[Download the updated documentary](Docs/Toyota-RAV4-XA50.mp4)** · 2 min 49 s · 1080p · English and Cantonese · English and Simplified Chinese subtitles
@@ -12,7 +16,11 @@ Explore the **2022 RAV4 Hybrid SE AWD (XA50)** in Unreal Engine 5.9. The Pearl G
 
 ## Launch on Windows
 
-**If you have a Windows ZIP**, extract the entire folder, open **Windows/Pearl.exe** and press **D** to try a city stop. **Windows/Windowed.cmd** forces a 1280 x 720 window even when an older local preference requests fullscreen. See the [Windows quick start](Docs/Windows.md) for controls and the included runtime installer. Both Windows executables use the [Pearl Garage icon](Build/Windows/Application.ico).
+1. Download [Pearl-RAV4-Hybrid-Windows-x64.zip](https://github.com/wyu6609/pearl_unreal_engine/releases/download/v0.1.0-beta.1/Pearl-RAV4-Hybrid-Windows-x64.zip) and choose **Extract All**. Allow about 670 MB for the extracted folder.
+2. Open **Windows** and double-click **Pearl.exe**. Keep the folder together. **Windowed.cmd** forces a 1280 x 720 window if a previous install saved a fullscreen preference.
+3. Click a part to learn what it does. Press **C** to reveal the drivetrain, **D** to try a city stop or **T** to watch the documentary.
+
+If Windows reports a missing Visual C++ runtime, the ZIP includes the installer. See the [Windows quick start](Docs/Windows.md) for its location and the full controls. This preview has been tested on one Windows PC.
 
 **From a source checkout**
 
@@ -44,9 +52,16 @@ This warm-start example assumes available battery capacity. It illustrates energ
 
 All **24 views** open at **0% separation**, fully assembled with covers in place. Drag the bottom slider to separate the parts. Selecting the same view again resets the camera and assembly.
 
+**Click a surface on the model** to see the part's name and what it does. Try **Engine**, press **C** to see inside and **Space** to pause, then click a piston. The marker follows the surface through assembly and hides if another part blocks it. Press **L** to switch languages with the card open.
+
+The inspector maps 17,654 mesh ranges to 2,034 authored component entries in English and Simplified Chinese. Repeated shapes can share one explanation. Some entries describe a group, such as the hood and insulation. The labels describe this educational model and are not Toyota service part numbers.
+
+![A marker on a piston points to a card explaining how a compression ring limits gas leakage.](Docs/Part-inspector.png)
+
 | Control | Action |
 | --- | --- |
 | Drag / mouse wheel | Orbit / zoom |
+| Click a part / click empty space | Show a name and description / dismiss the card |
 | Arrow keys | Previous or next view. In City Stop, Up and Down operate the pedals. |
 | A / E | Assemble / explode |
 | C | Toggle the cutaway in supported views |
@@ -55,7 +70,7 @@ All **24 views** open at **0% separation**, fully assembled with covers in place
 | Space | Pause or resume animation and narration |
 | O / R | Toggle auto orbit / reset the view |
 | T / H | Play or stop the documentary / hide or show controls |
-| Esc | Leave City Stop, or quit from the viewer |
+| Esc | Dismiss an open part card, then leave City Stop or quit from the viewer |
 
 | Select | Look for |
 | --- | --- |
@@ -110,20 +125,24 @@ node --test Tools/*.test.mjs
 
 **Proof** checks assembly reset and writes 35 PNGs. **TourCheck** writes 31 sample frames. Add `-Cantonese` to inspect the Chinese overlays. **Demo** renders a 16-second loop without the interface and writes **Saved/Toyota-RAV4-XA50.gif**. The movie run writes 4,056 JPEGs in **Saved/Captures** at 24 fps and muxes both stereo mixes, captions and chapters into **Saved/Pearl.mp4** at 1920 x 1080. Each mode reuses its own filenames. Use `-SkipBuild` with an up-to-date editor module.
 
-The Unreal tests check the crank over 720 degrees, power-split gear speeds, wheel rotation, steering, cooling and brake motion. See **Saved/MotionReport**. The Node tests use Node 22.15 or newer and read the shipped geometry, blade profiles, audio, subtitles and chapter markers directly.
+The Unreal tests check the crank over 720 degrees, power-split gear speeds, wheel rotation, steering, cooling, brake motion and picking overlapping parts. See **Saved/MotionReport**. The Node tests use Node 22.15 or newer and read the shipped geometry, part catalogs, blade profiles, audio, subtitles and chapter markers directly.
 
 ## Build and check a standalone ZIP
+
+For a Windows download, run `.\Tools\Package.ps1 -Configuration Shipping` from the repository root. Attach the ZIP and its matching `.sha256` file from `Saved/Packages/<timestamp>/Shipping` to the GitHub release for the tested commit. GitHub's automatic source archives omit the built application.
+
+Test a fresh extraction first. Keep the entire **Windows** folder together. Run **Pearl.exe** for the interactive viewer or **Windowed.cmd** for a forced 1280 x 720 window. The included [quick start](Docs/Windows.md) lists the controls and runtime installer.
 
 With the Windows development prerequisites above, run these commands from the checkout. Each build receives a new folder under `Saved/Packages`. The archive includes a start guide and the x64 runtime installer. A SHA-256 checksum is written beside each ZIP. The source repository excludes generated builds.
 
 ```powershell
 .\Tools\Package.ps1
 # Supply the top-level Pearl.exe from each extracted archive.
-.\Tools\TestPackage.ps1 -Executable 'C:\RAV4 Test\Development\Windows\Pearl.exe' -Configuration Development -Lesson
-.\Tools\TestPackage.ps1 -Executable 'C:\RAV4 Test\Shipping\Windows\Pearl.exe' -Configuration Shipping -Lesson
+.\Tools\TestPackage.ps1 -Executable 'C:\RAV4 Test\Development\Windows\Pearl.exe' -Configuration Development -Lesson -Parts
+.\Tools\TestPackage.ps1 -Executable 'C:\RAV4 Test\Shipping\Windows\Pearl.exe' -Configuration Shipping -Lesson -Parts
 ```
 
-The test launches the application three times. It checks 35 inspection images, eight city-stop checkpoints and a live language switch with two screenshots. Use an active audio device. The Development run saves a CPU, frame and GPU trace. See the [MVP plan](Docs/MVP.md) and [build verification record](Docs/Validation.md).
+The test launches the application four times. It checks 35 inspection images, eight city-stop checkpoints, six part selections and a live language switch with two screenshots. Use an active audio device. The Development run saves a CPU, frame and GPU trace. See the [MVP plan](Docs/MVP.md) and [build verification record](Docs/Validation.md).
 
 ## Regenerate the geometry
 
@@ -133,3 +152,5 @@ Use a separate clean checkout of [Pearl Garage at 9082d7e](https://github.com/wy
 node Tools/ExportPearl.mjs ..\pearl-garage
 node --test Tools/*.test.mjs
 ```
+
+When a source section changes, update the matching `Content/Pearl/Data/Parts-*.tsv` entry. The six tab-separated fields are the original group ID, original name, English label, Simplified Chinese label, English explanation and Simplified Chinese explanation. Save as UTF-8 without a header. The coverage test checks every ID and name before the viewer remaps groups for filtering.

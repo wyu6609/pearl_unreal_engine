@@ -79,7 +79,11 @@ void FPearlScene::Select(int32 Index, bool Cutaway)
             P.Shown=P.Id==TEXT("cooling") && !P.Cover
                 && (P.Name.StartsWith(TEXT("Water pump ")) || P.Name.StartsWith(TEXT("Thermostat ")));
         if (P.Shown) ++Count;
-        P.Mesh->SetVisibility(P.Shown);
+        // A cutaway can switch thousands of batches at once. Keep their
+        // scene proxies and ray-tracing resources alive. UE's procedural mesh
+        // visibility flag controls both raster and ray-tracing submission.
+        if(P.Mesh->IsMeshSectionVisible(0)!=P.Shown)
+            P.Mesh->SetMeshSectionVisible(0,P.Shown);
     }
     LastSpread=-1;
     UE_LOG(LogTemp,Display,TEXT("PEARL view %d %s, %d batches, cutaway %d"),View,*V.Label,Count,int(Cutaway));

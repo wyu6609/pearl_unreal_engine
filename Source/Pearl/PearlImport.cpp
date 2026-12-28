@@ -64,7 +64,8 @@ bool FPearlScene::Load(UWorld* World)
     };
     UMaterialInterface* Finishes[] = { Base, Paint, Tint(.48f), Rubber, Metal, Lens, Tint(.78f) };
 
-    TMap<FString,int32> Keys;
+    TMap<FString,int32> Keys, PartKeys;
+    CompleteCatalog=LoadParts(PartKeys);
     TArray<FBatch> Batches;
     // Merge only ranges that have identical displacement, visibility and shading.
     // Independently driven pieces keep their exact bind-pose centre and pivot.
@@ -76,6 +77,19 @@ bool FPearlScene::Load(UWorld* World)
         const auto& R = Value->AsObject();
         FString Id = R->GetStringField(TEXT("id"));
         const FString Name = R->GetStringField(TEXT("name"));
+        // Look up the authored pair before the viewer reassigns some sections
+        // (e.g. the steering wheel was originally part of the body shell).
+        const FString PartKey=Id + TEXT(":") + Name;
+        const int32* TextIndex = PartKeys.Find(PartKey);
+        if (!TextIndex)
+        {
+            // An incomplete export should not prevent the car from opening.
+            // Never substitute another part's explanation from the same batch.
+            if(CompleteCatalog) UE_LOG(LogTemp,Warning,TEXT("PEARL missing part entry %s"),*PartKey);
+            CompleteCatalog=false;
+            TextIndex=&PartKeys.Add(PartKey,Catalog.Add(FPearlPartText{Name,Name,
+                TEXT("Description unavailable for this part."),TEXT("此零件暂无说明。")}));
+        }
         if (Id == TEXT("shell"))
         {
             static const TSet<FString> Interior = {
@@ -140,6 +154,10 @@ bool FPearlScene::Load(UWorld* World)
             MovingCount += Dynamic;
         }
         auto& Section = Batches[Index].Part;
+        auto& Range = Pieces[Index].Ranges.AddDefaulted_GetRef();
+        Range.FirstIndex = Section.ProcIndexBuffer.Num();
+        Range.NumIndices = N;
+        Range.TextIndex = *TextIndex;
         auto& Verts = Section.ProcVertexBuffer;
         const FVector C = Triple(R->GetArrayField(TEXT("color")));
         const FColor Color = FLinearColor(C.X,C.Y,C.Z,1.f).ToFColor(false);
@@ -166,6 +184,7 @@ bool FPearlScene::Load(UWorld* World)
                 V.UV2 = FVector2D(Glow,0);
                 V.Color = Color;
                 Section.SectionLocalBox += V.Position;
+                Range.Bounds += V.Position;
             }
             // Three's right-handed winding becomes Unreal's clockwise winding.
             Section.ProcIndexBuffer.Add(Local[I]);

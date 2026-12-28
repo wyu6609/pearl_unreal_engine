@@ -1,0 +1,635 @@
+brakes	Brake dust shield	Brake dust shield	制动盘防尘板	Shields the inner face of the brake disc from road debris.	挡住路面碎石，保护制动盘内侧。
+brakes	Inboard brake pad	Inboard brake pad	内侧刹车片	The caliper piston presses this pad against the inner face of the disc.	卡钳活塞把这块刹车片压向制动盘内侧。
+brakes	Outboard brake pad	Outboard brake pad	外侧刹车片	The sliding caliper pulls this pad against the outer face of the disc.	浮动卡钳将这块刹车片压向制动盘外侧。
+brakes	Caliper	Brake caliper	制动卡钳	Clamps both pads against the disc to slow the wheel by friction.	夹紧两侧刹车片，利用摩擦力使车轮减速。
+brakes	Caliper piston	Caliper piston	卡钳活塞	Converts brake fluid pressure into force on the inner pad.	把制动液压力转化为作用在内侧刹车片上的推力。
+brakes	Caliper bracket	Caliper bracket	卡钳支架	Holds the pads in line with the disc and carries braking forces into the suspension.	保持刹车片与制动盘对齐，并将制动力传给悬架。
+brakes	Caliper guide pins	Caliper guide pins	卡钳导向销	Let the caliper slide so both pads press against the disc.	引导卡钳滑动，让两块刹车片同时贴紧制动盘。
+brakes	Front brake disc · 305 mm	Front brake disc	前制动盘	Turns with the front wheel and sheds heat as the pads rub against it.	随前轮旋转，并散发刹车片摩擦产生的热量。
+brakes	Parking brake actuator	Electric parking brake actuator	电子驻车执行器	Uses an electric motor to apply or release the rear parking brake.	通过电机施加或解除后轮驻车制动。
+brakes	Rear brake disc · 281 mm	Rear brake disc	后制动盘	Turns with the rear wheel and provides a friction surface for the pads.	随后轮旋转，为刹车片提供摩擦面。
+wheels	All-terrain tread and casing	Tire tread and casing	轮胎胎面与胎体	The casing supports the load while the tread grips the road and channels water away.	胎体承受载荷，胎面抓紧路面并排水。
+wheels	Molded tire lettering	Tire sidewall lettering	轮胎侧壁标识	Identifies the tire by markings molded into its sidewall.	胎侧模压文字标明轮胎信息。
+wheels	Black alloy	Black alloy wheel	黑色合金轮辋	Supports the tire and transfers driving and braking forces between the hub and tire.	支撑轮胎，在轮毂和轮胎之间传递驱动力与制动力。
+wheels	Lug nuts	Wheel lug nuts	车轮螺母	Clamp the wheel firmly against the hub.	将车轮压紧在轮毂上。
+wheels	Toyota center cap and bezel	Toyota center cap and bezel	丰田轮毂中心盖与饰圈	Cover the center opening and frame the Toyota emblem.	遮住轮辋中心孔，并衬托丰田标志。
+wheels	Inner barrel and brake shield	Inner barrel and brake shield	轮辋内筒与制动护板	The barrel surrounds the brake assembly while the shield helps keep debris off the disc.	轮辋内筒围绕制动器，护板阻挡碎石。
+rearSpring	Rear SE coil spring	Rear SE coil spring	SE 后悬架螺旋弹簧	Supports the rear of the vehicle and compresses as the wheel rises over bumps.	支撑车身后部，车轮越过凸起时受压缩短。
+rearSpring	Rubber spring isolator	Rubber spring isolator	后弹簧橡胶隔振垫	Cushions the spring against its seat to reduce noise and vibration.	隔开弹簧和弹簧座，减少噪声与振动。
+rearSpring	Rear spring seat	Rear spring seat	后弹簧座	Locates the end of the coil and spreads its load into the suspension.	固定弹簧端部，把载荷分散到悬架上。
+rearShock	Lower shock mount	Lower shock mount	后减振器下支座	Connects the lower end of the shock to the rear suspension.	把减振器下端连接到后悬架。
+rearShock	Lower shock eye bushing	Lower shock eye bushing	下吊耳衬套	Lets the lower mount pivot while isolating road vibration.	允许下支座转动，同时隔离路面振动。
+rearShock	Shock eye sleeve	Shock eye sleeve	吊耳套筒	Supports the mounting bolt inside the rubber bushing.	在橡胶衬套内支撑安装螺栓。
+rearShock	Shock plate washer	Shock plate washer	减振器平垫圈	Spreads the clamping load over the shock mount.	分散减振器支座上的夹紧力。
+rearShock	Shock carrier pin nut	Shock carrier pin nut	减振器固定销螺母	Secures the lower shock eye to its mounting pin.	将下吊耳固定在安装销上。
+rearShock	Gas damper	Rear gas-charged shock absorber	后充气减振器	Damps spring bounce by forcing oil through valves as the rear wheel moves.	后轮起伏时，油液流过阀门产生阻尼，抑制弹簧反复跳动。
+rearShock	Damper collar	Damper collar	减振器套环	Locates the adjoining parts on the damper body.	在减振器筒身上定位相邻零件。
+rearShock	Damper piston rod	Damper piston rod	后减振器活塞杆	Moves the piston through the oil as the suspension compresses and extends.	随悬架压缩和伸展，带动活塞在油液中移动。
+rearShock	Rear bump stop	Rear bump stop	后缓冲块	Softens the impact near the end of suspension travel.	在悬架接近压缩极限时缓和冲击。
+rearShock	Dust cover	Shock dust cover	减振器防尘罩	Keeps grit away from the moving rod and its seal.	防止沙粒进入活塞杆与密封件之间。
+rearShock	Upper shock mount	Upper shock mount	后减振器上支座	Transfers damping forces to the body while filtering vibration.	把阻尼力传给车身，同时隔离振动。
+rearShock	Upper shock mount bolt	Upper shock mount bolt	上支座螺栓	Fastens the upper shock mount to the body.	将减振器上支座固定到车身。
+rearShock	Shock flange head	Shock flange head	减振器法兰头	Provides a wide bearing surface at the mounting joint.	在安装接头处提供较大的承压面。
+rearShock	Damper bushing	Damper bushing	减振器衬套	Absorbs vibration between the damper and its mount.	缓冲减振器与支座之间的振动。
+rearShock	Shock retaining washer	Shock retaining washer	减振器固定垫圈	Keeps the bushing seated under the retaining nut.	将衬套压在固定螺母下方。
+rearShock	Shock retaining nut	Shock retaining nut	减振器固定螺母	Holds the mounting hardware on the threaded stem.	将安装件锁紧在螺纹杆上。
+rearShock	Shock stem	Shock stem	减振器上端螺杆	Passes through the upper mount to carry the retaining nut.	穿过上支座，与固定螺母配合。
+rearShock	Shock dust cap	Shock dust cap	减振器防尘盖	Protects the end of the mount from dust and moisture.	防止灰尘和水汽进入支座端部。
+strut	Front strut body	Front strut body	前减振支柱筒身	Houses the damper and helps guide the front wheel as the suspension moves.	容纳减振机构，并在悬架运动时引导前轮。
+strut	Front strut piston rod	Front strut piston rod	前支柱活塞杆	Drives the damper piston as the strut compresses and extends.	随支柱伸缩带动减振活塞。
+strut	Front spring perch	Front spring perch	前弹簧下托盘	Supports the bottom coil and transfers its load into the strut body.	托住弹簧下端，将载荷传给支柱筒身。
+strut	Lower spring insulator	Lower spring insulator	前弹簧下隔振垫	Prevents the bottom coil from rubbing directly against the perch.	防止弹簧下端直接摩擦托盘。
+strut	SE front coil	SE front coil spring	SE 前悬架螺旋弹簧	Carries the front load and compresses to let the wheel travel over bumps.	承受前部载荷，通过压缩让前轮越过凸起。
+strut	Front bump stop	Front bump stop	前缓冲块	Cushions the strut as it approaches full compression.	在支柱接近压缩极限时缓和冲击。
+strut	Front strut bellows	Front strut bellows	前支柱防尘套	Folds as the strut moves to protect the piston rod from grit.	随支柱伸缩折叠，防止沙粒损伤活塞杆。
+strut	Upper spring insulator	Upper spring insulator	前弹簧上隔振垫	Isolates the top coil from the metal spring seat.	隔开上端弹簧圈和金属弹簧座。
+strut	Upper spring seat	Upper spring seat	前弹簧上座	Centers the upper coil and passes its load to the strut mount.	定位弹簧上端，将载荷传给支柱支座。
+strut	Front strut support bearing	Front strut support bearing	前支柱支承轴承	Lets the loaded strut turn smoothly as the driver steers.	转向时让承载中的支柱平稳转动。
+strut	Front strut mount	Front strut mount	前支柱上支座	Connects the top of the strut to the body and isolates vibration.	将支柱上端连接到车身，并隔离振动。
+strut	Front strut top plate	Front strut top plate	前支柱顶板	Spreads the load from the upper mount across the strut tower.	将上支座的载荷分散到支柱塔顶。
+strut	Front strut shaft nut	Front strut shaft nut	前支柱杆螺母	Secures the piston rod to the upper mount.	将活塞杆固定在上支座上。
+strut	Front strut cap	Front strut cap	前支柱顶盖	Shields the exposed top of the strut from dirt.	防止污物落入支柱顶部。
+strut	Strut tower stud	Strut tower stud	塔顶螺柱	Locates the strut mount in the body and receives the tower nut.	在车身上定位支座，并与塔顶螺母配合。
+strut	Strut tower nut	Strut tower nut	塔顶螺母	Clamps the upper mount to the strut tower.	将上支座压紧在支柱塔顶。
+strut	Front knuckle clevis	Front knuckle clevis	前转向节叉形支架	Straddles the steering knuckle to join it to the lower strut.	夹住转向节，将其连接到支柱下端。
+strut	Strut to knuckle bolt	Strut-to-knuckle bolt	支柱与转向节连接螺栓	Passes through the clevis and knuckle to secure their alignment.	穿过叉形支架和转向节，保持两者对齐。
+strut	Knuckle bolt fastener	Knuckle bolt fastener	转向节螺栓紧固件	Locks the knuckle bolt in the strut bracket.	将转向节螺栓锁紧在支柱支架上。
+strut	Stabilizer link tab	Stabilizer link tab	稳定杆连杆固定耳	Anchors the link that transfers strut movement to the anti-roll bar.	固定连杆，将支柱运动传给横向稳定杆。
+manifold	Intake runner coupler	Intake runner coupler	进气歧管接头	Joins intake passages so air reaches the cylinder without leaking.	连接进气通道，防止空气泄漏。
+manifold	Intake clamp	Intake clamp	进气管夹	Tightens the coupler around the intake passage.	把接头箍紧在进气管上。
+manifold	Port injector	Port injector	进气道喷油器	Sprays fuel into the intake port to mix with air before it enters the cylinder.	在进气道喷油，让燃油与空气混合后进入气缸。
+manifold	Injector seal	Injector seal	喷油器密封圈	Seals the joint around the port injector.	密封进气道喷油器接口。
+manifold	Injector plug	Injector plug	喷油器插头	Carries the electrical pulse that opens the injector.	传递开启喷油器的电脉冲。
+manifold	Exhaust runner	Exhaust runner	排气歧管支管	Routes exhaust from one cylinder toward the collector.	把单个气缸的废气引向集气管。
+manifold	Exhaust socket	Exhaust socket	排气管接口	Seats the adjoining exhaust pipe.	定位相连的排气管。
+manifold	Runner weld	Runner weld	排气支管焊缝	Joins the runner sections to contain hot exhaust gases.	连接支管各段，防止高温废气泄漏。
+manifold	Fuel rail	Port injection fuel rail	进气道喷射油轨	Distributes fuel to the port injectors.	为各进气道喷油器分配燃油。
+manifold	Rail union	Rail union	油轨接头	Connects the fuel supply pipe to the rail.	连接供油管和油轨。
+manifold	Exhaust collector	Exhaust collector	排气集气管	Combines exhaust from the individual runners into one stream.	将各支管的废气汇成一路。
+manifold	Front catalyst	Front catalytic converter	前催化转化器	Uses a catalyst to convert harmful exhaust gases into less harmful compounds.	通过催化反应降低废气中有害物质的含量。
+manifold	Collector reducer	Collector reducer	集气管变径接头	Transitions between exhaust sections of different diameters.	连接不同管径的排气管段。
+manifold	Downpipe flange	Downpipe flange	前排气管法兰	Provides a bolted joint to the next exhaust pipe.	通过螺栓连接下游排气管。
+manifold	Rolled seam	Rolled seam	卷边接缝	Locks the edges of the metal shell together.	将金属外壳边缘卷合固定。
+manifold	Manifold heat insulator	Manifold heat insulator	排气歧管隔热罩	Shields nearby components from radiant exhaust heat.	保护附近零件免受排气热辐射。
+manifold	Air fuel ratio sensor	Air-fuel ratio sensor	空燃比传感器	Measures oxygen in the exhaust so the engine controller can adjust fueling.	检测废气含氧量，帮助发动机控制器调整喷油量。
+manifold	Sensor insulator	Sensor insulator	传感器绝缘体	Separates the sensing circuit from the metal housing.	隔开传感器电路和金属外壳。
+cooling	A/C condenser core	A/C condenser core	空调冷凝器芯体	Releases heat to outside air as the refrigerant condenses.	制冷剂冷凝时，将热量散发到外界空气中。
+cooling	A/C condenser flat tube	A/C condenser flat tube	空调冷凝器扁管	Carries fluid through the core close to the cooling fins.	让流体沿散热片流过芯体。
+cooling	A/C condenser fin	A/C condenser fin	空调冷凝器散热片	Adds surface area so passing air can carry away more heat.	扩大散热面积，让气流带走更多热量。
+cooling	A/C condenser header	A/C condenser header	空调冷凝器集流管	Connects the rows of flat tubes to a shared passage.	把各排扁管接入公共通道。
+cooling	A/C condenser stay	A/C condenser stay	空调冷凝器支架	Holds the heat exchanger in position.	将换热器固定到位。
+cooling	Engine radiator core	Engine radiator core	发动机散热器芯体	Transfers heat from engine coolant into passing air.	将发动机冷却液的热量传给流过的空气。
+cooling	Engine radiator flat tube	Engine radiator flat tube	发动机散热器扁管	Carries fluid through the core close to the cooling fins.	让流体沿散热片流过芯体。
+cooling	Engine radiator fin	Engine radiator fin	发动机散热器散热片	Adds surface area so passing air can carry away more heat.	扩大散热面积，让气流带走更多热量。
+cooling	Engine radiator header	Engine radiator header	发动机散热器集流管	Connects the rows of flat tubes to a shared passage.	把各排扁管接入公共通道。
+cooling	Engine radiator stay	Engine radiator stay	发动机散热器支架	Holds the heat exchanger in position.	将换热器固定到位。
+cooling	Receiver drier	Receiver drier	储液干燥器	Stores liquid refrigerant and traps moisture in the air conditioning circuit.	储存液态制冷剂并吸收空调管路中的水分。
+cooling	Fan shroud	Fan shroud	风扇导流罩	Directs fan airflow through the radiator core.	引导风扇气流穿过散热器芯体。
+cooling	Fan throat	Fan throat	风扇导流圈	Limits air recirculation around the blade tips.	减少叶片尖端周围的气流回流。
+cooling	Radiator fan blade	Radiator fan blade	散热风扇叶片	Draws air through the heat exchangers at low road speeds.	车速较低时抽吸空气，使其流过换热器。
+cooling	Fan hub	Fan hub	风扇轮毂	Transfers rotation from the motor shaft to the blades.	将电机轴的转动传给叶片。
+cooling	Brushless fan motor	Brushless fan motor	无刷风扇电机	Spins the cooling fan independently of engine speed.	独立驱动散热风扇，不受发动机转速限制。
+cooling	Fan motor cap	Fan motor cap	风扇电机端盖	Closes the end of the fan motor housing.	封闭风扇电机壳体端部。
+cooling	Shroud spoke	Shroud spoke	导流罩支臂	Supports the fan motor in the center of the shroud.	把风扇电机支撑在导流罩中心。
+cooling	Spoke mounting ear	Spoke mounting ear	支臂安装耳	Provides a fixing point for the support arm.	为支臂提供固定点。
+cooling	Shroud clip	Shroud clip	导流罩卡扣	Keeps the shroud attached to its support.	将导流罩扣在支架上。
+cooling	Radiator support cushion	Radiator support cushion	散热器支承垫	Isolates the radiator from body vibration.	隔离车身传给散热器的振动。
+cooling	Radiator filler neck	Radiator filler neck	散热器加注口	Provides an opening for coolant and a seat for the pressure cap.	用于加注冷却液，并支撑压力盖。
+cooling	Radiator cap	Radiator cap	散热器盖	Regulates pressure in the cooling circuit.	调节冷却系统压力。
+cooling	Upper radiator hose	Upper radiator hose	散热器上水管	Carries hot coolant from the engine to the radiator.	将高温冷却液从发动机引入散热器。
+cooling	Radiator hose union	Radiator hose union	散热器软管接头	Connects the hose to a rigid coolant passage.	连接软管和冷却液硬管。
+cooling	Hose spring clip	Hose spring clip	软管弹簧卡箍	Maintains pressure on the hose as its temperature changes.	温度变化时保持软管夹紧力。
+cooling	Lower radiator hose	Lower radiator hose	散热器下水管	Returns cooled fluid from the radiator to the engine circuit.	将降温后的冷却液送回发动机回路。
+cooling	Water pump block flange	Water pump block flange	水泵法兰	Provides a flat mounting face for the water pump.	为水泵提供平整的安装面。
+cooling	Water pump block gasket	Water pump block gasket	水泵密封垫	Seals the water pump joint against coolant leaks.	密封水泵接合面，防止冷却液泄漏。
+cooling	Water pump block screw shank	Water pump block screw shank	水泵螺杆	Passes through the water pump flange to align the fastener.	穿过水泵法兰，定位紧固件。
+cooling	Water pump block washer	Water pump block washer	水泵垫圈	Spreads bolt pressure across the water pump flange.	将螺栓压力分散到水泵法兰上。
+cooling	Water pump block mounting bolt	Water pump block mounting bolt	水泵安装螺栓	Clamps the water pump in place against its gasket.	将水泵压紧在密封垫上。
+cooling	Water pump discharge	Water pump discharge	水泵出水口	Directs pressurized coolant out of the pump.	将加压后的冷却液引出水泵。
+cooling	Water pump casting rib	Water pump casting rib	水泵壳加强筋	Stiffens the cast pump housing.	增强水泵铸造壳体的刚度。
+cooling	Water pump lower stay	Water pump lower stay	水泵下支架	Supports the lower edge of the pump.	支撑水泵下缘。
+cooling	Water pump cover motor cap	Water pump motor cap	水泵电机端盖	Closes the motor housing.	封闭电机壳体。
+cooling	Water pump cover motor can	Water pump motor housing	水泵电机外壳	Encloses and protects the pump motor.	包覆并保护水泵电机。
+cooling	Water pump cover motor rib	Water pump motor rib	水泵电机加强筋	Reinforces the motor housing.	增强电机壳体刚度。
+cooling	Water pump stator winding	Water pump stator winding	水泵定子绕组	Creates the magnetic field that turns the pump rotor.	产生驱动水泵转子的磁场。
+cooling	Water pump stator core	Water pump stator core	水泵定子铁芯	Guides magnetic flux from the windings.	引导绕组产生的磁通。
+cooling	Water pump bearing	Water pump bearing	水泵轴承	Supports the spinning shaft and limits friction.	支撑转轴，减少摩擦。
+cooling	Water pump rotor shaft	Water pump rotor shaft	水泵转子轴	Transfers motor rotation to the impeller.	把电机转动传给叶轮。
+cooling	Water pump rotor magnet	Water pump rotor magnet	水泵转子磁体	Interacts with the stator field to turn the rotor.	与定子磁场相互作用，驱动转子。
+cooling	Water pump cover rear plate	Water pump rear plate	水泵后盖板	Closes the back of the pump assembly.	封闭水泵总成后部。
+cooling	Water pump cover volute	Pump volute	水泵蜗壳	Collects coolant leaving the impeller and directs it to the outlet.	汇集叶轮排出的冷却液并引向出口。
+cooling	Water pump cover lip seal	Water pump cover lip seal	水泵唇形密封圈	Keeps coolant inside the pump at the sealing surface.	防止冷却液从水泵密封面泄漏。
+cooling	Water pump cover inlet face	Water pump inlet face	水泵进水面	Seats the inlet passage against the pump cover.	连接进水通道与泵盖。
+cooling	Water pump rotor backplate	Impeller backplate	叶轮背板	Supports the vanes and guides coolant along them.	支撑叶片并引导冷却液流动。
+cooling	Water pump rotor hub	Impeller hub	叶轮轮毂	Connects the impeller to the rotating shaft.	将叶轮连到转轴。
+cooling	Water pump rotor swept vane	Curved impeller vane	叶轮弯曲叶片	Pushes coolant outward as the impeller spins.	随叶轮转动，将冷却液推向外缘。
+cooling	Water pump C23 socket	Water pump C23 socket	水泵 C23 插座	Receives the pump wiring plug.	与水泵线束插头配合。
+cooling	Water pump C23 insulator	Water pump C23 insulator	水泵 C23 绝缘体	Keeps adjacent electrical terminals apart.	隔离相邻的电气端子。
+cooling	Water pump C23 terminal	Water pump C23 terminal	水泵 C23 端子	Makes electrical contact with the pump wiring.	与水泵线束形成电气连接。
+cooling	Water pump C23 connector	Water pump C23 connector	水泵 C23 插头	Connects the electric pump to the vehicle harness.	连接电动水泵和车辆线束。
+cooling	Water pump connector catch	Water pump connector catch	水泵插头卡扣	Locks the plug in place against vibration.	防止插头因振动松脱。
+cooling	Water pump cover thermostat socket	Thermostat seat	节温器安装座	Locates the thermostat in the pump cover.	在水泵盖上定位节温器。
+cooling	Thermostat seal	Thermostat seal	节温器密封圈	Prevents coolant from leaking around the thermostat.	防止冷却液从节温器周围泄漏。
+cooling	Water pump cover inlet flange	Water pump inlet flange	水泵进水法兰	Joins the inlet housing to the pump cover.	连接进水壳体与泵盖。
+cooling	Water pump cover thermostat housing	Thermostat housing	节温器壳体	Surrounds the thermostat and directs coolant through its valve.	容纳节温器并引导冷却液流过阀门。
+cooling	Thermostat valve disc	Thermostat valve disc	节温器阀片	Opens the radiator path as the coolant warms.	冷却液升温时打开通往散热器的通道。
+cooling	Thermostat wax capsule	Thermostat wax capsule	节温器蜡包	Expands with heat to move the valve.	受热膨胀，推动阀门。
+cooling	Thermostat valve stem	Thermostat valve stem	节温器阀杆	Transfers movement from the wax capsule to the valve mechanism.	把蜡包的位移传给阀门机构。
+cooling	Thermostat return spring	Thermostat return spring	节温器回位弹簧	Returns the valve toward its seat as coolant cools.	冷却液降温时推动阀门复位。
+cooling	Thermostat bridge	Thermostat bridge	节温器支架	Supports the valve mechanism across the coolant opening.	横跨冷却液通道，支撑阀门机构。
+cooling	Water pump cover thermostat boss	Thermostat mounting boss	节温器安装凸台	Provides a reinforced fixing point for the housing.	为壳体提供加厚的固定点。
+cooling	Water pump cover thermostat ear	Thermostat mounting ear	节温器安装耳	Positions the housing around its mounting bolt.	围绕安装螺栓定位壳体。
+cooling	Thermostat screw shank	Thermostat screw shank	节温器螺杆	Passes through the housing ear to secure the joint.	穿过壳体安装耳，固定接合处。
+cooling	Thermostat mounting bolt	Thermostat mounting bolt	节温器安装螺栓	Clamps the thermostat housing against its seal.	将节温器壳体压紧在密封圈上。
+cooling	Water pump cover lower hose elbow	Lower hose elbow	水泵下水管弯头	Turns the lower radiator hose path into the pump.	将散热器下水管转接至水泵。
+cooling	Water pump cover bypass union	Pump bypass union	水泵旁通接头	Connects the bypass loop to the pump.	把旁通回路连接到水泵。
+cooling	Water bypass hose No. 7	Water bypass hose No. 7	7 号冷却液旁通软管	Carries coolant along a flexible section of the bypass loop.	在旁通回路中柔性输送冷却液。
+cooling	Bypass hose spring clip	Bypass hose spring clip	旁通软管弹簧卡箍	Keeps the bypass hose tight around its fitting.	将旁通软管箍紧在接头上。
+cooling	Bypass clip ear	Bypass clip ear	旁通卡箍耳片	Lets the spring clamp open when its tabs are squeezed.	捏合耳片即可张开弹簧卡箍。
+cooling	Water bypass pipe No. 2	Water bypass pipe No. 2	2 号冷却液旁通管	Routes coolant through a rigid section of the bypass loop.	在旁通回路中沿固定路径输送冷却液。
+cooling	Intake bypass pipe collar	Intake bypass pipe collar	进气侧旁通管套环	Locates the pipe at its connection on the intake side.	在进气侧接头处定位旁通管。
+cooling	Engine water outlet flange	Engine water outlet flange	发动机出水口法兰	Provides a flat mounting face for the engine outlet.	为发动机出水口提供平整的安装面。
+cooling	Engine water outlet gasket	Engine water outlet gasket	发动机出水口密封垫	Seals the engine outlet joint against coolant leaks.	密封发动机出水口接合面，防止冷却液泄漏。
+cooling	Engine water outlet screw shank	Engine water outlet screw shank	发动机出水口螺杆	Passes through the engine outlet flange to align the fastener.	穿过发动机出水口法兰，定位紧固件。
+cooling	Engine water outlet washer	Engine water outlet washer	发动机出水口垫圈	Spreads bolt pressure across the engine outlet flange.	将螺栓压力分散到发动机出水口法兰上。
+cooling	Engine water outlet mounting bolt	Engine water outlet mounting bolt	发动机出水口安装螺栓	Clamps the engine outlet in place against its gasket.	将发动机出水口压紧在密封垫上。
+cooling	Engine water outlet neck	Engine water outlet neck	发动机出水管颈	Carries hot coolant away from the engine.	将高温冷却液引出发动机。
+cooling	Engine water outlet branch	Engine water outlet branch	发动机出水分支	Diverts part of the coolant into another circuit.	将部分冷却液引向另一回路。
+cooling	Water outlet bypass hose	Water outlet bypass hose	出水口旁通软管	Connects the engine outlet to the bypass circuit.	连接发动机出水口与旁通回路。
+cooling	Water bypass pipe No. 3	Water bypass pipe No. 3	3 号冷却液旁通管	Carries coolant between bypass connections.	在旁通接头之间输送冷却液。
+cooling	Intake bypass pipe socket	Intake bypass pipe socket	进气侧旁通管插座	Receives the bypass pipe on the intake side.	在进气侧接入旁通管。
+cooling	Water bypass pipe mounting tab	Water bypass pipe mounting tab	旁通管固定耳	Provides a bolt hole for the bypass pipe.	为旁通管提供固定孔。
+cooling	Water bypass pipe support	Water bypass pipe support	旁通管支架	Supports the pipe against vibration.	支撑旁通管，减少振动。
+cooling	Water bypass retainer bolt	Water bypass retainer bolt	旁通管固定螺栓	Fastens the pipe support to its mount.	将旁通管支架固定到安装座。
+cooling	Water bypass outlet flange	Water bypass outlet flange	旁通出水口法兰	Provides a flat mounting face for the bypass outlet.	为旁通出水口提供平整的安装面。
+cooling	Water bypass outlet gasket	Water bypass outlet gasket	旁通出水口密封垫	Seals the bypass outlet joint against coolant leaks.	密封旁通出水口接合面，防止冷却液泄漏。
+cooling	Water bypass outlet screw shank	Water bypass outlet screw shank	旁通出水口螺杆	Passes through the bypass outlet flange to align the fastener.	穿过旁通出水口法兰，定位紧固件。
+cooling	Water bypass outlet washer	Water bypass outlet washer	旁通出水口垫圈	Spreads bolt pressure across the bypass outlet flange.	将螺栓压力分散到旁通出水口法兰上。
+cooling	Water bypass outlet mounting bolt	Water bypass outlet mounting bolt	旁通出水口安装螺栓	Clamps the bypass outlet in place against its gasket.	将旁通出水口压紧在密封垫上。
+cooling	Water bypass outlet casting	Water bypass outlet casting	旁通出水口铸件	Forms a rigid passage at the bypass outlet.	形成旁通出水口的刚性通道。
+cooling	Water hose clamp bracket	Water hose clamp bracket	水管夹支架	Holds the coolant hose clamp in position.	固定冷却液软管夹。
+cooling	Water hose bracket web	Water hose bracket web	水管支架腹板	Stiffens the hose bracket under load.	增强水管支架的承载刚度。
+cooling	Water hose bracket upright	Water hose bracket upright	水管支架立板	Raises the hose support above its base.	将水管支点抬高到底座上方。
+cooling	Water hose bracket foot	Water hose bracket foot	水管支架底脚	Anchors the hose support at its base.	固定水管支架底部。
+cooling	Water hose bracket bolt	Water hose bracket bolt	水管支架螺栓	Secures the hose bracket to its mount.	把水管支架锁在安装座上。
+cooling	Heater inlet outlet stub	Heater inlet stub	暖风进水短管	Feeds warm coolant toward the heater.	向暖风系统输送热冷却液。
+cooling	Water bypass valve hose	Water bypass valve hose	旁通阀软管	Routes coolant to the bypass valve.	将冷却液引向旁通阀。
+cooling	Flow shutting valve	Coolant shutoff valve	冷却液截止阀	Opens or closes a coolant branch to control heat flow.	通过开闭冷却液支路调节热量传递。
+cooling	Heater inlet joint rib	Heater inlet joint rib	暖风进水接头加强筋	Reinforces the heater inlet connection.	加强暖风进水接头。
+cooling	Bypass valve actuator	Bypass valve actuator	旁通阀执行器	Moves the bypass valve in response to a control signal.	按控制信号驱动旁通阀。
+cooling	Bypass valve actuator rim	Bypass valve actuator rim	旁通阀执行器边缘	Strengthens the edge of the actuator housing.	加强执行器外壳边缘。
+cooling	Bypass valve socket	Bypass valve socket	旁通阀插座	Receives the actuator wiring plug.	接入执行器线束插头。
+cooling	Bypass valve electrical connector	Bypass valve electrical connector	旁通阀电气插头	Carries control signals to the valve actuator.	向阀门执行器传递控制信号。
+cooling	Heater inlet support strap	Heater inlet support strap	暖风进水管固定带	Holds the heater line against its support.	将暖风进水管固定在支架上。
+cooling	Heater inlet bracket bolt	Heater inlet bracket bolt	暖风进水管支架螺栓	Secures the heater line bracket.	固定暖风进水管支架。
+cooling	Heater inlet spigot	Heater inlet spigot	暖风进水管接嘴	Provides a round seat for the hose connector.	为软管接头提供圆形配合面。
+cooling	Heater inlet quick connector	Heater inlet quick connector	暖风进水管快接头	Joins the flexible hose to the rigid heater line.	连接暖风进水软管和硬管。
+cooling	Heater inlet retaining clip	Heater inlet retaining clip	暖风进水管卡扣	Locks the quick connector onto the pipe.	将快接头锁在管上。
+cooling	Heater inlet hose to bulkhead	Heater inlet hose to bulkhead	暖风进水软管	Links the heater circuit to the pipes at the firewall.	连接暖风回路与防火墙处的管道。
+cooling	Heater return outlet stub	Heater return outlet stub	暖风回水短管	Receives coolant returning from the heater.	接收暖风系统回流的冷却液。
+cooling	Heater return bypass hose	Heater return bypass hose	暖风回水旁通软管	Joins the heater return to the bypass circuit.	连接暖风回水管与旁通回路。
+cooling	Heater return pipe No. 2	Heater return pipe No. 2	暖风 2 号回水管	Returns coolant after it releases heat to the cabin.	将向车厢放热后的冷却液送回。
+cooling	Heater return joint rib	Heater return joint rib	暖风回水接头加强筋	Reinforces the heater return connection.	加强暖风回水接头。
+cooling	Heater return support strap	Heater return support strap	暖风回水管固定带	Holds the heater line against its support.	将暖风回水管固定在支架上。
+cooling	Heater return bracket bolt	Heater return bracket bolt	暖风回水管支架螺栓	Secures the heater line bracket.	固定暖风回水管支架。
+cooling	Heater return spigot	Heater return spigot	暖风回水管接嘴	Provides a round seat for the hose connector.	为软管接头提供圆形配合面。
+cooling	Heater return quick connector	Heater return quick connector	暖风回水管快接头	Joins the flexible hose to the rigid heater line.	连接暖风回水软管和硬管。
+cooling	Heater return retaining clip	Heater return retaining clip	暖风回水管卡扣	Locks the quick connector onto the pipe.	将快接头锁在管上。
+cooling	Heater return hose to bulkhead	Heater return hose to bulkhead	暖风回水软管	Links the heater circuit to the pipes at the firewall.	连接暖风回路与防火墙处的管道。
+cooling	Cabin heater header	Cabin heater header	暖风水箱集流管	Connects the heater core tubes to a common chamber.	把暖风水箱各管连到公共腔室。
+cooling	Cabin heater header seam	Cabin heater header seam	暖风集流管接缝	Seals the header along its edge.	密封集流管边缘。
+cooling	Cabin heater end cap	Cabin heater end cap	暖风水箱端盖	Closes the end of the heater header.	封闭暖风集流管端部。
+cooling	Cabin heater pipe crimp	Cabin heater pipe crimp	暖风管压接处	Grips the pipe at its connection to the core.	在芯体连接处压紧管道。
+cooling	Cabin heater flat tube	Cabin heater flat tube	暖风水箱扁管	Carries hot coolant across the core.	输送热冷却液穿过芯体。
+cooling	Cabin heater core	Cabin heater core	暖风水箱芯体	Transfers coolant heat to air entering the cabin.	将冷却液的热量传给进入车厢的空气。
+cooling	Cabin heater side rail	Cabin heater side rail	暖风水箱边框	Supports the side of the heater core.	支撑暖风芯体侧面。
+cooling	Cabin heater dash grommet	Cabin heater dash grommet	暖风管防火墙护圈	Seals the opening where heater pipes enter the cabin.	密封暖风管进入车厢的开口。
+cooling	Cabin heater pipe grommet	Cabin heater pipe grommet	暖风管护圈	Prevents the pipe from rubbing against surrounding metal.	防止管道摩擦周围金属。
+cooling	Cabin heater pipe clamp	Cabin heater pipe clamp	暖风管夹	Holds the heater pipes in position.	固定暖风管道。
+cooling	Cabin heater clamp tab	Cabin heater clamp tab	暖风管夹固定耳	Provides a mounting point for the pipe clamp.	为管夹提供固定点。
+cooling	Cabin heater inlet pipe	Cabin heater inlet pipe	暖风进水管	Carries hot coolant into the heater core.	将热冷却液送入暖风芯体。
+cooling	Cabin heater pipe bead	Cabin heater pipe bead	暖风管凸缘	Helps keep the hose from sliding off the pipe.	防止软管从管端滑脱。
+cooling	Cabin heater hose clip	Cabin heater hose clip	暖风软管卡箍	Clamps the hose around the pipe end.	将软管箍紧在管端。
+cooling	Cabin heater hose clip ear	Cabin heater hose clip ear	暖风卡箍耳片	Allows the spring clip to open when squeezed.	捏合耳片即可打开弹簧卡箍。
+cooling	Cabin heater return pipe	Cabin heater return pipe	暖风回水管	Carries coolant away from the heater core.	将冷却液引出暖风芯体。
+brakeControl	Pedal support cheek	Pedal support cheek	制动踏板支架侧板	Supports the brake pedal pivot.	支撑制动踏板转轴。
+brakeControl	Pedal pivot bushing	Pedal pivot bushing	制动踏板轴套	Reduces friction around the pedal pivot.	减少踏板轴处的摩擦。
+brakeControl	Pedal retainer	Pedal retainer	制动踏板固定夹	Keeps the pedal on its pivot.	将踏板保持在转轴上。
+brakeControl	Brake pedal pivot	Brake pedal pivot	制动踏板转轴	Lets the pedal arm swing when pressed.	让踏板臂在受压时转动。
+brakeControl	Brake pedal arm	Brake pedal arm	制动踏板臂	Uses leverage to transfer foot force to the pushrod.	利用杠杆作用把脚力传给推杆。
+brakeControl	Brake pedal pad	Brake pedal pad	制动踏板垫	Provides a broad surface for the driver's foot.	为驾驶员脚掌提供宽大的接触面。
+brakeControl	Brake pedal ribs	Brake pedal ribs	制动踏板防滑筋	Improve shoe grip on the brake pedal.	增加鞋底与制动踏板之间的摩擦力。
+brakeControl	Brake pedal pin	Brake pedal pin	制动踏板销	Joins the pedal arm to the linkage while allowing it to pivot.	连接踏板臂和连杆，并允许两者相对转动。
+brakeControl	Pedal stroke sensor	Brake pedal travel sensor	制动踏板行程传感器	Measures pedal travel so the controller can coordinate regenerative and friction braking.	检测踏板行程，帮助控制器协调再生制动与摩擦制动。
+brakeControl	Stroke sensor connector	Stroke sensor connector	行程传感器插头	Connects the pedal travel signal to the brake wiring.	将踏板行程信号接入制动线束。
+brakeControl	Stop lamp switch	Stop lamp switch	制动灯开关	Signals when the driver presses the brake pedal.	驾驶员踩下制动踏板时发出信号。
+brakeControl	Stop lamp plunger	Stop lamp plunger	制动灯开关柱塞	Transfers pedal movement to the lamp switch.	把踏板运动传给制动灯开关。
+brakeControl	Stop lamp switch stay	Stop lamp switch stay	制动灯开关支架	Aligns the switch with the pedal arm.	让开关与踏板臂对齐。
+brakeControl	Brake pushrod	Brake pushrod	制动推杆	Transfers pedal force into the master cylinder assembly.	将踏板力传给制动主缸总成。
+brakeControl	Pushrod bellows	Pushrod bellows	推杆防尘套	Flexes with the rod while keeping dirt out.	随推杆伸缩，阻挡灰尘。
+brakeControl	Brake shell booster flange	Booster flange	助力器法兰	Provides the mounting face for the brake booster.	提供制动助力器的安装面。
+brakeControl	Brake shell master cylinder	Brake master cylinder	制动主缸	Converts pedal force into hydraulic pressure in the brake circuits.	把踏板力转换为制动回路的液压。
+brakeControl	Brake shell cylinder rib	Cylinder rib	主缸加强筋	Stiffens the master cylinder housing.	增强主缸外壳刚度。
+brakeControl	Booster stud	Booster stud	助力器螺柱	Locates and anchors the brake booster.	定位并固定制动助力器。
+brakeControl	Booster flange nut	Booster flange nut	助力器法兰螺母	Clamps the booster flange to its mounting surface.	将助力器法兰压紧在安装面上。
+brakeControl	Master piston 1	Primary master cylinder piston	主缸第一活塞	Pressurizes the first hydraulic chamber as the pushrod advances.	推杆前移时对第一液压腔加压。
+brakeControl	Master piston seal	Master piston seal	主缸活塞密封圈	Keeps fluid from bypassing the master piston.	防止制动液绕过主缸活塞。
+brakeControl	Master return spring	Master return spring	主缸回位弹簧	Returns the piston when the driver releases the pedal.	松开踏板时推动活塞复位。
+brakeControl	Master piston 2	Secondary master cylinder piston	主缸第二活塞	Pressurizes the second hydraulic chamber.	对第二液压腔加压。
+brakeControl	Cylinder end plug	Cylinder end plug	主缸端塞	Seals the end of the cylinder bore.	密封主缸缸孔端部。
+brakeControl	Brake shell stroke simulator	Pedal stroke simulator	踏板行程模拟器	Provides familiar pedal resistance while electronics blend regenerative and friction braking.	电控系统协调再生与摩擦制动时，提供熟悉的踏板阻力。
+brakeControl	Stroke simulator piston	Stroke simulator piston	模拟器活塞	Moves against the simulator spring under fluid pressure.	在液压作用下压缩模拟器弹簧。
+brakeControl	Stroke simulator spring	Stroke simulator spring	模拟器弹簧	Builds resistance as the pedal travels farther.	随踏板行程增加而增大阻力。
+brakeControl	Simulator end plug	Simulator end plug	模拟器端塞	Closes the simulator chamber and retains its spring.	封闭模拟器腔室并固定弹簧。
+brakeControl	Brake shell booster manifold	Booster manifold	助力器液压歧管	Routes brake fluid between booster passages and valves.	在助力器通道与阀门之间分配制动液。
+brakeControl	Reservoir seal	Reservoir seal	储液罐密封圈	Seals the reservoir connection against fluid leaks.	密封储液罐接口，防止制动液泄漏。
+brakeControl	Reservoir spigot	Reservoir spigot	储液罐接嘴	Connects the reservoir to the hydraulic assembly.	将储液罐连接到液压总成。
+brakeControl	Brake fluid reservoir	Brake fluid reservoir	制动液储液罐	Stores brake fluid and supplies the hydraulic circuits.	储存制动液，为液压回路供液。
+brakeControl	Reservoir molding seam	Reservoir molding seam	储液罐成型接缝	Marks where the molded sections of the reservoir meet.	标示储液罐成型部件的交接位置。
+brakeControl	Reservoir sight strip	Reservoir sight strip	储液罐观察窗	Shows the brake fluid level through the reservoir wall.	透过罐壁显示制动液液位。
+brakeControl	Reservoir filler neck	Reservoir filler neck	制动液加注口	Provides an opening into the brake fluid reservoir.	为储液罐提供加液开口。
+brakeControl	Brake fluid cap	Brake fluid cap	制动液罐盖	Protects the reservoir opening from contamination.	防止杂质从加注口进入。
+brakeControl	Cap knurl	Cap knurl	罐盖防滑纹	Improves grip on the fluid cap.	增加罐盖表面摩擦力。
+brakeControl	Fluid cap marking	Fluid cap marking	罐盖标识	Identifies the brake fluid filling point.	标明制动液加注位置。
+brakeControl	Reservoir level switch	Reservoir level switch	制动液液位开关	Signals when the brake fluid level drops too low.	制动液液位过低时发出信号。
+brakeControl	Brake shell Booster pump motor	Booster pump motor	助力泵电机	Drives the booster pump to move brake fluid.	驱动助力泵输送制动液。
+brakeControl	Brake shell Booster pump cap	Booster pump cap	助力泵端盖	Closes the end of the pump motor.	封闭泵电机端部。
+brakeControl	Booster pump armature	Booster pump armature	助力泵电枢	Rotates inside the motor to drive the pump.	在电机内转动并驱动泵。
+brakeControl	Booster pump winding	Booster pump winding	助力泵绕组	Produces the magnetic field that drives the armature.	产生驱动电枢的磁场。
+brakeControl	Booster pump commutator	Booster pump commutator	助力泵换向器	Switches current between motor windings as the shaft turns.	转轴旋转时切换绕组电流。
+brakeControl	Booster pump eccentric	Booster pump eccentric	助力泵偏心轮	Converts shaft rotation into a pumping stroke.	将转轴旋转转换为泵的往复运动。
+brakeControl	Booster pump head	Booster pump head	助力泵泵头	Contains the passages where the pump pressurizes brake fluid.	容纳助力泵加压制动液的通道。
+brakeControl	Accumulator support	Accumulator support	蓄压器支架	Supports the pressure vessel.	支撑蓄压器壳体。
+brakeControl	Brake shell pressure accumulator	Brake pressure accumulator	制动蓄压器	Stores pressurized fluid so brake assist is available between pump cycles.	储存高压制动液，在泵间歇运行时提供制动助力。
+brakeControl	Brake shell accumulator dome	Accumulator dome	蓄压器拱顶	Forms the rounded end of the pressure vessel.	形成蓄压器的圆顶端部。
+brakeControl	Accumulator diaphragm	Accumulator diaphragm	蓄压器隔膜	Separates brake fluid from the compressed gas that stores energy.	隔开制动液与储能的压缩气体。
+brakeControl	Accumulator neck	Accumulator neck	蓄压器接颈	Connects the pressure vessel to the fluid passage.	连接蓄压器与液压通道。
+brakeControl	Accumulator end cap	Accumulator end cap	蓄压器端盖	Seals the pressure vessel at its end.	密封蓄压器端部。
+brakeControl	Accumulator pressure line	Accumulator pressure line	蓄压器压力管	Carries pressurized fluid to and from the accumulator.	输送进出蓄压器的高压制动液。
+brakeControl	Booster pressure line	Booster pressure line	助力器压力管	Delivers hydraulic pressure to the brake booster.	将液压传给制动助力器。
+brakeControl	Reservoir pump feed	Reservoir pump feed	储液罐供液管	Supplies the pump with brake fluid from the reservoir.	将制动液从储液罐送至泵。
+brakeControl	Accumulator pressure sensor	Accumulator pressure sensor	蓄压器压力传感器	Reports stored pressure so the controller can run the pump as needed.	反馈蓄压器压力，帮助控制器按需启动泵。
+brakeControl	Pressure transducer socket	Pressure transducer socket	压力传感器插座	Connects the pressure sensor to its wiring.	连接压力传感器与线束。
+brakeControl	Reaction force sensor	Reaction force sensor	反作用力传感器	Measures the reaction felt through the brake pedal mechanism.	检测制动踏板机构的反作用力。
+brakeControl	Servo pressure sensor	Servo pressure sensor	伺服压力传感器	Reports assist pressure to the brake controller.	向制动控制器反馈助力压力。
+brakeControl	Linear pressure control valve	Linear pressure control valve	线性调压阀	Meters hydraulic pressure to adjust braking force.	调节液压以控制制动力。
+brakeControl	Linear valve coil	Linear valve coil	线性阀线圈	Uses current to position the valve.	利用电流产生的磁力控制阀门位置。
+brakeControl	Linear pressure release valve	Linear pressure release valve	线性泄压阀	Reduces hydraulic pressure as braking demand falls.	制动需求降低时释放液压。
+brakeControl	Skid control ECU 1	Skid control ECU 1	防滑控制单元 1	Coordinates hydraulic brake assist with the driver's braking request.	根据驾驶员的制动需求协调液压助力。
+brakeControl	Brake shell ECU 1 cover	Skid control ECU 1 cover	防滑控制单元 1 盖板	Protects the brake controller electronics.	保护制动控制器电路。
+brakeControl	ECU processor	ECU processor	制动控制器处理器	Processes sensor readings to calculate braking commands.	处理传感器读数并计算制动指令。
+brakeControl	ECU pin bank	ECU pin bank	控制器端子排	Connects multiple circuits to the wiring harness.	把多路电路连接到线束。
+brakeControl	ECU driver	ECU driver	控制器驱动电路	Supplies current to actuators under processor control.	按处理器指令为执行器供电。
+brakeControl	ECU cover bolt	ECU cover bolt	控制器盖板螺栓	Secures the protective cover to the case.	将防护盖板固定在外壳上。
+brakeControl	Skid ECU connector	Skid ECU connector	防滑控制器插头	Connects the brake controller to the vehicle wiring.	连接制动控制器与车辆线束。
+brakeControl	Plug safety lock	Plug safety lock	插头安全锁	Prevents the wiring plug from working loose.	防止线束插头松脱。
+brakeControl	Brake shell ABS pump motor	ABS pump motor	ABS 泵电机	Drives the ABS pump to move brake fluid.	驱动ABS 泵输送制动液。
+brakeControl	Brake shell ABS pump cap	ABS pump cap	ABS 泵端盖	Closes the end of the pump motor.	封闭泵电机端部。
+brakeControl	ABS pump armature	ABS pump armature	ABS 泵电枢	Rotates inside the motor to drive the pump.	在电机内转动并驱动泵。
+brakeControl	ABS pump winding	ABS pump winding	ABS 泵绕组	Produces the magnetic field that drives the armature.	产生驱动电枢的磁场。
+brakeControl	ABS pump commutator	ABS pump commutator	ABS 泵换向器	Switches current between motor windings as the shaft turns.	转轴旋转时切换绕组电流。
+brakeControl	ABS pump eccentric	ABS pump eccentric	ABS 泵偏心轮	Converts shaft rotation into a pumping stroke.	将转轴旋转转换为泵的往复运动。
+brakeControl	Brake shell ABS hydraulic block	ABS hydraulic block	ABS 液压阀体	Routes fluid through valves that adjust brake pressure at individual wheels.	通过阀门分配制动液，调节各轮制动压力。
+brakeControl	Skid control ECU 2	Skid control ECU 2	防滑控制单元 2	Uses wheel speed signals to manage brake pressure and help prevent wheel lock.	根据轮速信号调节制动压力，帮助防止车轮抱死。
+brakeControl	Brake shell ECU 2 cover	Skid control ECU 2 cover	防滑控制单元 2 盖板	Protects the electronics on the ABS hydraulic unit.	保护 ABS 液压单元上的电子元件。
+brakeControl	ABS mounting tray	ABS mounting tray	ABS 安装托盘	Supports the hydraulic unit in the vehicle.	支撑车内的液压单元。
+brakeControl	ABS mount isolator	ABS mount isolator	ABS 隔振垫	Reduces pump vibration transmitted to the body.	减少泵传给车身的振动。
+brakeControl	ABS mount bolt	ABS mount bolt	ABS 安装螺栓	Secures the hydraulic unit to its mount.	将液压单元固定到支座。
+brakeControl	ABS inlet valve	ABS inlet valve	ABS 进液阀	Controls fluid entering the wheel brake circuit.	控制进入车轮制动回路的液流。
+brakeControl	ABS solenoid winding	ABS solenoid winding	ABS 电磁阀绕组	Creates a magnetic field to move the valve plunger.	产生磁场，推动阀芯。
+brakeControl	ABS valve collar	ABS valve collar	ABS 阀套环	Locates the valve in the hydraulic block.	在液压阀体中定位阀门。
+brakeControl	ABS valve plunger	ABS valve plunger	ABS 阀芯	Moves to open or close a brake fluid passage.	通过移动开闭制动液通道。
+brakeControl	ABS outlet valve	ABS outlet valve	ABS 出液阀	Lets fluid leave the wheel circuit to reduce pressure.	让制动液流出车轮回路，降低压力。
+brakeControl	Flare nut	Flare nut	制动管扩口螺母	Presses the flared tube end against its seat to seal the line.	将扩口管端压向接合面，密封管路。
+brakeControl	Line collar	Line collar	制动管套环	Supports the tube at its connection.	支撑接头处的制动管。
+brakeControl	Master chamber outlet	Master chamber outlet	主缸腔出口	Routes pressurized fluid out of the master cylinder.	将加压制动液引出主缸。
+brakeControl	Master circuit 1	Master circuit 1	主缸第一回路	Carries hydraulic pressure from the first master cylinder chamber.	传递主缸第一腔的液压。
+brakeControl	Master circuit 2	Master circuit 2	主缸第二回路	Carries hydraulic pressure from the second master cylinder chamber.	传递主缸第二腔的液压。
+brakeControl	Pedal stroke harness	Pedal stroke harness	踏板行程线束	Carries the pedal travel signal to the controller.	将踏板行程信号送至控制器。
+brakeControl	Stop lamp switch lead	Stop lamp switch lead	制动灯开关导线	Carries the electrical signal that requests the brake lights.	传递点亮制动灯的信号。
+brakeControl	Brake level switch lead	Brake level switch lead	制动液液位开关导线	Carries the low fluid warning signal.	传递制动液液位过低信号。
+brakeControl	Skid ECU harness	Skid ECU harness	防滑控制器线束	Links the controller to brake sensors and actuators.	连接控制器与制动传感器及执行器。
+brakeControl	Booster pump lead	Booster pump lead	助力泵导线	Supplies electrical power to the booster pump.	为助力泵供电。
+brakeControl	Front RH brake tube	Right front brake tube	右前制动硬管	Carries hydraulic pressure along the body toward the wheel.	沿车身向车轮传递液压。
+brakeControl	Brake tube clip	Brake tube clip	制动管夹	Holds the rigid brake line along its route.	沿管路固定制动硬管。
+brakeControl	Brake clip retainer	Brake clip retainer	制动管夹固定扣	Anchors the brake line clip to its support.	把制动管夹固定在支架上。
+brakeControl	Flex hose stay	Flex hose stay	制动软管支架	Positions the hose clear of moving parts.	固定软管，使其避开运动部件。
+brakeControl	Brake hose union	Brake hose union	制动软管接头	Joins the flexible brake hose to the rigid tube.	连接制动软管与硬管。
+brakeControl	Front RH flex hose	Right front brake hose	右前制动软管	Delivers pressure to the caliper while flexing with wheel movement.	随车轮运动弯曲，同时向卡钳传递液压。
+brakeControl	Hose ferrule	Hose ferrule	制动软管压套	Crimps the hose onto its metal fitting.	将软管压紧在金属接头上。
+brakeControl	Caliper banjo	Caliper banjo	卡钳环形接头	Routes fluid into the caliper around a hollow bolt.	让制动液通过空心螺栓流入卡钳。
+brakeControl	Banjo bolt	Banjo bolt	空心接头螺栓	Clamps the ring fitting while allowing fluid through its bore.	压紧环形接头，同时让制动液穿过内孔。
+brakeControl	Front RH wheel speed lead	Right front wheel speed sensor wire	右前轮速传感器导线	Carries wheel speed readings to the brake controller.	将轮速读数传给制动控制器。
+brakeControl	Front RH speed pickup	Right front wheel speed sensor	右前轮速传感器	Measures wheel rotation so the controller can detect slip.	测量车轮转速，帮助控制器识别打滑。
+brakeControl	Sensor connector	Wheel speed sensor connector	轮速传感器插头	Connects the wheel sensor to the brake harness.	连接轮速传感器和制动线束。
+brakeControl	Rear RH brake tube	Right rear brake tube	右后制动硬管	Carries hydraulic pressure along the body toward the wheel.	沿车身向车轮传递液压。
+brakeControl	Rear RH flex hose	Right rear brake hose	右后制动软管	Delivers pressure to the caliper while flexing with wheel movement.	随车轮运动弯曲，同时向卡钳传递液压。
+brakeControl	Rear RH wheel speed lead	Right rear wheel speed sensor wire	右后轮速传感器导线	Carries wheel speed readings to the brake controller.	将轮速读数传给制动控制器。
+brakeControl	Rear RH speed pickup	Right rear wheel speed sensor	右后轮速传感器	Measures wheel rotation so the controller can detect slip.	测量车轮转速，帮助控制器识别打滑。
+brakeControl	Rear RH parking actuator lead	Right rear parking brake wire	右后驻车执行器导线	Powers the parking brake motor on the rear caliper.	为后卡钳上的驻车电机供电。
+brakeControl	Parking actuator connector	Parking actuator connector	驻车执行器插头	Connects the electric parking brake actuator to its wiring.	将电子驻车执行器连接到线束。
+brakeControl	Front LH brake tube	Left front brake tube	左前制动硬管	Carries hydraulic pressure along the body toward the wheel.	沿车身向车轮传递液压。
+brakeControl	Front LH flex hose	Left front brake hose	左前制动软管	Delivers pressure to the caliper while flexing with wheel movement.	随车轮运动弯曲，同时向卡钳传递液压。
+brakeControl	Front LH wheel speed lead	Left front wheel speed sensor wire	左前轮速传感器导线	Carries wheel speed readings to the brake controller.	将轮速读数传给制动控制器。
+brakeControl	Front LH speed pickup	Left front wheel speed sensor	左前轮速传感器	Measures wheel rotation so the controller can detect slip.	测量车轮转速，帮助控制器识别打滑。
+brakeControl	Rear LH brake tube	Left rear brake tube	左后制动硬管	Carries hydraulic pressure along the body toward the wheel.	沿车身向车轮传递液压。
+brakeControl	Rear LH flex hose	Left rear brake hose	左后制动软管	Delivers pressure to the caliper while flexing with wheel movement.	随车轮运动弯曲，同时向卡钳传递液压。
+brakeControl	Rear LH wheel speed lead	Left rear wheel speed sensor wire	左后轮速传感器导线	Carries wheel speed readings to the brake controller.	将轮速读数传给制动控制器。
+brakeControl	Rear LH speed pickup	Left rear wheel speed sensor	左后轮速传感器	Measures wheel rotation so the controller can detect slip.	测量车轮转速，帮助控制器识别打滑。
+brakeControl	Rear LH parking actuator lead	Left rear parking brake wire	左后驻车执行器导线	Powers the parking brake motor on the rear caliper.	为后卡钳上的驻车电机供电。
+accelerator	Floor gasket	Accelerator floor gasket	加速踏板底垫	Cushions the pedal base against the floor.	缓冲踏板底座与地板之间的振动。
+accelerator	Pedal base	Accelerator base	加速踏板底座	Anchors the floor hinge and supports the pedal.	固定地板铰链并支撑踏板。
+accelerator	Heel cover pad	Heel cover pad	踏板后跟护垫	Covers the hinge area beneath the heel.	遮盖脚跟下方的铰链区域。
+accelerator	Locating claw	Locating claw	底座定位爪	Aligns the pedal base with its mounting point.	让踏板底座对准安装点。
+accelerator	Base bolt shank	Base bolt shank	底座螺栓杆	Passes through the base to anchor the pedal.	穿过底座固定踏板。
+accelerator	Base bolt washer	Base bolt washer	底座螺栓垫圈	Spreads bolt pressure across the base.	分散螺栓对底座的压力。
+accelerator	Base bolt head	Base bolt head	底座螺栓头	Clamps the base through the washer.	通过垫圈压紧底座。
+accelerator	Hinge cheek	Hinge cheek	踏板铰链侧板	Supports one end of the hinge pin.	支撑铰链销端部。
+accelerator	Heel cover claw	Heel cover claw	后跟护盖卡爪	Clips the cover over the heel hinge.	将护盖扣在踏板下铰链上。
+accelerator	Heel hinge	Heel hinge	踏板下铰链	Lets the accelerator pivot near the heel.	让加速踏板绕脚跟附近的支点转动。
+accelerator	Tread bushing	Tread bushing	踏板衬套	Reduces friction as the pedal pivots.	减少踏板转动时的摩擦。
+accelerator	Tread backing	Tread backing	踏板背板	Supports the tread under foot pressure.	承受脚掌施加的压力。
+accelerator	Tread rubber	Accelerator rubber pad	加速踏板橡胶面	Gives the shoe a high-grip contact surface.	增加鞋底与踏板之间的摩擦力。
+accelerator	Tread vertical rib	Tread vertical rib	踏板纵向防滑筋	Adds grip across the pedal surface.	增加踏板表面的抓地力。
+accelerator	Tread end rib	Tread end rib	踏板端部凸筋	Reinforces the end of the pedal pad.	加强踏板垫端部。
+accelerator	Tread side wall	Tread side wall	踏板侧壁	Stiffens the edge of the pedal.	提高踏板边缘刚度。
+accelerator	Tread bridge	Tread bridge	踏板横梁	Spreads foot pressure across the tread backing.	将脚掌压力分散到踏板背板上。
+accelerator	Tread guide lip	Tread guide lip	踏板导槽凸缘	Keeps the follower in its guide.	将随动件保持在导槽内。
+accelerator	Tread guide stop	Tread guide stop	踏板导槽限位块	Limits the travel of the follower.	限制随动件的行程。
+accelerator	Tread guide bed	Tread guide bed	踏板导槽底面	Guides the follower as the pedal moves.	踏板移动时引导随动件。
+accelerator	Rocker follower	Rocker follower	摇臂随动件	Follows pedal movement and pushes the rocker.	随踏板运动并推动摇臂。
+accelerator	Rocker bent rod	Rocker bent rod	摇臂弯杆	Transfers pedal movement to the sensor shaft.	把踏板运动传给传感器轴。
+accelerator	Rocker neck	Rocker neck	摇臂连接颈	Joins the rocker arm to its pivot section.	连接摇臂与转轴段。
+accelerator	Rocker ferrule	Rocker ferrule	摇臂套环	Reinforces the rod joint.	加强连杆接头。
+accelerator	Rocker spindle	Rocker spindle	摇臂转轴	Turns with the pedal linkage to rotate the sensor magnet.	随踏板连杆转动，带动传感器磁体。
+accelerator	Rocker eye	Rocker eye	摇臂轴孔	Fits around the rocker spindle.	与摇臂转轴配合。
+accelerator	Rocker circlip	Rocker circlip	摇臂卡簧	Keeps the rocker from sliding off its shaft.	防止摇臂从转轴滑脱。
+accelerator	Sensor back plate	Sensor back plate	踏板传感器背板	Supports the pedal sensor housing.	支撑踏板传感器壳体。
+accelerator	Mount ear	Sensor mounting ear	踏板传感器安装耳	Locates the sensor on its mounting stud.	将传感器定位在安装螺柱上。
+accelerator	Sensor stud	Sensor stud	传感器螺柱	Anchors the sensor mounting ear.	固定传感器安装耳。
+accelerator	Sensor nut flange	Sensor nut flange	传感器螺母法兰	Spreads the clamping force around the stud.	分散螺柱周围的夹紧力。
+accelerator	Sensor nut	Sensor nut	传感器螺母	Locks the pedal sensor onto the stud.	把踏板传感器锁紧在螺柱上。
+accelerator	Sensor housing	Pedal position sensor housing	踏板位置传感器外壳	Protects the electronics that measure pedal angle.	保护检测踏板角度的电子元件。
+accelerator	Sensor lower rib	Sensor lower rib	传感器下加强筋	Stiffens the lower edge of the housing.	加强壳体下缘。
+accelerator	Housing web	Housing web	壳体腹板	Braces the walls around the sensor mechanism.	支撑传感机构周围的壳壁。
+accelerator	Sensor bearing seat	Sensor bearing seat	传感器轴承座	Aligns the rotating shaft with the sensor.	使转轴与传感器对齐。
+accelerator	Rocker return drum	Rocker return drum	摇臂回位轮	Transfers spring force back to the rocker.	将弹簧回位力传给摇臂。
+accelerator	Rocker magnetic rotor	Rocker magnetic rotor	摇臂磁转子	Changes the magnetic field at the sensors as the pedal moves.	踏板移动时改变传感器处的磁场。
+accelerator	Rocker magnetic pole	Rocker magnetic pole	摇臂磁极	Provides the field detected by the Hall sensors.	产生霍尔传感器检测的磁场。
+accelerator	Return torsion spring	Return torsion spring	踏板回位扭簧	Returns the accelerator toward rest when foot pressure eases.	脚掌松开时使加速踏板回位。
+accelerator	Hall circuit board	Hall circuit board	霍尔传感器电路板	Supports the circuits that convert pedal angle into voltage signals.	承载将踏板角度转换为电压信号的电路。
+accelerator	Hall sensor VPA2	Hall sensor VPA2	VPA2 霍尔传感器	Reports a second pedal position reading for cross-checking.	提供第二路踏板位置读数，供控制器交叉核对。
+accelerator	Signal pad	Signal pad	信号焊盘	Connects a signal lead to the circuit board.	将信号线连接到电路板。
+accelerator	Sensor lead	Sensor lead	传感器引线	Carries an electrical connection out of the sensor.	将传感器电路连接到外部。
+accelerator	Filter capacitor	Filter capacitor	滤波电容	Reduces electrical noise in the sensor circuit.	减少传感器电路中的电噪声。
+accelerator	Hall sensor VPA	Hall sensor VPA	VPA 霍尔传感器	Converts changes in the magnetic field into the primary pedal position signal.	把磁场变化转换为主踏板位置信号。
+accelerator	Sensor cover lid	Sensor cover	传感器盖	Protects the circuit board from debris.	保护电路板免受杂物侵入。
+accelerator	Sensor cover boss	Sensor cover boss	传感器盖凸台	Supports the cover screw.	支撑盖板螺钉。
+accelerator	Sensor cover rib	Sensor cover rib	传感器盖加强筋	Keeps the sensor cover rigid.	增强传感器盖刚度。
+accelerator	Sensor cover screw	Sensor cover screw	传感器盖螺钉	Secures the lid to the sensor housing.	把盖板固定到传感器外壳。
+accelerator	Sensor receptacle	Sensor receptacle	踏板传感器插座	Receives the A65 harness plug.	与 A65 线束插头配合。
+accelerator	A65 plug	A65 pedal connector	A65 踏板插头	Connects both pedal position channels to the vehicle wiring.	将两路踏板位置信号接入车辆线束。
+accelerator	A65 latch	A65 latch	A65 卡扣	Prevents the pedal plug from pulling loose.	防止踏板插头松脱。
+accelerator	A65 seal	A65 seal	A65 密封圈	Helps keep moisture away from the contacts.	减少水汽接触端子。
+accelerator	A65 pin 1	A65 pin 1 (VCP2)	A65 端子 1 VCP2	Supplies reference voltage to the second pedal sensor.	为第二路踏板传感器提供参考电压。
+accelerator	A65 VCP2	A65 VCP2 wire	A65 VCP2 导线	Supplies reference voltage to the second pedal sensor.	为第二路踏板传感器提供参考电压。
+accelerator	A65 pin 2	A65 pin 2 (EPA2)	A65 端子 2 EPA2	Provides the ground return for the second pedal sensor.	为第二路踏板传感器提供接地回路。
+accelerator	A65 EPA2	A65 EPA2 wire	A65 EPA2 导线	Provides the ground return for the second pedal sensor.	为第二路踏板传感器提供接地回路。
+accelerator	A65 pin 3	A65 pin 3 (VPA2)	A65 端子 3 VPA2	Carries the second pedal position signal for comparison with VPA.	传递第二路踏板位置信号，供控制器与 VPA 比对。
+accelerator	A65 VPA2	A65 VPA2 wire	A65 VPA2 导线	Carries the second pedal position signal for comparison with VPA.	传递第二路踏板位置信号，供控制器与 VPA 比对。
+accelerator	A65 pin 4	A65 pin 4 (VCPA)	A65 端子 4 VCPA	Supplies reference voltage to the primary pedal sensor.	为主踏板传感器提供参考电压。
+accelerator	A65 VCPA	A65 VCPA wire	A65 VCPA 导线	Supplies reference voltage to the primary pedal sensor.	为主踏板传感器提供参考电压。
+accelerator	A65 pin 5	A65 pin 5 (EPA)	A65 端子 5 EPA	Provides the ground return for the primary pedal sensor.	为主踏板传感器提供接地回路。
+accelerator	A65 EPA	A65 EPA wire	A65 EPA 导线	Provides the ground return for the primary pedal sensor.	为主踏板传感器提供接地回路。
+accelerator	A65 pin 6	A65 pin 6 (VPA)	A65 端子 6 VPA	Carries the primary pedal position signal to the hybrid controller.	将主踏板位置信号传给混动控制器。
+accelerator	A65 VPA	A65 VPA wire	A65 VPA 导线	Carries the primary pedal position signal to the hybrid controller.	将主踏板位置信号传给混动控制器。
+hybridControl	Hybrid vehicle control ECU	Hybrid control unit (ECU)	混合动力控制单元	Coordinates the engine and electric motors to deliver the requested drive power.	协调发动机与电机，提供驾驶员所需的驱动力。
+hybridControl	ECU cover seam	ECU cover seam	控制单元盖接缝	Joins the cover to the case perimeter.	沿外壳边缘连接盖板。
+hybridControl	ECU cover flange	ECU cover flange	控制单元盖法兰	Provides a flat rim for mounting the cover.	提供安装盖板的平整边缘。
+hybridControl	ECU raised cover	ECU raised cover	控制单元凸盖	Creates clearance above the electronics.	为电子元件留出上方空间。
+hybridControl	ECU cover clip	ECU cover clip	控制单元盖卡扣	Holds the cover against the case.	把盖板扣在外壳上。
+hybridControl	ECU identification label	ECU identification label	控制单元识别标签	Identifies the control unit for service.	标明控制单元身份，方便检修。
+hybridControl	ECU label printing	ECU label printing	标签印字	Displays identification details on the label.	在标签上显示识别信息。
+hybridControl	ECU casing screw	ECU casing screw	控制单元外壳螺钉	Fastens the case around the electronics.	紧固电子元件外壳。
+hybridControl	Hybrid ECU mounting bracket	Hybrid ECU mounting bracket	混动控制单元支架	Secures the controller to the vehicle.	将控制器固定到车身。
+hybridControl	Bracket return lip	Bracket return lip	支架折边	Stiffens the edge of the mounting bracket.	提高支架边缘刚度。
+hybridControl	Hybrid ECU mounting washer	Hybrid ECU mounting washer	混动控制单元垫圈	Spreads the nut load across the bracket.	分散螺母对支架的压力。
+hybridControl	Hybrid ECU mounting nut	Hybrid ECU mounting nut	混动控制单元螺母	Clamps the bracket onto the mounting stud.	将支架锁紧在螺柱上。
+hybridControl	Mounting stud	ECU mounting stud	控制单元安装螺柱	Locates the bracket and receives the mounting nut.	定位支架并与螺母配合。
+hybridControl	Hybrid ECU socket A29	Hybrid ECU socket A29	混动控制单元 A29 插座	Aligns the A29 wiring plug with its contacts on the controller.	将 A29 线束插头对准控制器端子。
+hybridControl	Hybrid ECU connector A29	Hybrid ECU connector A29	混动控制单元 A29 插头	Links the A29 wiring harness to the hybrid controller.	连接 A29 线束与混动控制器。
+hybridControl	ECU connector lever	ECU connector lever	控制单元插头锁杆	Draws the connector into its socket and locks it there.	将插头拉入插座并锁定。
+hybridControl	Lever pivot	Lever pivot	锁杆转轴	Lets the locking lever swing into position.	让锁杆转到锁定位置。
+hybridControl	ECU harness retainer	ECU harness retainer	控制单元线束固定夹	Keeps harness movement from pulling on the plug.	防止线束移动时拉扯插头。
+hybridControl	Harness retainer rib	Harness retainer rib	线束固定夹加强筋	Stiffens the wiring clip.	提高线束夹刚度。
+hybridControl	Hybrid ECU socket A31	Hybrid ECU socket A31	混动控制单元 A31 插座	Aligns the A31 wiring plug with its contacts on the controller.	将 A31 线束插头对准控制器端子。
+hybridControl	Hybrid ECU connector A31	Hybrid ECU connector A31	混动控制单元 A31 插头	Links the A31 wiring harness to the hybrid controller.	连接 A31 线束与混动控制器。
+hybridControl	Hybrid ECU socket A30	Hybrid ECU socket A30	混动控制单元 A30 插座	Aligns the A30 wiring plug with its contacts on the controller.	将 A30 线束插头对准控制器端子。
+hybridControl	Hybrid ECU connector A30	Hybrid ECU connector A30	混动控制单元 A30 插头	Links the A30 wiring harness to the hybrid controller.	连接 A30 线束与混动控制器。
+hybridControl	A29 terminal 1	A29 terminal 1	A29 端子 1	Makes electrical contact between the vehicle harness and hybrid controller.	将车辆线束与混动控制器电气连接。
+hybridControl	A29 terminal 2	A29 terminal 2	A29 端子 2	Makes electrical contact between the vehicle harness and hybrid controller.	将车辆线束与混动控制器电气连接。
+hybridControl	A29 terminal 3	A29 terminal 3	A29 端子 3	Makes electrical contact between the vehicle harness and hybrid controller.	将车辆线束与混动控制器电气连接。
+hybridControl	A29 terminal 4	A29 terminal 4	A29 端子 4	Makes electrical contact between the vehicle harness and hybrid controller.	将车辆线束与混动控制器电气连接。
+hybridControl	A29 terminal 5	A29 terminal 5	A29 端子 5	Makes electrical contact between the vehicle harness and hybrid controller.	将车辆线束与混动控制器电气连接。
+hybridControl	A29 terminal 6	A29 terminal 6	A29 端子 6	Makes electrical contact between the vehicle harness and hybrid controller.	将车辆线束与混动控制器电气连接。
+hybridControl	A29 terminal 7	A29 terminal 7	A29 端子 7	Makes electrical contact between the vehicle harness and hybrid controller.	将车辆线束与混动控制器电气连接。
+hybridControl	A29 terminal 8	A29 terminal 8	A29 端子 8	Makes electrical contact between the vehicle harness and hybrid controller.	将车辆线束与混动控制器电气连接。
+hybridControl	A29 terminal 9	A29 terminal 9	A29 端子 9	Makes electrical contact between the vehicle harness and hybrid controller.	将车辆线束与混动控制器电气连接。
+hybridControl	A29 terminal 10	A29 terminal 10	A29 端子 10	Makes electrical contact between the vehicle harness and hybrid controller.	将车辆线束与混动控制器电气连接。
+hybridControl	A29 terminal 11	A29 terminal 11	A29 端子 11	Makes electrical contact between the vehicle harness and hybrid controller.	将车辆线束与混动控制器电气连接。
+hybridControl	A29 terminal 12	A29 terminal 12	A29 端子 12	Makes electrical contact between the vehicle harness and hybrid controller.	将车辆线束与混动控制器电气连接。
+hybridControl	A29 terminal 13	A29 terminal 13	A29 端子 13	Makes electrical contact between the vehicle harness and hybrid controller.	将车辆线束与混动控制器电气连接。
+hybridControl	A29 terminal 14	A29 terminal 14	A29 端子 14	Makes electrical contact between the vehicle harness and hybrid controller.	将车辆线束与混动控制器电气连接。
+hybridControl	A29 terminal 15	A29 terminal 15	A29 端子 15	Makes electrical contact between the vehicle harness and hybrid controller.	将车辆线束与混动控制器电气连接。
+hybridControl	A29 terminal 16	A29 terminal 16	A29 端子 16	Makes electrical contact between the vehicle harness and hybrid controller.	将车辆线束与混动控制器电气连接。
+hybridControl	A29 terminal 17	A29 terminal 17	A29 端子 17	Makes electrical contact between the vehicle harness and hybrid controller.	将车辆线束与混动控制器电气连接。
+hybridControl	A29 terminal 18	A29 terminal 18	A29 端子 18	Makes electrical contact between the vehicle harness and hybrid controller.	将车辆线束与混动控制器电气连接。
+hybridControl	A29 terminal 19	A29 terminal 19	A29 端子 19	Makes electrical contact between the vehicle harness and hybrid controller.	将车辆线束与混动控制器电气连接。
+hybridControl	A29 terminal 20	A29 terminal 20	A29 端子 20	Makes electrical contact between the vehicle harness and hybrid controller.	将车辆线束与混动控制器电气连接。
+hybridControl	A29 terminal 21	A29 terminal 21	A29 端子 21	Makes electrical contact between the vehicle harness and hybrid controller.	将车辆线束与混动控制器电气连接。
+hybridControl	A29 terminal 22	A29 terminal 22	A29 端子 22	Makes electrical contact between the vehicle harness and hybrid controller.	将车辆线束与混动控制器电气连接。
+hybridControl	A29 terminal 23	A29 terminal 23	A29 端子 23	Makes electrical contact between the vehicle harness and hybrid controller.	将车辆线束与混动控制器电气连接。
+hybridControl	A29 terminal 24	A29 terminal 24 (VCPA)	A29 端子 24 VCPA	Supplies reference voltage to the primary pedal sensor.	为主踏板传感器提供参考电压。
+hybridControl	A29 terminal 25	A29 terminal 25 (EPA2)	A29 端子 25 EPA2	Provides the ground return for the second pedal sensor.	为第二路踏板传感器提供接地回路。
+hybridControl	A29 terminal 26	A29 terminal 26 (VCP2)	A29 端子 26 VCP2	Supplies reference voltage to the second pedal sensor.	为第二路踏板传感器提供参考电压。
+hybridControl	A29 terminal 27	A29 terminal 27	A29 端子 27	Makes electrical contact between the vehicle harness and hybrid controller.	将车辆线束与混动控制器电气连接。
+hybridControl	A29 terminal 28	A29 terminal 28	A29 端子 28	Makes electrical contact between the vehicle harness and hybrid controller.	将车辆线束与混动控制器电气连接。
+hybridControl	A29 terminal 29	A29 terminal 29	A29 端子 29	Makes electrical contact between the vehicle harness and hybrid controller.	将车辆线束与混动控制器电气连接。
+hybridControl	A29 terminal 30	A29 terminal 30	A29 端子 30	Makes electrical contact between the vehicle harness and hybrid controller.	将车辆线束与混动控制器电气连接。
+hybridControl	A29 terminal 31	A29 terminal 31	A29 端子 31	Makes electrical contact between the vehicle harness and hybrid controller.	将车辆线束与混动控制器电气连接。
+hybridControl	A29 terminal 32	A29 terminal 32	A29 端子 32	Makes electrical contact between the vehicle harness and hybrid controller.	将车辆线束与混动控制器电气连接。
+hybridControl	A29 terminal 33	A29 terminal 33	A29 端子 33	Makes electrical contact between the vehicle harness and hybrid controller.	将车辆线束与混动控制器电气连接。
+hybridControl	A29 terminal 34	A29 terminal 34	A29 端子 34	Makes electrical contact between the vehicle harness and hybrid controller.	将车辆线束与混动控制器电气连接。
+hybridControl	A29 terminal 35	A29 terminal 35	A29 端子 35	Makes electrical contact between the vehicle harness and hybrid controller.	将车辆线束与混动控制器电气连接。
+hybridControl	A29 terminal 36	A29 terminal 36 (VPA)	A29 端子 36 VPA	Carries the primary pedal position signal to the hybrid controller.	将主踏板位置信号传给混动控制器。
+hybridControl	A29 terminal 37	A29 terminal 37 (EPA)	A29 端子 37 EPA	Provides the ground return for the primary pedal sensor.	为主踏板传感器提供接地回路。
+hybridControl	A29 terminal 38	A29 terminal 38 (VPA2)	A29 端子 38 VPA2	Carries the second pedal position signal for comparison with VPA.	传递第二路踏板位置信号，供控制器与 VPA 比对。
+hybridControl	A29 terminal 39	A29 terminal 39	A29 端子 39	Makes electrical contact between the vehicle harness and hybrid controller.	将车辆线束与混动控制器电气连接。
+hybridControl	A29 terminal 40	A29 terminal 40	A29 端子 40	Makes electrical contact between the vehicle harness and hybrid controller.	将车辆线束与混动控制器电气连接。
+hybridControl	A29 terminal 41	A29 terminal 41	A29 端子 41	Makes electrical contact between the vehicle harness and hybrid controller.	将车辆线束与混动控制器电气连接。
+hybridControl	A29 terminal 42	A29 terminal 42	A29 端子 42	Makes electrical contact between the vehicle harness and hybrid controller.	将车辆线束与混动控制器电气连接。
+hybridControl	A29 terminal 43	A29 terminal 43	A29 端子 43	Makes electrical contact between the vehicle harness and hybrid controller.	将车辆线束与混动控制器电气连接。
+hybridControl	A29 terminal 44	A29 terminal 44	A29 端子 44	Makes electrical contact between the vehicle harness and hybrid controller.	将车辆线束与混动控制器电气连接。
+hybridControl	A29 terminal 45	A29 terminal 45	A29 端子 45	Makes electrical contact between the vehicle harness and hybrid controller.	将车辆线束与混动控制器电气连接。
+hybridControl	A29 terminal 46	A29 terminal 46	A29 端子 46	Makes electrical contact between the vehicle harness and hybrid controller.	将车辆线束与混动控制器电气连接。
+hybridControl	A29 terminal 47	A29 terminal 47	A29 端子 47	Makes electrical contact between the vehicle harness and hybrid controller.	将车辆线束与混动控制器电气连接。
+hybridControl	A29 terminal 48	A29 terminal 48	A29 端子 48	Makes electrical contact between the vehicle harness and hybrid controller.	将车辆线束与混动控制器电气连接。
+hybridControl	Accelerator loom VCP2 to A29-26	Pedal wire VCP2 to A29-26	踏板线束 VCP2 至 A29-26	Supplies reference voltage to the second pedal sensor.	为第二路踏板传感器提供参考电压。
+hybridControl	Accelerator loom EPA2 to A29-25	Pedal wire EPA2 to A29-25	踏板线束 EPA2 至 A29-25	Provides the ground return for the second pedal sensor.	为第二路踏板传感器提供接地回路。
+hybridControl	Accelerator loom VPA2 to A29-38	Pedal wire VPA2 to A29-38	踏板线束 VPA2 至 A29-38	Carries the second pedal position signal for comparison with VPA.	传递第二路踏板位置信号，供控制器与 VPA 比对。
+hybridControl	Accelerator loom VCPA to A29-24	Pedal wire VCPA to A29-24	踏板线束 VCPA 至 A29-24	Supplies reference voltage to the primary pedal sensor.	为主踏板传感器提供参考电压。
+hybridControl	Accelerator loom EPA to A29-37	Pedal wire EPA to A29-37	踏板线束 EPA 至 A29-37	Provides the ground return for the primary pedal sensor.	为主踏板传感器提供接地回路。
+hybridControl	Accelerator loom VPA to A29-36	Pedal wire VPA to A29-36	踏板线束 VPA 至 A29-36	Carries the primary pedal position signal to the hybrid controller.	将主踏板位置信号传给混动控制器。
+hybridControl	Pedal harness tape	Pedal harness tape	踏板线束胶带	Bundles and protects the pedal sensor wires.	捆扎并保护踏板传感器导线。
+hybridControl	Pedal harness tape seam	Pedal harness tape seam	踏板线束胶带搭接处	Overlaps the wrap to keep the wires covered.	让胶带重叠，完整包覆导线。
+cabin	Center belt shoulder guide	Center belt shoulder guide	中间座安全带肩部导向件	Guides the shoulder belt toward the center passenger.	将肩带引向中间座乘客。
+cabin	Center belt guide slot	Center belt guide slot	中间座安全带导槽	Lets the belt slide through its guide.	让织带沿导向件滑动。
+cabin	Rear center shoulder belt	Rear center shoulder belt	后排中间座肩带	Restrains the upper body of the center passenger.	约束后排中间座乘客的上身。
+cabin	Belt woven edge	Belt woven edge	安全带织边	Reinforces the edge of the webbing.	加强织带边缘。
+cabin	Center belt latch collar	Center belt latch collar	中间座锁舌套环	Surrounds the belt latch fitting.	包覆安全带锁舌接件。
+cabin	Center belt threading slot	Center belt threading slot	中间座安全带穿带槽	Routes the webbing through the latch plate.	让织带穿过锁舌板。
+cabin	Center belt latch shoulder	Center belt latch shoulder	中间座锁舌肩部	Forms the wider support area of the latch plate.	形成锁舌板较宽的支撑区域。
+cabin	Center belt latch rail	Center belt latch rail	中间座锁舌导边	Guides the belt along the latch plate.	沿锁舌板引导织带。
+cabin	Center belt latch tongue	Center belt latch tongue	中间座安全带锁舌	Clicks into the buckle to secure the belt.	插入带扣并锁止安全带。
+cabin	Rear charge panel bezel	Rear charge panel bezel	后排充电面板饰框	Frames the rear charging panel.	包围后排充电面板。
+cabin	Rear charge panel	Rear charge panel	后排充电面板	Holds charging ports within reach of rear passengers.	将充电口布置在后排乘客触手可及处。
+cabin	Rear charge socket recess	Rear charge socket recess	后排充电口凹槽	Sets the charging port back from the panel surface.	使充电口内嵌于面板。
+cabin	Rear USB-C charging port	Rear USB-C charging port	后排 USB-C 充电口	Supplies charging power to a connected device.	为接入的设备供电。
+cabin	USB-C socket well	USB-C socket well	USB-C 插座内腔	Guides the plug into the socket.	引导插头进入插座。
+cabin	USB-C contact blade	USB-C contact blade	USB-C 触点舌片	Supports the contacts that meet the plug.	支撑与插头接触的端子。
+cabin	USB charge symbol	USB charge symbol	USB 充电标志	Marks the charging port on the panel.	标明面板上的充电口。
+cabin	USB charge symbol terminal	USB charge symbol terminal	USB 标志端点	Forms the end of the printed USB symbol.	构成 USB 标志的端部图形。
+cabin	Charge lid hinge	Charge lid hinge	充电口盖铰链	Lets the protective lid swing open.	让防护盖转动开启。
+cabin	Raised USB charging lid	Raised USB charging lid	打开的 USB 充电口盖	Exposes the socket when raised and covers it when closed.	掀起时露出插座，闭合时保护插座。
+cabin	USB lid finger lip	USB lid finger lip	USB 盖指扣	Gives the fingers a grip to open the lid.	方便用手掀开盖板。
+cabin	Rear dome lamp gasket	Rear dome lamp gasket	后排顶灯衬垫	Cushions the lamp against the headliner.	缓冲顶灯与车顶内衬之间的接触。
+cabin	Rear dome lamp housing	Rear dome lamp housing	后排顶灯外壳	Holds the lamp and switch in the roof lining.	将灯具和开关固定在车顶内衬上。
+cabin	Rear dome lamp lens	Rear dome lamp lens	后排顶灯灯罩	Spreads light over the rear seats.	将光线散布到后排座椅。
+cabin	Dome lens prism	Dome lens prism	顶灯棱镜纹	Redirects light to soften bright spots.	改变光线方向，减弱局部亮斑。
+cabin	Rear dome switch track	Rear dome switch track	后排顶灯开关滑槽	Guides the switch between positions.	引导开关在各挡位间移动。
+cabin	Rear dome light switch	Rear dome light switch	后排顶灯开关	Selects how the rear cabin lamp operates.	选择后排顶灯工作模式。
+cabin	Dome switch knurl	Dome switch knurl	顶灯开关防滑纹	Adds fingertip grip to the switch.	增加手指与开关之间的摩擦力。
+fuel	Fuel pump cam extension	Fuel pump cam extension	油泵凸轮轴延伸段	Carries camshaft rotation to the pump drive lobe.	将凸轮轴转动传给油泵驱动凸轮。
+fuel	Fuel pump drive lobe	Fuel pump drive lobe	油泵驱动凸轮	Lifts the follower to drive the high-pressure pump.	顶起随动件，驱动高压油泵。
+fuel	Fuel pump roller	Fuel pump roller	油泵滚轮	Rolls against the cam to reduce friction.	沿凸轮滚动，减少摩擦。
+fuel	Fuel pump lifter	Fuel pump lifter	油泵挺柱	Transfers cam lift to the pump plunger.	将凸轮升程传给油泵柱塞。
+fuel	Fuel pump mounting ear	Fuel pump mounting ear	油泵安装耳	Provides a bolt hole for mounting the pump.	为油泵提供安装孔。
+fuel	Fuel pump carrier foot	Fuel pump carrier foot	油泵支座底脚	Supports the base of the pump carrier.	支撑油泵支座底部。
+fuel	Fuel pump flange bolt	Fuel pump flange bolt	油泵法兰螺栓	Clamps the pump flange to its seat.	将油泵法兰压紧在安装座上。
+fuel	Fuel pump flange	Fuel pump flange	油泵法兰	Locates the pump above its drive mechanism.	将油泵定位在驱动机构上方。
+fuel	Fuel pump base seal	Fuel pump base seal	油泵底座密封圈	Seals the pump base against its mounting face.	密封油泵底座与安装面之间的接缝。
+fuel	High pressure fuel pump	High-pressure fuel pump	高压燃油泵	Raises fuel pressure for injection directly into the cylinders.	提高燃油压力，供喷油器直接向气缸内喷油。
+fuel	Fuel pump damper shoulder	Fuel pump damper shoulder	油泵脉动阻尼器肩部	Supports the rim of the fuel pulsation damper.	支撑燃油脉动阻尼器边缘。
+fuel	Fuel pump damper cap	Fuel pump damper cap	油泵脉动阻尼器盖	Encloses the damper that smooths pressure pulses.	封闭缓和压力脉动的阻尼器。
+fuel	Fuel pump rolled seam	Fuel pump rolled seam	油泵卷边接缝	Joins the edges of the pump cover.	卷合固定油泵盖边缘。
+fuel	Fuel pump control solenoid	Fuel pump control solenoid	油泵控制电磁阀	Meters the fuel delivered by the high-pressure pump.	调节高压油泵供油量。
+fuel	Fuel pump connector	Fuel pump connector	油泵插头	Carries control signals to the pump solenoid.	向油泵电磁阀传递控制信号。
+fuel	Fuel pump plug lock	Fuel pump plug lock	油泵插头锁扣	Keeps the electrical connector latched.	防止电气插头松脱。
+fuel	Low pressure fuel feed	Low pressure fuel feed	低压供油管	Brings fuel from the tank toward the engine.	将燃油从油箱输送到发动机。
+fuel	Fuel feed coupling	Fuel feed coupling	供油管接头	Joins two sections of the fuel supply line.	连接两段供油管。
+fuel	Fuel feed clip	Fuel feed clip	供油管卡扣	Secures the supply line at its coupling.	在接头处固定供油管。
+fuel	Fuel feed tee	Fuel feed tee	供油三通	Divides fuel between the port rail and high-pressure pump.	将燃油分配给进气道喷射油轨和高压油泵。
+fuel	Fuel pump inlet	Fuel pump inlet	油泵进油口	Admits low-pressure fuel to the pump.	让低压燃油进入油泵。
+fuel	Fuel pump inlet clip	Fuel pump inlet clip	油泵进油卡扣	Locks the supply hose to the pump inlet.	将供油软管锁在油泵入口。
+fuel	Port rail supply branch	Port rail supply branch	进气道油轨供油支管	Routes fuel to the port injectors without passing through the high-pressure pump.	绕过高压油泵，直接向进气道喷油器供油。
+fuel	Port rail quick connector	Port rail quick connector	进气道油轨快接头	Joins the supply branch to the port rail.	连接供油支管与进气道油轨。
+fuel	Port rail retaining clip	Port rail retaining clip	进气道油轨卡扣	Keeps the quick connector engaged.	锁紧快接头。
+fuel	Fuel pump outlet	Fuel pump outlet	油泵出油口	Delivers compressed fuel to the high-pressure pipe.	将加压燃油送入高压油管。
+fuel	Pump outlet union nut	Pump outlet union nut	油泵出口接头螺母	Clamps the pipe against the pump outlet.	将油管压紧在油泵出口。
+fuel	High pressure fuel pipe	High-pressure fuel pipe	高压油管	Carries pressurized fuel from the pump to the direct injection rail.	将高压燃油从油泵送至直喷油轨。
+fuel	Fuel pipe bracket boss	Fuel pipe bracket boss	油管支架凸台	Provides a strong fixing point for the pipe bracket.	为油管支架提供牢固的固定点。
+fuel	Fuel pipe support	Fuel pipe support	油管支架	Limits pipe movement as the engine vibrates.	限制发动机振动时油管的位移。
+fuel	Fuel pipe support bolt	Fuel pipe support bolt	油管支架螺栓	Fastens the fuel pipe support.	固定油管支架。
+fuel	Fuel pipe ferrule	Fuel pipe ferrule	油管套环	Reinforces the fuel pipe at its joint.	加强油管接头部位。
+fuel	Direct rail union nut	Direct rail union nut	直喷油轨接头螺母	Secures the high-pressure pipe to the rail.	将高压油管固定到油轨。
+fuel	Direct injection rail	Direct injection rail	缸内直喷油轨	Distributes high-pressure fuel to the direct injectors.	将高压燃油分配给各缸直喷喷油器。
+fuel	Direct rail end plug	Direct rail end plug	直喷油轨端塞	Seals the end of the fuel rail.	封闭油轨端部。
+fuel	Direct rail sensor seat	Direct rail sensor seat	直喷油轨传感器座	Locates the sensor over the rail pressure passage.	将传感器定位在油轨压力通道上方。
+fuel	Direct rail pressure sensor	Direct rail pressure sensor	直喷油轨压力传感器	Reports fuel pressure so the controller can adjust pump delivery.	反馈油压，帮助控制器调节油泵供油量。
+fuel	Direct rail sensor connector	Direct rail sensor connector	直喷油轨传感器插头	Connects the rail pressure sensor to the engine harness.	连接油轨压力传感器与发动机线束。
+fuel	Direct rail sensor latch	Direct rail sensor latch	直喷油轨传感器卡扣	Keeps the sensor plug connected.	防止传感器插头脱落。
+fuel	Direct rail mounting boss	Direct rail mounting boss	直喷油轨安装凸台	Reinforces the rail around its mounting bolt.	加强油轨安装螺栓周围的结构。
+fuel	Direct rail bolt	Direct rail bolt	直喷油轨螺栓	Holds the rail against its mounting points.	将油轨锁紧在安装点上。
+fuel	Direct rail mounting stay	Direct rail mounting stay	直喷油轨支架	Supports the rail above the injectors.	将油轨支撑在喷油器上方。
+fuel	Direct rail socket	Direct rail socket	直喷油轨插孔	Receives the inlet of a direct injector.	接入直喷喷油器进油端。
+fuel	Direct injector O ring	Direct injector O-ring	直喷喷油器 O 形圈	Seals the injector inlet against the rail socket.	密封喷油器入口与油轨插孔之间的接合处。
+fuel	Direct injector	Direct injector	缸内直喷喷油器	Meters fuel directly into the combustion chamber.	将定量燃油直接喷入燃烧室。
+fuel	Direct injector holder	Direct injector holder	直喷喷油器支架	Keeps the injector seated in the cylinder head.	将喷油器固定在气缸盖内。
+fuel	Direct injector connector	Direct injector connector	直喷喷油器插头	Carries the pulse that opens the injector.	传递开启喷油器的电脉冲。
+fuel	Direct injector latch	Direct injector latch	直喷喷油器卡扣	Secures the electrical plug on the injector.	固定喷油器上的电气插头。
+fuel	Direct injector insulator	Direct injector insulator	直喷喷油器隔振垫	Cushions the injector against its seat.	缓冲喷油器与安装座之间的振动。
+fuel	Direct injector nozzle	Direct injector nozzle	直喷喷嘴	Shapes fuel into a fine spray inside the cylinder.	将燃油雾化并喷入气缸。
+fuel	Direct injector tip seal	Direct injector tip seal	直喷喷嘴密封圈	Keeps combustion gases from escaping around the tip.	防止燃烧气体从喷嘴周围逸出。
+fuel	Direct injector tip	Direct injector tip	直喷喷嘴尖端	Positions the spray outlet inside the combustion chamber.	将喷孔定位在燃烧室内。
+washers	Driver wiper wiping edge	Driver wiper wiping edge	驾驶侧雨刷胶条	Sweeps water off the glass.	刮去玻璃表面的水。
+washers	Driver wiper spring rail	Driver wiper spring rail	驾驶侧雨刷弹片	Distributes pressure along the curved glass.	沿弯曲玻璃均匀分布压力。
+washers	Driver wiper blade fairing	Driver wiper blade fairing	驾驶侧雨刷导流罩	Guides air over the blade to help it stay against the glass.	引导气流，帮助刮片贴紧玻璃。
+washers	Driver wiper blade end cap	Driver wiper blade end cap	驾驶侧雨刷端盖	Retains the ends of the blade assembly.	固定刮片总成端部。
+washers	Driver wiper blade adapter	Driver wiper blade adapter	驾驶侧雨刷接头	Joins the blade to the wiper arm.	连接刮片和雨刷臂。
+washers	Driver wiper adapter pin	Driver wiper adapter pin	驾驶侧雨刷接头销	Lets the blade pivot to follow the glass.	让刮片随玻璃曲面转动。
+washers	Driver wiper pivot bearing	Driver wiper pivot bearing	驾驶侧雨刷轴承	Supports the spindle as it swings back and forth.	支撑往复摆动的转轴。
+washers	Driver wiper pivot boot	Driver wiper pivot boot	驾驶侧雨刷轴防尘套	Shields the pivot from dirt and moisture.	保护转轴免受灰尘和水汽侵入。
+washers	Driver wiper spindle	Driver wiper spindle	驾驶侧雨刷转轴	Transfers motion from the linkage to the arm.	将连杆运动传给雨刷臂。
+washers	Driver wiper arm boss	Driver wiper arm boss	驾驶侧雨刷臂轴座	Fits the arm onto the driving spindle.	将雨刷臂套在驱动轴上。
+washers	Driver wiper retaining nut	Driver wiper retaining nut	驾驶侧雨刷固定螺母	Locks the arm onto the spindle.	把雨刷臂锁紧在转轴上。
+washers	Driver wiper pivot cap	Driver wiper pivot cap	驾驶侧雨刷轴盖	Covers the spindle and retaining nut.	遮盖转轴和固定螺母。
+washers	Driver wiper arm heel	Driver wiper arm heel	驾驶侧雨刷臂根部	Links the spindle mount to the arm hinge.	连接转轴座与雨刷臂铰链。
+washers	Driver wiper arm	Driver wiper arm	驾驶侧雨刷臂	Sweeps the blade across the windshield.	带动刮片扫过前挡风玻璃。
+washers	Driver wiper hinge rivet	Driver wiper hinge rivet	驾驶侧雨刷铰链铆钉	Forms the pivot that lets the arm lift off the glass.	形成支点，让雨刷臂可以抬离玻璃。
+washers	Passenger wiper wiping edge	Passenger wiper wiping edge	副驾驶侧雨刷胶条	Sweeps water off the glass.	刮去玻璃表面的水。
+washers	Passenger wiper spring rail	Passenger wiper spring rail	副驾驶侧雨刷弹片	Distributes pressure along the curved glass.	沿弯曲玻璃均匀分布压力。
+washers	Passenger wiper blade fairing	Passenger wiper blade fairing	副驾驶侧雨刷导流罩	Guides air over the blade to help it stay against the glass.	引导气流，帮助刮片贴紧玻璃。
+washers	Passenger wiper blade end cap	Passenger wiper blade end cap	副驾驶侧雨刷端盖	Retains the ends of the blade assembly.	固定刮片总成端部。
+washers	Passenger wiper blade adapter	Passenger wiper blade adapter	副驾驶侧雨刷接头	Joins the blade to the wiper arm.	连接刮片和雨刷臂。
+washers	Passenger wiper adapter pin	Passenger wiper adapter pin	副驾驶侧雨刷接头销	Lets the blade pivot to follow the glass.	让刮片随玻璃曲面转动。
+washers	Passenger wiper pivot bearing	Passenger wiper pivot bearing	副驾驶侧雨刷轴承	Supports the spindle as it swings back and forth.	支撑往复摆动的转轴。
+washers	Passenger wiper pivot boot	Passenger wiper pivot boot	副驾驶侧雨刷轴防尘套	Shields the pivot from dirt and moisture.	保护转轴免受灰尘和水汽侵入。
+washers	Passenger wiper spindle	Passenger wiper spindle	副驾驶侧雨刷转轴	Transfers motion from the linkage to the arm.	将连杆运动传给雨刷臂。
+washers	Passenger wiper arm boss	Passenger wiper arm boss	副驾驶侧雨刷臂轴座	Fits the arm onto the driving spindle.	将雨刷臂套在驱动轴上。
+washers	Passenger wiper retaining nut	Passenger wiper retaining nut	副驾驶侧雨刷固定螺母	Locks the arm onto the spindle.	把雨刷臂锁紧在转轴上。
+washers	Passenger wiper pivot cap	Passenger wiper pivot cap	副驾驶侧雨刷轴盖	Covers the spindle and retaining nut.	遮盖转轴和固定螺母。
+washers	Passenger wiper arm heel	Passenger wiper arm heel	副驾驶侧雨刷臂根部	Links the spindle mount to the arm hinge.	连接转轴座与雨刷臂铰链。
+washers	Passenger wiper arm	Passenger wiper arm	副驾驶侧雨刷臂	Sweeps the blade across the windshield.	带动刮片扫过前挡风玻璃。
+washers	Passenger wiper hinge rivet	Passenger wiper hinge rivet	副驾驶侧雨刷铰链铆钉	Forms the pivot that lets the arm lift off the glass.	形成支点，让雨刷臂可以抬离玻璃。
+washers	Rear wiper wiping edge	Rear wiper wiping edge	后窗雨刷胶条	Sweeps water off the glass.	刮去玻璃表面的水。
+washers	Rear wiper spring rail	Rear wiper spring rail	后窗雨刷弹片	Distributes pressure along the curved glass.	沿弯曲玻璃均匀分布压力。
+washers	Rear wiper blade fairing	Rear wiper blade fairing	后窗雨刷导流罩	Guides air over the blade to help it stay against the glass.	引导气流，帮助刮片贴紧玻璃。
+washers	Rear wiper blade end cap	Rear wiper blade end cap	后窗雨刷端盖	Retains the ends of the blade assembly.	固定刮片总成端部。
+washers	Rear wiper blade adapter	Rear wiper blade adapter	后窗雨刷接头	Joins the blade to the wiper arm.	连接刮片和雨刷臂。
+washers	Rear wiper adapter pin	Rear wiper adapter pin	后窗雨刷接头销	Lets the blade pivot to follow the glass.	让刮片随玻璃曲面转动。
+washers	Front wiper linkage backbone	Front wiper linkage backbone	前雨刷连杆骨架	Keeps the front wiper pivots aligned.	保持前雨刷转轴对齐。
+washers	Front wiper mounting lug	Front wiper mounting lug	前雨刷安装耳	Anchors the wiper assembly to the body.	把雨刷总成固定到车身。
+washers	Front wiper isolator	Front wiper isolator	前雨刷隔振垫	Reduces vibration transmitted from the motor to the body.	减少电机传给车身的振动。
+washers	Front wiper mounting bolt	Front wiper mounting bolt	前雨刷安装螺栓	Secures the wiper frame to the body.	将雨刷骨架固定到车身。
+washers	Front wiper bell crank	Front wiper bell crank	前雨刷摇臂	Turns linkage movement into a swinging motion at the spindle.	将连杆运动转换为转轴摆动。
+washers	Front wiper link socket	Front wiper link socket	前雨刷连杆球窝	Lets the link pivot as its angle changes.	允许连杆随角度变化转动。
+washers	Front wiper synchronizing link	Front wiper synchronizing link	前雨刷同步连杆	Keeps the two front wipers sweeping together.	让两支前雨刷同步摆动。
+washers	Front wiper motor	Front wiper motor	前雨刷电机	Powers the front wiper linkage.	驱动前雨刷连杆机构。
+washers	Front wiper gearbox	Front wiper gearbox	前雨刷减速箱	Reduces motor speed and increases torque at the crank.	降低电机转速并提高曲柄扭矩。
+washers	Front wiper motor bracket	Front wiper motor bracket	前雨刷电机支架	Supports the motor on the linkage frame.	将电机支撑在连杆骨架上。
+washers	Front wiper motor crank	Front wiper motor crank	前雨刷电机曲柄	Turns motor rotation into a back-and-forth stroke.	将电机旋转转换为往复运动。
+washers	Front wiper drive link	Front wiper drive link	前雨刷驱动连杆	Transfers the crank stroke to the wiper pivots.	将曲柄运动传给雨刷转轴。
+washers	Front wiper motor plug	Front wiper motor plug	前雨刷电机插头	Connects the motor to vehicle power and controls.	将电机接入车辆电源和控制电路。
+washers	Washer reservoir	Washer reservoir	玻璃清洗液储液罐	Stores fluid for the front and rear washers.	储存前后车窗清洗液。
+washers	Washer reservoir seam	Washer reservoir seam	清洗液罐接缝	Joins the molded reservoir sections.	连接储液罐的成型部件。
+washers	Washer inlet	Washer filler neck	清洗液加注口	Guides washer fluid into the tank.	将清洗液引入储液罐。
+washers	Washer inlet seal	Washer inlet seal	加注口密封圈	Seals the filler neck where it joins the tank.	密封加注管与储液罐接口。
+washers	Washer mounting tab	Washer mounting tab	清洗液罐安装耳	Provides a fixing point for the tank.	为储液罐提供固定点。
+washers	Washer mounting bolt	Washer mounting bolt	清洗液罐安装螺栓	Secures the tank to the vehicle.	将储液罐固定在车身上。
+washers	Washer pump grommet	Washer pump grommet	清洗泵密封套	Seals the pump opening in the reservoir.	密封储液罐上的泵安装孔。
+washers	Washer pump	Washer pump	玻璃清洗泵	Pressurizes washer fluid to spray it onto the glass.	加压清洗液，使其喷到玻璃上。
+washers	Washer pump outlet	Washer pump outlet	清洗泵出口	Feeds pressurized fluid into the hose.	把加压清洗液送入软管。
+washers	Washer pump connector	Washer pump connector	清洗泵插头	Supplies power to the washer pump motor.	为清洗泵电机供电。
+washers	Washer level switch	Washer level switch	清洗液液位开关	Signals when the washer fluid level is low.	清洗液不足时发出信号。
+washers	Washer level connector	Washer level connector	液位开关插头	Connects the level switch to the warning circuit.	将液位开关连接到警示电路。
+washers	Front washer supply	Front washer supply	前窗清洗供液管	Routes fluid toward the windshield jets.	将清洗液引向前窗喷嘴。
+washers	Rear washer supply	Rear washer supply	后窗清洗供液管	Routes fluid toward the rear window jet.	将清洗液引向后窗喷嘴。
+washers	Washer hose to valve	Washer hose to valve	清洗阀进液软管	Delivers washer fluid to the hose valve.	将清洗液送到管路阀门。
+washers	Washer hose valve	Washer hose valve	清洗管路阀	Helps prevent fluid from draining back between sprays.	减少两次喷洗之间的清洗液回流。
+washers	Windshield washer branch	Windshield washer branch	前窗清洗分支管	Splits fluid flow between the front nozzles.	将清洗液分配给前窗喷嘴。
+washers	Windshield washer nozzle	Windshield washer nozzle	前窗清洗喷嘴	Directs fluid onto the windshield ahead of the wipers.	将清洗液喷到前雨刷扫过的区域。
+washers	Windshield jet insert	Windshield jet insert	前窗喷嘴芯	Shapes the spray pattern on the windshield.	控制前窗喷洒形状。
+washers	Rear washer roof hose	Rear washer roof hose	后窗清洗车顶软管	Carries fluid along the roof toward the rear glass.	沿车顶将清洗液送向后窗。
+washers	Rear washer cap hose	Rear washer cap hose	后窗清洗末端软管	Links the roof hose to the rear nozzle.	连接车顶软管和后窗喷嘴。
+washers	Rear washer nozzle	Rear washer nozzle	后窗清洗喷嘴	Sprays fluid into the rear wiper sweep.	将清洗液喷到后雨刷扫过的区域。
+washers	Rear washer jet insert	Rear washer jet insert	后窗喷嘴芯	Shapes the spray pattern on the rear glass.	控制后窗喷洒形状。

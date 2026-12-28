@@ -9,11 +9,12 @@ param(
     [switch]$SkipProof,
     [switch]$SkipLanguage,
     [switch]$Lesson,
+    [switch]$Parts,
     [switch]$CantoneseLesson
 )
 $ErrorActionPreference = 'Stop'
 if ($CantoneseLesson) { $Lesson = $true }
-if ($SkipProof -and $SkipLanguage -and !$Lesson) { throw 'Select at least one test.' }
+if ($SkipProof -and $SkipLanguage -and !$Lesson -and !$Parts) { throw 'Select at least one test.' }
 $program = Get-Item -LiteralPath $Executable
 if ($program.Extension -ne '.exe') { throw 'Supply Pearl.exe or an Unreal Editor executable.' }
 $common = @('-windowed','-ForceRes','-NoSplash','-NoP4','-NoLiveCoding','-NoScreenMessages','-unattended')
@@ -44,7 +45,7 @@ if ($Project) {
         'Pearl/Content/Pearl/M_Light.uasset',
         'Pearl/Content/Pearl/M_Lens.uasset'
     )
-    foreach ($data in 'Car.bin','Car.json','Tour.srt','Tour.wav','Tour.zh.srt','Tour.zh.wav') {
+    foreach ($data in 'Car.bin','Car.json','Tour.srt','Tour.wav','Tour.zh.srt','Tour.zh.wav','Parts-Body.tsv','Parts-Drive.tsv','Parts-Systems.tsv') {
         $required += "Pearl/Content/Pearl/Data/$data"
     }
     foreach ($asset in $required) {
@@ -104,6 +105,9 @@ function Invoke-PearlCheck([string]$Name, [string[]]$Options, [string[]]$Frames)
         if ($Name -eq 'Lesson' -and $text -notmatch 'PEARL city stop passed') {
             throw "Lesson checks did not complete. See $log"
         }
+        if ($Name -eq 'Parts' -and $text -notmatch 'PEARL part inspection passed') {
+            throw "Part inspection checks did not complete. See $log"
+        }
         if ($Name -eq 'Language' -and ($text -notmatch 'PEARL language switch passed' -or
             $text -notmatch 'tour mix started \(zh, frame [1-9]' -or $text -notmatch 'tour mix started \(en, frame [1-9]')) {
             throw "Language switch did not resume both tracks. See $log"
@@ -133,6 +137,9 @@ $results = @(
         $options = $offscreen + '-PearlLessonCheck'
         if ($CantoneseLesson) { $options += '-Cantonese' }
         Invoke-PearlCheck 'Lesson' $options (0..7 | ForEach-Object { 'Lesson{0:0000}.png' -f $_ })
+    }
+    if ($Parts) {
+        Invoke-PearlCheck 'Parts' @('-RenderOffscreen','-nosound','-ResX=1280','-ResY=720','-Warmup=40','-PearlPickCheck') (0..5 | ForEach-Object { 'Part{0:0000}.png' -f $_ })
     }
     if (!$SkipLanguage) {
         Invoke-PearlCheck 'Language' @('-PearlLanguageCheck','-ResX=1440','-ResY=810') @('LiveZH.png','LiveEN.png')
