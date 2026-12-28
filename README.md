@@ -2,15 +2,19 @@
 
 Explore the **2022 RAV4 Hybrid SE AWD (XA50)** in Unreal Engine 5.9. The Pearl Garage preset opens fully assembled. Pull the body apart, reveal the running chassis and follow the path from the front motor back to the battery.
 
-**[▶ Watch the full documentary on Google Drive](https://drive.google.com/file/d/1AibS68XgNEFocaxUq6F9ICtFxZce2eHf/view?usp=sharing)** · 2 min 29 s · 1080p · Narrated in English
+**[Watch the original English preview on Google Drive](https://drive.google.com/file/d/1AibS68XgNEFocaxUq6F9ICtFxZce2eHf/view?usp=sharing)** · 2 min 29 s · 1080p
+
+**[Download the updated documentary](Docs/Toyota-RAV4-XA50.mp4)** · 2 min 49 s · 1080p · English and Cantonese · English and Simplified Chinese subtitles
 
 [![Watch the documentary. The RAV4 body and hybrid drivetrain separate and reassemble in this animated preview.](Docs/Toyota-RAV4-XA50.gif)](https://drive.google.com/file/d/1AibS68XgNEFocaxUq6F9ICtFxZce2eHf/view?usp=sharing)
 
-[Open the GIF](Docs/Toyota-RAV4-XA50.gif) | [MP4 file on GitHub](Docs/Toyota-RAV4-XA50.mp4) | [English subtitles](Docs/Toyota-RAV4-XA50.srt) | [XA50 measurements and sources](Docs/XA50.md) | [Hybrid system](Docs/Hybrid.md)
+[Open the GIF](Docs/Toyota-RAV4-XA50.gif) | [English subtitles](Docs/Toyota-RAV4-XA50.srt) | [简体中文字幕](Docs/Toyota-RAV4-XA50.zh-Hans.srt) | [XA50 measurements and sources](Docs/XA50.md) | [Hybrid system](Docs/Hybrid.md)
 
 ## Launch on Windows
 
 Double-click **Preview.cmd**. The launcher builds PearlEditor, copies the installed Concept Car materials into an ignored project folder, prepares pearl paint and tinted glazing, then opens the app. The first run compiles shaders. Use **Play documentary** or **T** for the narrated tour. To start directly in the tour, use `Preview.cmd -Documentary`.
+
+**English is the default.** Click **简体中文** or press **L** for a Simplified Chinese interface, Cantonese narration and Simplified Chinese subtitles. Switching back to English keeps your place, even while paused. Press **S** to toggle subtitles. Launch directly in Cantonese with `Preview.cmd -Documentary -Cantonese`.
 
 - Install Unreal Engine 5.9 with **Templates and Feature Packs**, DX12 and Shader Model 6 support. The development build used MSVC 14.44, Windows SDK 10.0.26100 and UE 5.9.0.
 - The Windows viewer reads the checked-in geometry, studio environment and audio locally. It needs no Node installation or web server.
@@ -19,7 +23,7 @@ Double-click **Preview.cmd**. The launcher builds PearlEditor, copies the instal
 
 ## Inspect the car
 
-All **20 views** open at **0% separation**, fully assembled with covers in place. Drag the bottom slider to separate the parts. Selecting the same view again resets the camera and assembly.
+All **24 views** open at **0% separation**, fully assembled with covers in place. Drag the bottom slider to separate the parts. Selecting the same view again resets the camera and assembly.
 
 | Control | Action |
 | --- | --- |
@@ -27,6 +31,8 @@ All **20 views** open at **0% separation**, fully assembled with covers in place
 | Arrow keys | Previous or next view |
 | A / E | Assemble / explode |
 | C | Toggle the cutaway in supported views |
+| P | Cycle or hold the accelerator in views 21 and 22. Drag the pedal travel slider for manual control. |
+| L / S | Switch interface and narration language / toggle film subtitles |
 | Space | Pause or resume animation and narration |
 | O / R | Toggle auto orbit / reset the view |
 | T / H | Play or stop the documentary / hide or show controls |
@@ -40,23 +46,35 @@ All **20 views** open at **0% separation**, fully assembled with covers in place
 | [Front suspension](Docs/Front-suspension.jpg) and [rear suspension](Docs/Rear-suspension.jpg) | Compare a spring around a front strut with a separate rear shock and coil. [Mounting details](Docs/Suspension.md) |
 | [Steering](Docs/Steering.jpg) | Follow the handwheel, shafts and tie rods. **C** uncovers the [rack and electric assist](Docs/Steering-internals.jpg). |
 | [Brake controls](Docs/Brake-controls.jpg) | Follow the pedal to the master cylinder and [actuator](Docs/Actuator.jpg). In **Wheels & brakes**, press **C** to inspect the left front disc, caliper and pads. |
-| [Cabin & cargo](Docs/Cabin.jpg) | Inspect the seats, dashboard, rear trim and spare wheel storage. |
+| [Cabin & cargo](Docs/Cabin.jpg) | Press **C** for the [second row](Docs/Second-row.jpg) with its center belt, rear console vents and two USB-C ports. |
+| [Cooling](Docs/Cooling.jpg) | Follow the heater pipes through the firewall to the cabin core. **C** reveals the [pump and thermostat](Docs/Coolant-pump.jpg). [Cooling circuit](Docs/EngineCoolant.md) |
+| [Accelerator](Docs/Accelerator.jpg) | Watch the [dual sensors](Docs/Accelerator-sensor.jpg) respond to the pedal. Press **E** for an [exploded view](Docs/Accelerator-exploded.jpg). |
+| [Pedals & ECU](Docs/Pedals-ECU.jpg) | Trace six wires from the pedal sensor to the hybrid controller. [How power is requested](Docs/Accelerator.md) |
+| [Fuel injection](Docs/Fuel-injection.jpg) | Compare the port and direct injectors and trace the two rails back to the pump and supply line. [D-4S details](Docs/FuelDetails.md) |
+| [Wipers & washers](Docs/Wipers.jpg) | **C** isolates the [front motor, pivots and linkage](Docs/Wiper-linkage.jpg). |
 
 ## Documentary
 
-[Watch on Google Drive](https://drive.google.com/file/d/1AibS68XgNEFocaxUq6F9ICtFxZce2eHf/view?usp=sharing), [preview the first 11 seconds](Docs/Pearl.webp) or press **T** in the Unreal viewer. The film pairs live cutaways with narration, mechanical sound effects and an original score. The MP4 includes eight chapters and selectable English captions. Chapter markers depend on player support.
+Press **T** to play the tour. Animated diagrams follow the path from the accelerator to the hybrid controller, through the drivetrain and back to the battery during braking. The closing chapter compares friction braking and regeneration on a city drive.
+
+[![The Simplified Chinese interface with Cantonese narration and matching subtitles](Docs/Cantonese.jpg)](Docs/Toyota-RAV4-XA50.mp4)
+
+The [MP4](Docs/Toyota-RAV4-XA50.mp4) has nine chapters, two narration tracks and two subtitle tracks. Select the audio and subtitles separately in a compatible player. The graphics in the video are in English. The Unreal viewer switches the graphics, voice and captions together. The English narration uses the revised 1.2× pace. A second speaker reads the final gasoline-model estimate.
 
 | Start | Chapter | Start | Chapter |
 | --- | --- | --- | --- |
 | 0:00 | Engine and crankshaft | 1:17 | Front struts and rear shocks |
 | 0:18 | Power split and eCVT | 1:35 | Electric power steering |
 | 0:38 | Battery, inverter and MG2 | 1:52 | Hydraulic brake controls |
-| 0:57 | Electric all-wheel drive | 2:10 | Regenerative braking |
+| 0:57 | Accelerator and electric AWD | 2:10 | Regenerative braking |
+| | | 2:29 | Hybrid SE vs. gasoline XLE AWD |
+
+Toyota’s [2022 U.S. brochure](https://www.toyota.com/content/dam/toyota/brochures/pdf/2022/rav4_ebrochure.pdf#page=25) lists EPA city/highway estimates of **41/38 mpg** for the Hybrid SE AWD and **27/33 mpg** for the gasoline XLE AWD. Regeneration contributes to the difference. Engine efficiency, control strategy and operating conditions also matter.
 
 ## What the model reproduces
 
-- **Geometry.** The [Pearl Garage source](https://github.com/wyu6609/pearl-garage/blob/9082d7e3a9ee66c4d6d35e8b98d2ea5654bc35f9/src/model/exploded.js) supplies Original Pearl. The exporter omits the optional black roof spoiler, retains the factory roof cap and adds suspension, cooling, steering and brake detail. Its 64 groups contain 1,388,293 triangles. The binary stores vertices and indices. The manifest preserves part names and separation vectors.
-- **Motion.** [PearlMotion.cpp](Source/Pearl/PearlMotion.cpp) uses slider-crank geometry, valve timing, a circulating timing chain, planetary speed relationships and front and rear reductions. The steering linkage and brake pedal use explicit pivot points. The shell separates by prescribed translations.
+- **Geometry.** The [Pearl Garage source](https://github.com/wyu6609/pearl-garage/blob/9082d7e3a9ee66c4d6d35e8b98d2ea5654bc35f9/src/model/exploded.js) supplies Original Pearl. The exporter omits the optional black roof spoiler, retains the factory roof cap and adds suspension, cooling, steering and brake detail. Its 69 exported groups contain 1,540,683 triangles across 17,654 mesh ranges. These counts describe rendering geometry. They do not establish a Toyota parts count. The binary stores vertices and indices. The manifest preserves part names and separation vectors.
+- **Motion.** [PearlMotion.cpp](Source/Pearl/PearlMotion.cpp) uses slider-crank geometry, valve timing, a circulating timing chain, planetary speed relationships and front and rear reductions. The steering linkage, accelerator and brake pedal use explicit pivot points. The steering shaft drives two universal joints. The accelerator tread moves the follower rod and sensor rotor. The shell separates by prescribed translations.
 - **Rendering.** [PearlFinish.py](Tools/PearlFinish.py) adapts local UE Concept Car paint, flake normals and glass. The scene also uses the template's tire rubber and metal. [Studio.py](Tools/Studio.py) authored the hardware shader, emissive material and HDR environment. The stage uses area lighting, virtual shadow maps and Lumen with hardware ray tracing on supported systems.
 - **Accuracy.** Tests verify the 2,690 mm wheelbase and 1,600 / 1,619 mm front / rear track. Body contours, internal castings, hose routes, shaft motion and separation paths remain illustrative. The model does not simulate hydraulic pressure, traction limits or Toyota control software. See the [assembly audit](Docs/XA50.md) for measured differences. Use Toyota service documentation for repairs.
 
@@ -68,12 +86,12 @@ All **20 views** open at **0% separation**, fully assembled with covers in place
 .\Tools\Render.ps1 -Demo -FFmpeg 'C:\Tools\ffmpeg.exe'
 .\Tools\Render.ps1 -FFmpeg 'C:\Tools\ffmpeg.exe'
 .\Tools\Test.ps1
-node --test Tools/ExportPearl.test.mjs
+node --test Tools/*.test.mjs
 ```
 
-**Proof** checks assembly reset and writes 25 PNGs. **TourCheck** writes 26 sample frames. **Demo** renders a 16-second loop without the interface and writes **Saved/Toyota-RAV4-XA50.gif**. The movie run writes 3,576 JPEGs in **Saved/Captures** at 24 fps and muxes the stereo mix, captions and chapters into **Saved/Pearl.mp4** at 1920 x 1080. Each mode reuses its own filenames. Use `-SkipBuild` with an up-to-date editor module.
+**Proof** checks assembly reset and writes 35 PNGs. **TourCheck** writes 31 sample frames. Add `-Cantonese` to inspect the Chinese overlays. **Demo** renders a 16-second loop without the interface and writes **Saved/Toyota-RAV4-XA50.gif**. The movie run writes 4,056 JPEGs in **Saved/Captures** at 24 fps and muxes both stereo mixes, captions and chapters into **Saved/Pearl.mp4** at 1920 x 1080. Each mode reuses its own filenames. Use `-SkipBuild` with an up-to-date editor module.
 
-The Unreal tests check the crank over 720 degrees, power-split gear speeds, wheel rotation, steering, cooling and brake motion. See **Saved/MotionReport**. The geometry tests use Node 22.15 or newer and read the exported model directly.
+The Unreal tests check the crank over 720 degrees, power-split gear speeds, wheel rotation, steering, cooling and brake motion. See **Saved/MotionReport**. The Node tests use Node 22.15 or newer and read the shipped geometry, blade profiles, audio, subtitles and chapter markers directly.
 
 ## Regenerate the geometry
 
@@ -81,5 +99,5 @@ Use a separate clean checkout of [Pearl Garage at 9082d7e](https://github.com/wy
 
 ```powershell
 node Tools/ExportPearl.mjs ..\pearl-garage
-node --test Tools/ExportPearl.test.mjs
+node --test Tools/*.test.mjs
 ```
